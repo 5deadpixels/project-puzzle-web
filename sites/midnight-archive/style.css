@@ -1,0 +1,39 @@
+body {
+  margin: 0;
+  padding: 32px 24px;
+  background: #0d0f14;
+  color: #cfd8e3;
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  border: 1px solid #2b3445;
+  padding: 24px;
+  background: #131722;
+}
+
+h1, h2 {
+  color: #7dd3fc;
+  margin-top: 0;
+}
+
+nav {
+  margin-bottom: 20px;
+  border-bottom: 1px solid #2b3445;
+  padding-bottom: 10px;
+}
+
+nav a {
+  color: #a7f3d0;
+  margin-right: 16px;
+}
+
+.note {
+  padding: 10px;
+  background: #0d0f14;
+  border-left: 3px solid #7dd3fc;
+  margin: 14px 0;
+}

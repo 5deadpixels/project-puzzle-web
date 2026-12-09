@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Terminal Vault // Bypass</title>
+  <style>
+    body { background: #090d0a; color: #a7f3d0; font-family: monospace; padding: 28px; }
+    .box { max-width: 640px; margin: 0 auto; border: 1px solid #065f46; padding: 20px; background: #0c1410; }
+    .switches { display: flex; gap: 10px; margin: 16px 0; }
+    button { background: #112219; color: #a7f3d0; border: 1px solid #10b981; padding: 8px 14px; font-family: inherit; cursor: pointer; }
+    button.on { background: #065f46; color: #fff; }
+    .output { margin-top: 16px; padding: 12px; background: #050806; border: 1px dashed #34d399; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>TERMINAL VAULT // INTERLOCK</h1>
+    <p>Engage all 3 security bypass switches to dump the volatile memory buffer.</p>
+    <div class="switches">
+      <button type="button" data-sw="0">Switch A [OFF]</button>
+      <button type="button" data-sw="1">Switch B [OFF]</button>
+      <button type="button" data-sw="2">Switch C [OFF]</button>
+    </div>
+    <div id="out" class="output">BUFFER LOCKED — Engage all 3 switches.</div>
+  </div>
+
+  <script>
+    const state = [false, false, false];
+    const secretPayload = "{{GAME_PAYLOAD}}";
+    const out = document.getElementById('out');
+    const labels = ['Switch A', 'Switch B', 'Switch C'];
+
+    document.querySelectorAll('button[data-sw]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-sw'));
+        state[idx] = !state[idx];
+        btn.classList.toggle('on', state[idx]);
+        btn.textContent = labels[idx] + (state[idx] ? ' [ON]' : ' [OFF]');
+
+        if (state.every(Boolean)) {
+          out.textContent = secretPayload
+            ? 'MEMORY DUMP: ' + secretPayload
+            : 'MEMORY DUMP: [EMPTY SECTOR — NOTHING STORED THIS RUN]';
+        } else {
+          out.textContent = 'BUFFER LOCKED — Engage all 3 switches.';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

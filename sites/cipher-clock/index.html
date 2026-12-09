@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Cipher Clock Receiver</title>
+  <style>
+    body { background: #0c111d; color: #cbd5e1; font-family: monospace; padding: 30px; }
+    .tuner { max-width: 560px; margin: 0 auto; border: 1px solid #334155; padding: 20px; background: #111827; }
+    .freq { font-size: 24px; color: #38bdf8; margin: 12px 0; }
+    button { background: #1e293b; color: #e2e8f0; border: 1px solid #38bdf8; padding: 8px 14px; font-family: inherit; cursor: pointer; }
+    #signal { margin-top: 14px; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="tuner">
+    <h1>CIPHER CLOCK RECEIVER</h1>
+    <p>Target carrier frequency: <strong>400 kHz</strong></p>
+    <div class="freq" id="freq">100 kHz</div>
+    <button type="button" id="stepBtn">Tune +100 kHz</button>
+    <button type="button" id="resetBtn">Reset</button>
+    <div id="signal">Status: Static noise...</div>
+  </div>
+
+  <script>
+    let khz = 100;
+    const carrierData = "{{GAME_PAYLOAD}}";
+    const freqEl = document.getElementById('freq');
+    const sigEl = document.getElementById('signal');
+
+    function render() {
+      freqEl.textContent = khz + ' kHz';
+      if (khz === 400) {
+        sigEl.textContent = carrierData
+          ? 'CARRIER LOCKED: ' + carrierData
+          : 'CARRIER LOCKED: [SILENT CARRIER THIS RUN]';
+      } else {
+        sigEl.textContent = 'Status: Static noise...';
+      }
+    }
+
+    document.getElementById('stepBtn').addEventListener('click', () => {
+      khz = khz >= 600 ? 100 : khz + 100;
+      render();
+    });
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      khz = 100;
+      render();
+    });
+  </script>
+</body>
+</html>
