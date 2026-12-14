@@ -59,11 +59,14 @@
                   "kind": "scalar"
                 }
               },
-              "gameData": {
+              "expiresAt": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/json@1",
-                  "kind": "scalar"
+                  "codecId": "pg/timestamptz-date@1",
+                  "kind": "scalar",
+                  "typeParams": {
+                    "precision": 3
+                  }
                 }
               },
               "id": {
@@ -144,8 +147,8 @@
                 "durationMs": {
                   "column": "durationMs"
                 },
-                "gameData": {
-                  "column": "gameData"
+                "expiresAt": {
+                  "column": "expiresAt"
                 },
                 "id": {
                   "column": "id"
@@ -271,10 +274,13 @@
                   "dataType": "pg/int4",
                   "nullable": true
                 },
-                "gameData": {
-                  "codecId": "pg/json@1",
-                  "dataType": "pg/json",
-                  "nullable": false
+                "expiresAt": {
+                  "codecId": "pg/timestamptz-date@1",
+                  "dataType": "pg/timestamptz",
+                  "nullable": false,
+                  "typeParams": {
+                    "precision": 3
+                  }
                 },
                 "id": {
                   "codecId": "pg/uuid@1",
@@ -348,10 +354,28 @@
               "indexes": [
                 {
                   "columns": [
+                    "status",
+                    "durationMs"
+                  ],
+                  "name": "GameSession_status_durationMs_idx_a55ec0f6",
+                  "prefix": "GameSession_status_durationMs_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
                     "userId"
                   ],
                   "name": "GameSession_userId_idx_a489d58a",
                   "prefix": "GameSession_userId_idx",
+                  "unique": false
+                },
+                {
+                  "columns": [
+                    "userId",
+                    "startedAt"
+                  ],
+                  "name": "GameSession_userId_startedAt_idx_91bd1466",
+                  "prefix": "GameSession_userId_startedAt_idx",
                   "unique": false
                 }
               ],
@@ -424,7 +448,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "3341eaf2f63df006f9cd139e36944c5f9aed885e887a352715f36a81f2370fac"
+    "storageHash": "f0bae151db1419ee1fdea92ef841918bef6654d5ee6b3eb13ab961fc8430f9c9"
   },
   "execution": {
     "executionHash": "f5a7228cb2fa7700e44ecb789b8cfb8c62ae0b06dadd9787d2ba2779603359ea",

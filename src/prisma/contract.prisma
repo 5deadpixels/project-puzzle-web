@@ -22,8 +22,11 @@ model GameSession {
   status      GameSessionStatus @default(Active)
   secretKey   String
   slugSecret  String
-  gameData    Json
   startedAt   DateTime          @default(now()) @onCreate(now())
+  expiresAt   DateTime
   completedAt DateTime?
   durationMs  Int?
+
+  @@index([status, durationMs])
+  @@index([userId, startedAt])
 }

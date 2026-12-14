@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'3341eaf2f63df006f9cd139e36944c5f9aed885e887a352715f36a81f2370fac'>;
+  StorageHashBase<'f0bae151db1419ee1fdea92ef841918bef6654d5ee6b3eb13ab961fc8430f9c9'>;
 export type ExecutionHash =
   ExecutionHashBase<'f5a7228cb2fa7700e44ecb789b8cfb8c62ae0b06dadd9787d2ba2779603359ea'>;
 export type ProfileHash =
@@ -327,7 +327,7 @@ export namespace Models {
   export type public_GameSession = {
     completedAt: FieldOutputTypes['public']['GameSession']['completedAt'];
     durationMs: FieldOutputTypes['public']['GameSession']['durationMs'];
-    gameData: FieldOutputTypes['public']['GameSession']['gameData'];
+    expiresAt: FieldOutputTypes['public']['GameSession']['expiresAt'];
     id: FieldOutputTypes['public']['GameSession']['id'];
     secretKey: FieldOutputTypes['public']['GameSession']['secretKey'];
     slugSecret: FieldOutputTypes['public']['GameSession']['slugSecret'];
@@ -387,10 +387,11 @@ type ContractBase = Omit<
                   readonly nullable: true;
                   readonly many: false;
                 };
-                readonly gameData: {
-                  readonly dataType: 'pg/json';
-                  readonly codecId: 'pg/json@1';
+                readonly expiresAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-date@1';
                   readonly nullable: false;
+                  readonly typeParams: { readonly precision: 3 };
                   readonly many: false;
                 };
                 readonly id: {
@@ -440,9 +441,21 @@ type ContractBase = Omit<
               uniques: readonly [];
               indexes: readonly [
                 {
+                  readonly name: 'GameSession_status_durationMs_idx_a55ec0f6';
+                  readonly prefix: 'GameSession_status_durationMs_idx';
+                  readonly columns: readonly ['status', 'durationMs'];
+                  readonly unique: false;
+                },
+                {
                   readonly name: 'GameSession_userId_idx_a489d58a';
                   readonly prefix: 'GameSession_userId_idx';
                   readonly columns: readonly ['userId'];
+                  readonly unique: false;
+                },
+                {
+                  readonly name: 'GameSession_userId_startedAt_idx_91bd1466';
+                  readonly prefix: 'GameSession_userId_startedAt_idx';
+                  readonly columns: readonly ['userId', 'startedAt'];
                   readonly unique: false;
                 },
               ];
@@ -536,9 +549,13 @@ type ContractBase = Omit<
                 readonly nullable: true;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
-              readonly gameData: {
+              readonly expiresAt: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/json@1' };
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-date@1';
+                  readonly typeParams: { readonly precision: 3 };
+                };
               };
               readonly id: {
                 readonly nullable: false;
@@ -586,7 +603,7 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly completedAt: { readonly column: 'completedAt' };
                 readonly durationMs: { readonly column: 'durationMs' };
-                readonly gameData: { readonly column: 'gameData' };
+                readonly expiresAt: { readonly column: 'expiresAt' };
                 readonly id: { readonly column: 'id' };
                 readonly secretKey: { readonly column: 'secretKey' };
                 readonly slugSecret: { readonly column: 'slugSecret' };
