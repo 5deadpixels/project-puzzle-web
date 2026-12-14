@@ -1,0 +1,29 @@
+// use prisma-8
+
+model User {
+  id           Uuid          @id @onCreate(uuid())
+  username     String        @unique
+  pwdhash      String
+  createdAt    DateTime      @default(now()) @onCreate(now())
+  gameSessions GameSession[]
+}
+
+enum GameSessionStatus {
+  Active
+  Completed
+  Expired
+  Abandoned
+}
+
+model GameSession {
+  id          Uuid              @id @onCreate(uuid())
+  userId      Uuid
+  user        User              @relation(fields: [userId], references: [id])
+  status      GameSessionStatus @default(Active)
+  secretKey   String
+  slugSecret  String
+  gameData    Json
+  startedAt   DateTime          @default(now()) @onCreate(now())
+  completedAt DateTime?
+  durationMs  Int?
+}

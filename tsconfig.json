@@ -3,13 +3,17 @@
 	"compilerOptions": {
 		"strict": true,
 		"types": [
-			"$app/types",
-			"node"
-		]
+   "$app/types",
+   "node"
+  ],
+  "module": "preserve",
+  "moduleResolution": "bundler",
+  "resolveJsonModule": true
 	},
 	"include": [
 		"src",
 		"vite.config.ts",
-		"eslint.config.js"
+		"eslint.config.js",
+		"prisma.config.ts"
 	]
 }
