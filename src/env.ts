@@ -40,31 +40,17 @@ function nonEmptyStringSchema(fallback: string) {
 }
 
 export const variables = defineEnvVars({
-	JWT_ACCESS_SECRET: {
-		description: 'HMAC signing secret for short-lived JWT access tokens (min 32 chars).',
-		schema: secretSchema(
-			'JWT_ACCESS_SECRET',
-			'dev-only-access-secret-change-in-production-32bytes'
-		)
+	JWT_SECRET: {
+		description: 'HMAC signing secret for auth JWTs (min 32 chars).',
+		schema: secretSchema('JWT_SECRET', 'dev-only-jwt-secret-change-in-production-32bytes')
 	},
-	JWT_REFRESH_SECRET: {
-		description: 'HMAC signing secret for JWT refresh tokens (min 32 chars, distinct from access).',
-		schema: secretSchema(
-			'JWT_REFRESH_SECRET',
-			'dev-only-refresh-secret-change-in-production-32bytes'
-		)
+	JWT_TTL_SECONDS: {
+		description: 'Auth JWT lifetime in seconds (default 86400 = 24 hours).',
+		schema: positiveIntSchema('JWT_TTL_SECONDS', 24 * 60 * 60)
 	},
-	JWT_ACCESS_TTL_SECONDS: {
-		description: 'Access token lifetime in seconds (default 900 = 15 minutes).',
-		schema: positiveIntSchema('JWT_ACCESS_TTL_SECONDS', 15 * 60)
-	},
-	JWT_REFRESH_TTL_SECONDS: {
-		description: 'Refresh token lifetime in seconds (default 604800 = 7 days).',
-		schema: positiveIntSchema('JWT_REFRESH_TTL_SECONDS', 7 * 24 * 60 * 60)
-	},
-	JWT_REFRESH_GRACE_MS: {
-		description: 'Grace window in ms for concurrent requests using a just-rotated refresh token.',
-		schema: positiveIntSchema('JWT_REFRESH_GRACE_MS', 10_000)
+	JWT_SLIDING_THRESHOLD_SECONDS: {
+		description: 'Reissue auth JWT when remaining lifetime falls below this many seconds (default 43200 = 12 hours).',
+		schema: positiveIntSchema('JWT_SLIDING_THRESHOLD_SECONDS', 12 * 60 * 60)
 	},
 	JWT_ISSUER: {
 		description: 'JWT iss claim value.',
