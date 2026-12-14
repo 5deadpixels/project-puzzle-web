@@ -40,7 +40,7 @@ export async function getUser(username: string): Promise<User | null> {
 
 // gets top <limit> games (for optionally userid)
 // this has an awkward (undefined, limit) call if you want to explicitly use the default
-// bla bla with a new struct
+// can be fixed with a new struct
 export async function getTopGames(limit: number = 1, userId?: Uuid): Promise<GameSession[]> {
   const count = Math.floor(limit);
   if (count <= 0) { return []; }
