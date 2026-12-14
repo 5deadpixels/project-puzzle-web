@@ -2,6 +2,7 @@
 	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
+	import Leaderboard from '#lib/components/Leaderboard.svelte';
 
 	let { data }: PageProps = $props();
 	let loggingOut = $state(false);
@@ -19,74 +20,85 @@
 </script>
 
 <main class="lobby">
-	<div class="card">
-		<div class="top-row">
-			<p class="eyebrow">PROOF OF CONCEPT // SLUG ROUTER</p>
-			{#if data.user}
-				<div class="user-bar">
-					<span class="user-handle">@{data.user.username}</span>
-					<button
-						type="button"
-						class="btn-link"
-						onclick={handleLogout}
-						disabled={loggingOut}
-					>
-						{loggingOut ? 'Signing out...' : 'Sign out'}
-					</button>
-				</div>
-			{/if}
-		</div>
-		<h1>SHADOWNET PUZZLE</h1>
-		<p class="lead">
-			Explore randomly encrypted darknet nodes across 3 progressive Wikis to recover all 3
-			fragments of your session key within 30 minutes.
-		</p>
-
-		<div class="stats">
-			<div class="stat">
-				<span class="label">Discovered Sites</span>
-				<span class="value">{data.siteCount}</span>
-			</div>
-			<div class="stat">
-				<span class="label">Time Limit</span>
-				<span class="value">30:00</span>
-			</div>
-			<div class="stat">
-				<span class="label">Session Storage</span>
-				<span class="value">In-Memory POC</span>
-			</div>
-		</div>
-
-		<div class="actions">
-			{#if data.user}
-				{#if data.hasActiveSession && data.wiki1Slug}
-					<a
-						class="btn primary"
-						href={resolve('/w/[slug]/[...subpath]', { slug: data.wiki1Slug, subpath: '' })}
-					>
-						Resume Active Run
-					</a>
+	<div class="stack">
+		<div class="card">
+			<div class="top-row">
+				<p class="eyebrow">PROOF OF CONCEPT // SLUG ROUTER</p>
+				{#if data.user}
+					<div class="user-bar">
+						<span class="user-handle">@{data.user.username}</span>
+						<button
+							type="button"
+							class="btn-link"
+							onclick={handleLogout}
+							disabled={loggingOut}
+						>
+							{loggingOut ? 'Signing out...' : 'Sign out'}
+						</button>
+					</div>
 				{/if}
+			</div>
 
-				<form method="POST" action="/api/game/start">
-					<button
-						type="submit"
-						class="btn"
-						class:primary={!data.hasActiveSession}
-						disabled={data.payloadSiteCount < 5}
-					>
-						{data.hasActiveSession ? 'Start Fresh Run' : 'Start POC Run'}
-					</button>
-				</form>
-			{:else}
-				<a class="btn primary" href={resolve('/login')}>Sign In</a>
-				<a class="btn" href={resolve('/register')}>Register</a>
+			<h1>SHADOWNET PUZZLE</h1>
+			<p class="lead">
+				Explore randomly encrypted darknet nodes across 3 progressive Wikis to recover all 3
+				fragments of your session key within 30 minutes.
+			</p>
+
+			<div class="stats">
+				<div class="stat">
+					<span class="label">Discovered Sites</span>
+					<span class="value">{data.siteCount}</span>
+				</div>
+				<div class="stat">
+					<span class="label">Time Limit</span>
+					<span class="value">30:00</span>
+				</div>
+				<div class="stat">
+					<span class="label">Session Storage</span>
+					<span class="value">In-Memory POC</span>
+				</div>
+			</div>
+
+			<div class="actions">
+				{#if data.user}
+					{#if data.hasActiveSession && data.wiki1Slug}
+						<a
+							class="btn primary"
+							href={resolve('/w/[slug]/[...subpath]', {
+								slug: data.wiki1Slug,
+								subpath: ''
+							})}
+						>
+							Resume Active Run
+						</a>
+					{/if}
+
+					<form method="POST" action="/api/game/start">
+						<button
+							type="submit"
+							class="btn"
+							class:primary={!data.hasActiveSession}
+							disabled={data.payloadSiteCount < 5}
+						>
+							{data.hasActiveSession ? 'Start Fresh Run' : 'Start POC Run'}
+						</button>
+					</form>
+				{:else}
+					<a class="btn primary" href={resolve('/login')}>Sign In</a>
+					<a class="btn" href={resolve('/register')}>Register</a>
+				{/if}
+			</div>
+
+			{#if data.payloadSiteCount < 5}
+				<p class="warn">
+					Add at least 5 online site folders containing <code>{`{{GAME_PAYLOAD}}`}</code> into
+					<code>sites/</code> to start.
+				</p>
 			{/if}
 		</div>
 
-		{#if data.payloadSiteCount < 5}
-			<p class="warn">Add at least 5 online site folders containing <code>{`{{GAME_PAYLOAD}}`}</code> into <code>sites/</code> to start.</p>
-		{/if}
+		<Leaderboard title="Top players" />
 	</div>
 </main>
 
@@ -102,13 +114,20 @@
 	.lobby {
 		min-height: 100vh;
 		display: flex;
-		align-items: center;
+		align-items: flex-start;
 		justify-content: center;
 		padding: 24px;
 	}
 
+	.stack {
+		width: min(720px, 100%);
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+
 	.card {
-		width: min(560px, 100%);
+		width: 100%;
 		background: #11161f;
 		border: 1px solid #263042;
 		border-radius: 8px;
