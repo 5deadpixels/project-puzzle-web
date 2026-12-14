@@ -5,7 +5,11 @@ import { getActiveSession } from '#lib/server/game.ts';
 import { renderSiteHtml, resolveSiteFile, type SitePayload } from '#lib/server/sites.ts';
 import { decodeSlug, encodeSlug } from '#lib/server/slugs.ts';
 
-export const GET: RequestHandler = ({ cookies, params, url }) => {
+export const GET: RequestHandler = ({ cookies, locals, params, url }) => {
+	if (!locals.user) {
+		error(404, 'Not found');
+	}
+
 	const session = getActiveSession(cookies);
 	if (!session) {
 		error(404, 'Not found');

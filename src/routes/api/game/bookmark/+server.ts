@@ -5,7 +5,11 @@ import { saveSession } from '#lib/server/sessionStore.ts';
 import { discoverSites } from '#lib/server/sites.ts';
 import { decodeSlug } from '#lib/server/slugs.ts';
 
-export const POST: RequestHandler = async ({ cookies, request }) => {
+export const POST: RequestHandler = async ({ cookies, locals, request }) => {
+	if (!locals.user) {
+		return json({ ok: false, error: 'Unauthorized' }, { status: 401 });
+	}
+
 	const session = getActiveSession(cookies);
 	if (!session) {
 		return json({ ok: false, error: 'No active session' }, { status: 401 });

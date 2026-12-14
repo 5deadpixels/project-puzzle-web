@@ -3,7 +3,14 @@ import type { RequestHandler } from './$types';
 import { createGameSession, getWiki1Slug } from '#lib/server/game.ts';
 import { SESSION_COOKIE, deleteSession } from '#lib/server/sessionStore.ts';
 
-export const POST: RequestHandler = ({ cookies, request, url }) => {
+export const POST: RequestHandler = ({ cookies, locals, request, url }) => {
+	if (!locals.user) {
+		if (request.headers.get('accept')?.includes('application/json')) {
+			return json({ error: 'Unauthorized' }, { status: 401 });
+		}
+		redirect(303, '/login');
+	}
+
 	const existingId = cookies.get(SESSION_COOKIE);
 	if (existingId) {
 		deleteSession(existingId);

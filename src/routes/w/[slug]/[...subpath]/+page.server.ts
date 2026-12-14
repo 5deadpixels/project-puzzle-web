@@ -4,7 +4,11 @@ import { getActiveSession } from '#lib/server/game.ts';
 import { discoverSites, resolveSiteFile } from '#lib/server/sites.ts';
 import { decodeSlug, encodeSlug } from '#lib/server/slugs.ts';
 
-export const load: PageServerLoad = ({ cookies, params }) => {
+export const load: PageServerLoad = ({ cookies, locals, params }) => {
+	if (!locals.user) {
+		redirect(303, '/login');
+	}
+
 	const session = getActiveSession(cookies);
 	if (!session) {
 		redirect(303, '/');

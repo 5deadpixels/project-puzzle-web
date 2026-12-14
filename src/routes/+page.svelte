@@ -1,13 +1,41 @@
 <script lang="ts">
+	import { invalidateAll } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+	let loggingOut = $state(false);
+
+	async function handleLogout() {
+		if (loggingOut) return;
+		loggingOut = true;
+		try {
+			await fetch('/api/auth/logout', { method: 'POST' });
+			await invalidateAll();
+		} finally {
+			loggingOut = false;
+		}
+	}
 </script>
 
 <main class="lobby">
 	<div class="card">
-		<p class="eyebrow">PROOF OF CONCEPT // SLUG ROUTER</p>
+		<div class="top-row">
+			<p class="eyebrow">PROOF OF CONCEPT // SLUG ROUTER</p>
+			{#if data.user}
+				<div class="user-bar">
+					<span class="user-handle">@{data.user.username}</span>
+					<button
+						type="button"
+						class="btn-link"
+						onclick={handleLogout}
+						disabled={loggingOut}
+					>
+						{loggingOut ? 'Signing out...' : 'Sign out'}
+					</button>
+				</div>
+			{/if}
+		</div>
 		<h1>SHADOWNET PUZZLE</h1>
 		<p class="lead">
 			Explore randomly encrypted darknet nodes across 3 progressive Wikis to recover all 3
@@ -30,20 +58,30 @@
 		</div>
 
 		<div class="actions">
-			{#if data.hasActiveSession && data.wiki1Slug}
-				<a
-					class="btn primary"
-					href={resolve('/w/[slug]/[...subpath]', { slug: data.wiki1Slug, subpath: '' })}
-				>
-					Resume Active Run
-				</a>
-			{/if}
+			{#if data.user}
+				{#if data.hasActiveSession && data.wiki1Slug}
+					<a
+						class="btn primary"
+						href={resolve('/w/[slug]/[...subpath]', { slug: data.wiki1Slug, subpath: '' })}
+					>
+						Resume Active Run
+					</a>
+				{/if}
 
-			<form method="POST" action="/api/game/start">
-				<button type="submit" class="btn" class:primary={!data.hasActiveSession} disabled={data.payloadSiteCount < 5}>
-					{data.hasActiveSession ? 'Start Fresh Run' : 'Start POC Run'}
-				</button>
-			</form>
+				<form method="POST" action="/api/game/start">
+					<button
+						type="submit"
+						class="btn"
+						class:primary={!data.hasActiveSession}
+						disabled={data.payloadSiteCount < 5}
+					>
+						{data.hasActiveSession ? 'Start Fresh Run' : 'Start POC Run'}
+					</button>
+				</form>
+			{:else}
+				<a class="btn primary" href={resolve('/login')}>Sign In</a>
+				<a class="btn" href={resolve('/register')}>Register</a>
+			{/if}
 		</div>
 
 		{#if data.payloadSiteCount < 5}
@@ -77,11 +115,46 @@
 		padding: 28px;
 	}
 
+	.top-row {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-bottom: 6px;
+	}
+
 	.eyebrow {
-		margin: 0 0 6px 0;
+		margin: 0;
 		font-size: 12px;
 		color: #34d399;
 		letter-spacing: 0.08em;
+	}
+
+	.user-bar {
+		display: flex;
+		align-items: center;
+		gap: 10px;
+		font-size: 12px;
+	}
+
+	.user-handle {
+		color: #e5e7eb;
+		font-weight: 700;
+	}
+
+	.btn-link {
+		background: none;
+		border: none;
+		padding: 0;
+		color: #9ca3af;
+		font-family: inherit;
+		font-size: 12px;
+		cursor: pointer;
+		text-decoration: underline;
+	}
+
+	.btn-link:hover:not(:disabled) {
+		color: #f9fafb;
 	}
 
 	h1 {
