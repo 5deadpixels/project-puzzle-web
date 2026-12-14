@@ -13,8 +13,10 @@ function leaderboardQuery() {
 		.orderBy([(g) => g.durationMs.asc(), (g) => g.completedAt.asc()]);
 }
 
+export type LeaderboardQuery = ReturnType<typeof leaderboardQuery>
+
 export type GameSession = NonNullable<
-	Awaited<ReturnType<ReturnType<typeof leaderboardQuery>['first']>>
+	Awaited<ReturnType<LeaderboardQuery['first']>>
 >;
 
 /**
@@ -36,46 +38,15 @@ export async function getUser(username: string): Promise<User | null> {
 	return db.orm.public.User.where({ username }).first();
 }
 
-/**
- * Fetches a user's completed game sessions ranked by fastest duration.
- * Returns a single session (or `null`) when `num === 1`, or an array when `num !== 1`.
- */
-export async function getUserGames(userId: Uuid): Promise<GameSession | null>;
-export async function getUserGames(userId: Uuid, num: 1): Promise<GameSession | null>;
-export async function getUserGames(
-	userId: Uuid,
-	num: number
-): Promise<GameSession | GameSession[] | null>;
-export async function getUserGames(
-	userId: Uuid,
-	num = 1
-): Promise<GameSession | GameSession[] | null> {
-	const count = Math.floor(num);
-	if (count <= 0) return [];
+// gets top <limit> games (for optionally userid)
+// this has an awkward (undefined, limit) call if you want to explicitly use the default
+// bla bla with a new struct
+export async function getTopGames(limit: number = 1, userId?: Uuid): Promise<GameSession[]> {
+  const count = Math.floor(limit);
+  if (count <= 0) { return []; }
 
-	const query = leaderboardQuery().where({ userId });
-	if (count === 1) {
-		return query.first();
-	}
+  const baseQuery = leaderboardQuery();
+  const userQuery = userId ? baseQuery.where({ userId }) : baseQuery;
 
-	return query.limit(count).all();
-}
-
-/**
- * Fetches completed game sessions across all users ranked by fastest duration for the leaderboard.
- * Returns a single session (or `null`) when `num === 1`, or an array when `num !== 1`.
- */
-export async function getGames(): Promise<GameSession | null>;
-export async function getGames(num: 1): Promise<GameSession | null>;
-export async function getGames(num: number): Promise<GameSession | GameSession[] | null>;
-export async function getGames(num = 1): Promise<GameSession | GameSession[] | null> {
-	const count = Math.floor(num);
-	if (count <= 0) return [];
-
-	const query = leaderboardQuery();
-	if (count === 1) {
-		return query.first();
-	}
-
-	return query.limit(count).all();
+  return userQuery.limit(count).all();
 }
