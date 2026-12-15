@@ -2,50 +2,468 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Cipher Clock Receiver</title>
   <style>
-    body { background: #0c111d; color: #cbd5e1; font-family: monospace; padding: 30px; }
-    .tuner { max-width: 560px; margin: 0 auto; border: 1px solid #334155; padding: 20px; background: #111827; }
-    .freq { font-size: 24px; color: #38bdf8; margin: 12px 0; }
-    button { background: #1e293b; color: #e2e8f0; border: 1px solid #38bdf8; padding: 8px 14px; font-family: inherit; cursor: pointer; }
-    #signal { margin-top: 14px; color: #94a3b8; }
+    html, body {
+      background: #ffffff;
+      color: #000000;
+    }
+    #waveCanvas {
+      display: block;
+      border: 1px solid #000000;
+      background: #ffffff;
+      max-width: 100%;
+      height: auto;
+    }
+    #decBtn, #incBtn {
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    #payload {
+      user-select: all;
+    }
   </style>
 </head>
 <body>
-  <div class="tuner">
-    <h1>CIPHER CLOCK RECEIVER</h1>
-    <p>Target carrier frequency: <strong>400 kHz</strong></p>
-    <div class="freq" id="freq">100 kHz</div>
-    <button type="button" id="stepBtn">Tune +100 kHz</button>
-    <button type="button" id="resetBtn">Reset</button>
-    <div id="signal">Status: Static noise...</div>
-  </div>
+  <h1>Cipher Clock Receiver</h1>
+  <p>Frequency: <strong id="freq">100.0 kHz</strong> (Range: 10 - 1300 kHz)</p>
+
+  <canvas id="waveCanvas" width="640" height="180" aria-label="Live frequency sine wave"></canvas>
+
+  <p>
+    <button type="button" id="decBtn">- Decrease Frequency</button>
+    <button type="button" id="incBtn">+ Increase Frequency</button>
+  </p>
+
+  <p id="status">Status: Static noise...</p>
+  <p id="signalLine"><code id="payload"></code></p>
+
+  <!--
+    RADIO CHATTER REFERENCE (SWEET SPOT, +/-6 kHz):
+    Drop your looping radio chatter audio file into sites/cipher-clock/ as:
+    chatter.mp3, chatter.wav, or chatter.ogg
+  -->
+  <audio id="chatterAudio" loop preload="auto">
+    <source src="chatter.mp3" type="audio/mpeg" />
+    <source src="chatter.wav" type="audio/wav" />
+    <source src="chatter.ogg" type="audio/ogg" />
+  </audio>
+
+  <!--
+    AMBIENT / DECOY BAND SOUNDS (RANDOM NON-SWEET-SPOT INTERVALS):
+    Drop any looping shortwave noises into sites/cipher-clock/ as:
+    ambient-1.(mp3|wav|ogg) through ambient-4.(mp3|wav|ogg)
+  -->
+  <audio id="ambientAudio1" loop preload="auto">
+    <source src="ambient-1.mp3" type="audio/mpeg" />
+    <source src="ambient-1.wav" type="audio/wav" />
+    <source src="ambient-1.ogg" type="audio/ogg" />
+  </audio>
+  <audio id="ambientAudio2" loop preload="auto">
+    <source src="ambient-2.mp3" type="audio/mpeg" />
+    <source src="ambient-2.wav" type="audio/wav" />
+    <source src="ambient-2.ogg" type="audio/ogg" />
+  </audio>
+  <audio id="ambientAudio3" loop preload="auto">
+    <source src="ambient-3.mp3" type="audio/mpeg" />
+    <source src="ambient-3.wav" type="audio/wav" />
+    <source src="ambient-3.ogg" type="audio/ogg" />
+  </audio>
+  <audio id="ambientAudio4" loop preload="auto">
+    <source src="ambient-4.mp3" type="audio/mpeg" />
+    <source src="ambient-4.wav" type="audio/wav" />
+    <source src="ambient-4.ogg" type="audio/ogg" />
+  </audio>
 
   <script>
-    let khz = 100;
-    const carrierData = "{{GAME_PAYLOAD}}";
-    const freqEl = document.getElementById('freq');
-    const sigEl = document.getElementById('signal');
+    (function () {
+      var MIN_KHZ = 10;
+      var MAX_KHZ = 1300;
+      var SWEET_SPOT_RADIUS = 6;
+      var LOCK_RADIUS = 1.5;
+      var SWEET_SPOT_DWELL_MS = 200; // must stay inside +/-6 kHz for 200ms before text prompt appears
 
-    function render() {
-      freqEl.textContent = khz + ' kHz';
-      if (khz === 400) {
-        sigEl.textContent = carrierData
-          ? 'CARRIER LOCKED: ' + carrierData
-          : 'CARRIER LOCKED: [SILENT CARRIER THIS RUN]';
-      } else {
-        sigEl.textContent = 'Status: Static noise...';
+      // Hold-to-accelerate capped ease-in / ease-out tuning with flywheel momentum
+      var TAP_STEP = 1;
+      var HOLD_DELAY = 0.14;     // seconds before continuous acceleration begins
+      var RAMP_DURATION = 2.4;   // seconds to reach max speed
+      var MIN_SPEED = 6;         // kHz/sec initial sweep speed
+      var MAX_SPEED = 260;       // kHz/sec hard speed cap
+      var COAST_FRICTION = 4.0;  // exponential flywheel damping on release (higher = shorter coast)
+
+      var carrierData = "{{GAME_PAYLOAD}}".trim();
+      var lockedText = carrierData || "[SILENT CARRIER THIS RUN]";
+
+      var khz = 100.0;
+      var sweetSpot = 100;
+      while (Math.abs(sweetSpot - khz) < 25) {
+        sweetSpot = Math.floor(MIN_KHZ + Math.random() * (MAX_KHZ - MIN_KHZ + 1));
       }
-    }
 
-    document.getElementById('stepBtn').addEventListener('click', () => {
-      khz = khz >= 600 ? 100 : khz + 100;
-      render();
-    });
-    document.getElementById('resetBtn').addEventListener('click', () => {
-      khz = 100;
-      render();
-    });
+      var freqEl = document.getElementById("freq");
+      var statusEl = document.getElementById("status");
+      var payloadEl = document.getElementById("payload");
+      var decBtn = document.getElementById("decBtn");
+      var incBtn = document.getElementById("incBtn");
+      var chatterAudio = document.getElementById("chatterAudio");
+      var canvas = document.getElementById("waveCanvas");
+      var ctx2d = canvas.getContext("2d");
+
+      // Place 4 random ambient/decoy sound intervals away from sweetSpot and from each other
+      var ambientIds = ["ambientAudio1", "ambientAudio2", "ambientAudio3", "ambientAudio4"];
+      var ambientStations = [];
+      ambientIds.forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var radius = Math.floor(14 + Math.random() * 14); // 14-27 kHz half-width
+        var center = 0;
+        var placed = false;
+        for (var attempt = 0; attempt < 80; attempt++) {
+          center = Math.floor((MIN_KHZ + radius) + Math.random() * (MAX_KHZ - MIN_KHZ - radius * 2));
+          if (Math.abs(center - sweetSpot) < radius + SWEET_SPOT_RADIUS + 25) continue;
+          var overlaps = ambientStations.some(function (st) {
+            return Math.abs(center - st.center) < radius + st.radius + 18;
+          });
+          if (!overlaps) {
+            placed = true;
+            break;
+          }
+        }
+        if (placed) {
+          ambientStations.push({ el: el, center: center, radius: radius });
+        }
+      });
+
+      // Deterministic per-character unscramble thresholds in [0.08, 0.96]
+      var charThresholds = [];
+      for (var i = 0; i < lockedText.length; i++) {
+        var h = Math.sin((i + 1) * 12.9898 + sweetSpot * 0.13) * 43758.5453;
+        var frac = h - Math.floor(h);
+        charThresholds.push(0.08 + frac * 0.88);
+      }
+      var SCRAMBLE_CHARS = "#*~?:./%+=@&";
+
+      // ---------- Continuous Web Audio Receiver ----------
+      var audioCtx = null;
+      var oscNode = null;
+      var oscGain = null;
+      var noiseGain = null;
+      var audioUnlocked = false;
+
+      function clamp(val, min, max) {
+        return Math.max(min, Math.min(max, val));
+      }
+
+      function freqNorm(f) {
+        return Math.log(f / MIN_KHZ) / Math.log(MAX_KHZ / MIN_KHZ);
+      }
+
+      function initAudio() {
+        audioUnlocked = true;
+        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        if (!audioCtx) {
+          audioCtx = new AudioCtor();
+
+          // Continuous frequency-dependent carrier tone
+          oscNode = audioCtx.createOscillator();
+          oscNode.type = "sine";
+          oscGain = audioCtx.createGain();
+          oscGain.gain.value = 0.055;
+          oscNode.connect(oscGain);
+          oscGain.connect(audioCtx.destination);
+          oscNode.start();
+
+          // Subtle shortwave static bed that clears near the sweet spot
+          var bufferSize = audioCtx.sampleRate * 2;
+          var noiseBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+          var data = noiseBuffer.getChannelData(0);
+          for (var s = 0; s < bufferSize; s++) {
+            data[s] = Math.random() * 2 - 1;
+          }
+          var noiseSource = audioCtx.createBufferSource();
+          noiseSource.buffer = noiseBuffer;
+          noiseSource.loop = true;
+
+          var filter = audioCtx.createBiquadFilter();
+          filter.type = "bandpass";
+          filter.frequency.value = 1150;
+          filter.Q.value = 0.9;
+
+          noiseGain = audioCtx.createGain();
+          noiseGain.gain.value = 0.022;
+
+          noiseSource.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(audioCtx.destination);
+          noiseSource.start();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume().catch(function () {});
+        }
+      }
+
+      function updateAudio(dist) {
+        if (!audioUnlocked) return;
+        var norm = freqNorm(khz);
+        var inChatter = dist <= SWEET_SPOT_RADIUS;
+        var proximity = inChatter ? clamp(1 - dist / SWEET_SPOT_RADIUS, 0, 1) : 0;
+
+        if (audioCtx && oscNode && oscGain && noiseGain) {
+          var now = audioCtx.currentTime;
+          var audibleHz = 110 * Math.pow(10, norm); // 110 Hz at 10 kHz -> 1100 Hz at 1300 kHz
+          oscNode.frequency.setTargetAtTime(audibleHz, now, 0.03);
+          oscGain.gain.setTargetAtTime(0.05 + proximity * 0.02, now, 0.05);
+          noiseGain.gain.setTargetAtTime(0.024 * (1 - proximity * 0.82), now, 0.05);
+        }
+
+        if (chatterAudio) {
+          if (inChatter) {
+            chatterAudio.volume = clamp(0.15 + 0.85 * proximity, 0, 1);
+            if (chatterAudio.paused) {
+              var p = chatterAudio.play();
+              if (p && typeof p.catch === "function") {
+                p.catch(function () {});
+              }
+            }
+          } else {
+            chatterAudio.volume = 0;
+            if (!chatterAudio.paused) {
+              chatterAudio.pause();
+            }
+          }
+        }
+
+        // Gradual proximity volume for random ambient/decoy intervals across the band
+        for (var a = 0; a < ambientStations.length; a++) {
+          var st = ambientStations[a];
+          var d = Math.abs(khz - st.center);
+          if (d <= st.radius) {
+            var pNorm = clamp(1 - d / st.radius, 0, 1);
+            // Smooth quadratic fade from 0 at interval edge up to 0.85 at center
+            st.el.volume = clamp(pNorm * pNorm * 0.85, 0, 1);
+            if (st.el.paused) {
+              var ap = st.el.play();
+              if (ap && typeof ap.catch === "function") {
+                ap.catch(function () {});
+              }
+            }
+          } else {
+            st.el.volume = 0;
+            if (!st.el.paused) {
+              st.el.pause();
+            }
+          }
+        }
+      }
+
+      // ---------- Tuning Physics (Capped Ease-In / Ease-Out + Momentum) ----------
+      var holdDir = 0;
+      var isHolding = false;
+      var holdTime = 0;
+      var velocity = 0;
+      var dwellMs = 0;
+
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function startHold(dir) {
+        initAudio();
+        if (velocity * dir < 0) {
+          // Pressing opposite direction acts as a crisp brake against coasting momentum
+          velocity *= 0.2;
+        }
+        if (Math.abs(velocity) < 12) {
+          khz = clamp(khz + dir * TAP_STEP, MIN_KHZ, MAX_KHZ);
+        }
+        holdDir = dir;
+        isHolding = true;
+        holdTime = 0;
+      }
+
+      function endHold() {
+        if (!isHolding) return;
+        isHolding = false;
+        holdDir = 0;
+      }
+
+      function bindTuneButton(btn, dir) {
+        btn.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+          e.preventDefault();
+          if (btn.setPointerCapture) {
+            try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+          startHold(dir);
+        });
+        btn.addEventListener("pointerup", endHold);
+        btn.addEventListener("pointercancel", endHold);
+        btn.addEventListener("lostpointercapture", endHold);
+        btn.addEventListener("contextmenu", function (e) { e.preventDefault(); });
+        btn.addEventListener("keydown", function (e) {
+          if ((e.key === " " || e.key === "Enter") && !e.repeat) {
+            e.preventDefault();
+            startHold(dir);
+          }
+        });
+        btn.addEventListener("keyup", function (e) {
+          if (e.key === " " || e.key === "Enter") {
+            e.preventDefault();
+            endHold();
+          }
+        });
+        btn.addEventListener("blur", endHold);
+      }
+
+      bindTuneButton(decBtn, -1);
+      bindTuneButton(incBtn, 1);
+
+      // ---------- UI & Progressive Unscrambling ----------
+      var lastScrambleTick = 0;
+
+      function buildScrambled(clarity, tickSeed) {
+        var out = "";
+        for (var j = 0; j < lockedText.length; j++) {
+          var ch = lockedText.charAt(j);
+          if (ch === " " || clarity >= charThresholds[j]) {
+            out += ch;
+          } else {
+            var idx = Math.abs(Math.floor(Math.sin((j + 1) * 19.3 + tickSeed * 7.1) * 997)) % SCRAMBLE_CHARS.length;
+            out += SCRAMBLE_CHARS.charAt(idx);
+          }
+        }
+        return out;
+      }
+
+      function updateReadout(nowMs, dist, signalRevealed) {
+        freqEl.textContent = khz.toFixed(1) + " kHz";
+
+        if (signalRevealed && dist <= LOCK_RADIUS) {
+          statusEl.textContent = "Status: CARRIER LOCKED";
+          if (payloadEl.textContent !== lockedText) {
+            payloadEl.textContent = lockedText;
+          }
+        } else if (signalRevealed && dist <= SWEET_SPOT_RADIUS) {
+          var clarity = clamp((SWEET_SPOT_RADIUS - dist) / (SWEET_SPOT_RADIUS - LOCK_RADIUS), 0, 1);
+          var pct = Math.round(clarity * 100);
+          statusEl.textContent = "Status: Radio chatter detected (" + pct + "% signal clarity) - fine-tune to lock carrier";
+          if (nowMs - lastScrambleTick > 80) {
+            lastScrambleTick = nowMs;
+            payloadEl.textContent = buildScrambled(clarity, Math.floor(nowMs / 80));
+          }
+        } else {
+          statusEl.textContent = "Status: Static noise...";
+          if (payloadEl.textContent !== "") {
+            payloadEl.textContent = "";
+          }
+        }
+      }
+
+      // ---------- Live Sine Wave Canvas ----------
+      var phase = 0;
+
+      function drawWave(dt, dist) {
+        var w = canvas.width;
+        var h = canvas.height;
+        var midY = h / 2;
+        var norm = freqNorm(khz);
+        var cycles = 1.5 + norm * 24;
+        var inChatter = dist <= SWEET_SPOT_RADIUS;
+        var proximity = inChatter ? clamp(1 - dist / SWEET_SPOT_RADIUS, 0, 1) : 0;
+        var locked = dist <= LOCK_RADIUS;
+
+        phase += dt * (2.6 + norm * 14);
+
+        ctx2d.fillStyle = "#ffffff";
+        ctx2d.fillRect(0, 0, w, h);
+
+        // Baseline
+        ctx2d.strokeStyle = "#cccccc";
+        ctx2d.lineWidth = 1;
+        ctx2d.beginPath();
+        ctx2d.moveTo(0, midY);
+        ctx2d.lineTo(w, midY);
+        ctx2d.stroke();
+
+        // Sine wave
+        var amp = h * (0.28 + proximity * 0.1);
+        var jitter = locked ? 0 : (1 - proximity * 0.85) * 6;
+        ctx2d.strokeStyle = "#000000";
+        ctx2d.lineWidth = locked ? 2 : 1.5;
+        ctx2d.beginPath();
+
+        for (var x = 0; x <= w; x += 2) {
+          var theta = (x / w) * cycles * Math.PI * 2 + phase;
+          var carrier = Math.sin(theta);
+          // Subtle amplitude modulation when radio chatter is present
+          var mod = inChatter && !locked ? (0.85 + 0.15 * Math.sin(theta * 0.15 - phase * 1.7)) : 1;
+          var noise = jitter > 0 ? (Math.random() - 0.5) * 2 * jitter : 0;
+          var y = midY + carrier * amp * mod + noise;
+          if (x === 0) {
+            ctx2d.moveTo(x, y);
+          } else {
+            ctx2d.lineTo(x, y);
+          }
+        }
+        ctx2d.stroke();
+      }
+
+      // ---------- Main Animation Loop ----------
+      var lastFrame = performance.now();
+
+      function frame(now) {
+        var dt = Math.min((now - lastFrame) / 1000, 0.05);
+        lastFrame = now;
+
+        if (isHolding && holdDir !== 0) {
+          holdTime += dt;
+          if (holdTime > HOLD_DELAY) {
+            var t = clamp((holdTime - HOLD_DELAY) / RAMP_DURATION, 0, 1);
+            var targetSpeed = MIN_SPEED + (MAX_SPEED - MIN_SPEED) * easeInOutCubic(t);
+            var targetVel = holdDir * targetSpeed;
+            // Blend smoothly toward capped target velocity so reversals carry momentum
+            velocity += (targetVel - velocity) * (1 - Math.exp(-8 * dt));
+            velocity = clamp(velocity, -MAX_SPEED, MAX_SPEED);
+          } else {
+            // Brief coast damping during initial tap window
+            velocity *= Math.exp(-COAST_FRICTION * dt);
+          }
+        } else if (Math.abs(velocity) > 0.01) {
+          // Flywheel momentum ease-out coast on release
+          velocity *= Math.exp(-COAST_FRICTION * dt);
+          if (Math.abs(velocity) < 0.25) {
+            velocity = 0;
+          }
+        }
+
+        if (velocity !== 0) {
+          var nextKhz = clamp(khz + velocity * dt, MIN_KHZ, MAX_KHZ);
+          if (nextKhz === MIN_KHZ || nextKhz === MAX_KHZ) {
+            velocity = 0;
+          }
+          khz = nextKhz;
+        }
+
+        var dist = Math.abs(khz - sweetSpot);
+        if (dist <= SWEET_SPOT_RADIUS) {
+          dwellMs += dt * 1000;
+        } else {
+          dwellMs = 0;
+        }
+        var signalRevealed = dwellMs >= SWEET_SPOT_DWELL_MS;
+
+        updateAudio(dist);
+        updateReadout(now, dist, signalRevealed);
+        drawWave(dt, dist);
+
+        requestAnimationFrame(frame);
+      }
+
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>

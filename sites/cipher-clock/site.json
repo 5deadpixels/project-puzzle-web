@@ -1,4 +1,4 @@
 {
   "title": "Cipher Clock Receiver",
-  "description": "Shortwave frequency tuner. Step up to 400 kHz to lock carrier."
+  "description": "Shortwave frequency tuner (10-1300 kHz). Sweep the dial to lock the hidden carrier."
 }
