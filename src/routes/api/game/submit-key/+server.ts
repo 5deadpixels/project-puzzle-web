@@ -1,6 +1,7 @@
 import { json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import { getActiveSession, submitSessionKey } from '#lib/server/game.ts';
+import { recordCompletedGame } from '#lib/server/orm.ts';
 import { SESSION_COOKIE } from '#lib/server/sessionStore.ts';
 
 export const POST: RequestHandler = async ({ cookies, locals, request }) => {
@@ -24,7 +25,23 @@ export const POST: RequestHandler = async ({ cookies, locals, request }) => {
 	}
 
 	const result = submitSessionKey(session, key);
-	if (result.ok || result.reason === 'EXPIRED') {
+	if (result.ok) {
+		const completedAt = new Date(session.completedAt ?? Date.now());
+		const { id: gameId } = await recordCompletedGame({
+			userId: locals.user.id,
+			secretKey: session.secretKey,
+			slugSecret: session.slugSecret,
+			startedAt: new Date(session.startedAt),
+			expiresAt: new Date(session.expiresAt),
+			completedAt,
+			durationMs: result.durationMs
+		});
+
+		cookies.delete(SESSION_COOKIE, { path: '/' });
+		return json({ ok: true, gameId, durationMs: result.durationMs });
+	}
+
+	if (result.reason === 'EXPIRED') {
 		cookies.delete(SESSION_COOKIE, { path: '/' });
 	}
 
