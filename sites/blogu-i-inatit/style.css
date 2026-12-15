@@ -1,0 +1,500 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html.bw-flash {
+  filter: grayscale(100%);
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #140000;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    #1a0000 0px,
+    #1a0000 18px,
+    #2e0000 18px,
+    #2e0000 36px,
+    #080808 36px,
+    #080808 54px
+  );
+  color: #ffffff;
+  font-family: "Comic Sans MS", "Chalkboard SE", "Comic Neue", cursive, sans-serif;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* ---------- Scrolling Marquee ---------- */
+.marquee-bar {
+  background: #ffff00;
+  color: #cc0000;
+  border-bottom: 5px solid #000000;
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 6px 0;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.marquee-track {
+  display: inline-block;
+  padding-left: 100%;
+  animation: agim-marquee 20s linear infinite;
+}
+
+@keyframes agim-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ---------- Caution Under-Construction Tape ---------- */
+.construction-tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffff00 0px,
+    #ffff00 14px,
+    #111111 14px,
+    #111111 28px
+  );
+  padding: 6px 10px;
+  text-align: center;
+  border-bottom: 4px solid #ff0000;
+}
+
+.construction-tape span {
+  display: inline-block;
+  background: #000000;
+  color: #00ff00;
+  padding: 3px 12px;
+  border: 3px dashed #ffff00;
+  font-family: "Courier New", Courier, monospace;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* ---------- Main Amateur Wrapper ---------- */
+.page-shell {
+  max-width: 860px;
+  margin: 18px auto 40px;
+  padding: 14px;
+  background: #0c0c0c;
+  border: 8px ridge #ff0000;
+  box-shadow: 10px 10px 0 #ffff00;
+}
+
+/* ---------- Header Banner ---------- */
+.hero-banner {
+  background: linear-gradient(180deg, #ff0000 0%, #8a0000 100%);
+  border: 6px outset #ffff00;
+  padding: 16px 14px;
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(30px, 6vw, 52px);
+  color: #ffff00;
+  text-shadow: 4px 4px 0 #000000, -2px -2px 0 #000000;
+  letter-spacing: 2px;
+  transform: rotate(-1.2deg);
+}
+
+.hero-subtitle {
+  margin: 10px 0 12px;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+  background: #000000;
+  display: inline-block;
+  padding: 5px 12px;
+  border: 3px dotted #00ffff;
+  transform: rotate(0.9deg);
+}
+
+.blink-warning {
+  margin: 10px auto 0;
+  max-width: 680px;
+  background: #000000;
+  color: #ff2222;
+  border: 4px solid #00ff00;
+  padding: 6px 10px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  animation: agim-blink 0.9s steps(2, start) infinite;
+}
+
+@keyframes agim-blink {
+  0%,
+  100% {
+    color: #ff2222;
+    background: #000000;
+  }
+  50% {
+    color: #ffff00;
+    background: #aa0000;
+  }
+}
+
+.visitor-box {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #000000;
+  border: 3px inset #cccccc;
+  padding: 4px 10px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 15px;
+  font-weight: 700;
+  color: #00ff00;
+}
+
+.counter-num {
+  background: #002200;
+  color: #00ff00;
+  padding: 2px 8px;
+  border: 2px solid #00ff00;
+  letter-spacing: 3px;
+}
+
+/* ---------- Clunky Jump Nav ---------- */
+.jump-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 18px;
+  background: #220022;
+  border: 5px dashed #00ffff;
+}
+
+.jump-nav a {
+  display: inline-block;
+  background: #c0c0c0;
+  color: #0000cc;
+  text-decoration: underline;
+  font-family: "Comic Sans MS", cursive, sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  padding: 6px 11px;
+  border: 4px outset #ffffff;
+}
+
+.jump-nav a:hover {
+  background: #ffff00;
+  color: #cc0000;
+}
+
+/* ---------- Crooked Rant Cards ---------- */
+.rant-section {
+  background: #181818;
+  border: 6px ridge #ffff00;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.rant-section.alt-red {
+  background: #220606;
+  border-color: #00ff00;
+}
+
+.rant-section.alt-blue {
+  background: #060e26;
+  border-color: #00ffff;
+}
+
+.rant-section.alt-purple {
+  background: #1f0524;
+  border-color: #ff6600;
+}
+
+.rant-title {
+  margin: 0 0 8px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: clamp(22px, 4vw, 32px);
+  color: #ffff00;
+  background: #cc0000;
+  display: inline-block;
+  padding: 4px 12px;
+  border: 4px outset #ff8888;
+  transform: rotate(-1deg);
+  letter-spacing: 1px;
+}
+
+.rant-date {
+  margin: 0 0 12px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00ff00;
+}
+
+.rant-body p {
+  margin: 0 0 13px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.highlight-yellow {
+  background: #ffff00;
+  color: #000000;
+  padding: 0 4px;
+}
+
+.highlight-red {
+  background: #ff0000;
+  color: #ffff00;
+  padding: 0 4px;
+}
+
+/* ---------- MS-Paint SVG Frame ---------- */
+.paint-frame {
+  margin: 12px auto 16px;
+  max-width: 500px;
+  background: #ffffff;
+  border: 6px inset #808080;
+  padding: 6px;
+  text-align: center;
+  transform: rotate(0.8deg);
+}
+
+.paint-frame svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.paint-caption {
+  margin: 6px 0 0;
+  background: #ffff00;
+  color: #000000;
+  padding: 4px 6px;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* ---------- Slap-The-Pigeon Minigame ---------- */
+.game-box {
+  background: #2b0000;
+  border: 6px double #00ff00;
+  padding: 14px;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.pigeon-target {
+  display: inline-block;
+  background: #ffffff;
+  border: 5px outset #ffff00;
+  padding: 8px;
+  cursor: pointer;
+  margin: 8px auto 10px;
+}
+
+.pigeon-target:hover {
+  border-color: #00ff00;
+}
+
+.pigeon-target.inverted {
+  filter: invert(1);
+}
+
+.rage-meter-wrap {
+  max-width: 460px;
+  margin: 10px auto;
+  background: #000000;
+  border: 4px inset #cccccc;
+  height: 28px;
+  overflow: hidden;
+}
+
+.rage-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(
+    90deg,
+    #ff0000 0px,
+    #ff0000 14px,
+    #ffff00 14px,
+    #ffff00 22px
+  );
+  transition: width 0.2s ease;
+}
+
+.rage-status {
+  margin: 6px 0 10px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 18px;
+  color: #00ff00;
+}
+
+/* ---------- Ugly Chunky 3D Buttons & Secret Payload Box ---------- */
+.chunky-btn {
+  background: #ff0000;
+  color: #ffff00;
+  border: 5px outset #ff9999;
+  padding: 9px 16px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.chunky-btn:hover {
+  background: #ffff00;
+  color: #000000;
+  border-color: #ffffff;
+}
+
+.chunky-btn:active {
+  border-style: inset;
+}
+
+.secret-box {
+  margin-top: 12px;
+  padding: 12px;
+  background: #000000;
+  border: 4px dashed #00ff00;
+  display: none;
+  text-align: left;
+}
+
+.secret-box.open {
+  display: block;
+}
+
+.payload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.payload-code {
+  font-family: "Courier New", Courier, monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #00ff00;
+  background: #002600;
+  border: 2px solid #00ff00;
+  padding: 6px 10px;
+  word-break: break-all;
+  user-select: all;
+  text-transform: none;
+}
+
+.copy-btn {
+  background: #00ff00;
+  color: #000000;
+  border: 4px outset #b8ffb8;
+  padding: 6px 12px;
+  font-family: Impact, "Arial Black", sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.copy-btn:hover {
+  background: #ffff00;
+}
+
+.empty-rant {
+  margin: 0;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffff00;
+}
+
+/* ---------- Guestbook ---------- */
+.guestbook-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.guest-entry {
+  background: #000000;
+  border: 3px solid #00ffff;
+  padding: 10px;
+}
+
+.guest-author {
+  margin: 0 0 4px;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 14px;
+  font-weight: 900;
+  color: #ffff00;
+}
+
+.guest-msg {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  text-align: center;
+  padding: 14px 10px;
+  background: #000000;
+  border: 5px groove #ff0000;
+  font-family: "Courier New", Courier, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: #00ffff;
+}
+
+/* ---------- RANDOM 3-10s "GO SHQIPTARRRRRRR" FULL-PAGE PAPYRUS LAYOVER ---------- */
+.shqiptar-pop {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 9999;
+  pointer-events: none;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #ffff00;
+  font-family: Papyrus, "Papyrus", fantasy, serif;
+  font-size: clamp(88px, 19vw, 260px);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 0.92;
+  text-align: center;
+  text-shadow: 6px 6px 0 #cc0000, -4px -4px 0 #000000, 0 0 28px rgba(0, 0, 0, 0.85);
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.shqiptar-pop.show {
+  display: flex;
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    margin: 8px;
+    padding: 10px;
+  }
+}

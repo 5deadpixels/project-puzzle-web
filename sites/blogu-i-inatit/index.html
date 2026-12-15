@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BLOGU I INATIT TË AGIMIT KUNDËR PËLLUMBAVE</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="shqiptar-pop" id="shqiptar-pop" aria-hidden="true">GO SHQIPTARRRRRRR</div>
+  <!-- Drop your sound file into sites/blogu-i-inatit/ as shqiptar.mp3, shqiptar.wav, or shqiptar.ogg -->
+  <audio id="shqiptar-audio" preload="auto">
+    <source src="shqiptar.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="marquee-bar">
+    <div class="marquee-track">
+      MIRË SE VINI NË BLOGUN TIM TË INATIT PËLLUMBAAT JANË ARMIQ TË VËRTETË TAKSISTAT JANË HAJDUTË ARKËTARII KURRË NUK KA KUSURR DHE KAFJA ËSHTË GJITHMONË E FTOHTË
+    </div>
+  </div>
+
+  <div class="construction-tape">
+    <span>FAQJA ËSHTË NË NDËRTIM E BËRA VETË ME NIPIN TIM ARDI 12 VJEÇ PAS SHKOLLËS MOS U QESHNI</span>
+  </div>
+
+  <div class="page-shell">
+    <header class="hero-banner">
+      <h1 class="hero-title">BLOGU I INATIT TË AGIMIT</h1>
+      <div>
+        <p class="hero-subtitle">FAQJA ZYRTARE E ZEMËRIMIT TIM KUNDËR PËLLUMBAVE DHE GJITHË NJERËZVE QË MË NERZITIN ÇDO DITË</p>
+      </div>
+      <div class="blink-warning">KUJDES NËSE JE PËLLUMB DIL JASHTË MENJËHERË NUK TË DUA KËTU</div>
+      <div>
+        <div class="visitor-box">
+          <span>TI JE VIZITORII</span>
+          <span class="counter-num">00047</span>
+        </div>
+      </div>
+    </header>
+
+    <nav class="jump-nav" aria-label="MENUJA E BLOGUT">
+      <a href="#godit">GODIT PËLLUMBIN</a>
+      <a href="#pellumbat">PËLLUMBAAT</a>
+      <a href="#taksisti">TAKSISTII</a>
+      <a href="#arketari">ARKËTARII</a>
+      <a href="#gjera-te-vogla">GJËRA TË VOGLA</a>
+      <a href="#vizitoret">LIBRI I VIZITORËVE</a>
+    </nav>
+
+    <!-- ================= SLAP THE PIGEON MINIGAME (PAYLOAD SLOT 1) ================= -->
+    <section id="godit" class="game-box">
+      <h2 class="rant-title">LOJA IME SEKRETE GODIT PËLLUMBIN 5 HERË</h2>
+      <p class="rant-date">KLIKO MBI KËTË PËLLUMB TË SHËMTUAR QË TË SHKARKOSH INATIN DHE TË HAPËSH SHËNIMIN TIM SEKRET</p>
+
+      <button type="button" class="pigeon-target" id="pigeon-target" aria-label="GODIT PËLLUMBIN">
+        <svg viewBox="0 0 360 200" width="320" height="178" role="img" aria-label="VIZATIM I SHËMTUAR I NJË PËLLUMBI">
+          <rect width="360" height="200" fill="#d9f2ff" />
+          <rect x="0" y="155" width="360" height="45" fill="#999999" />
+          <!-- Lumpy MS-Paint pigeon body -->
+          <ellipse cx="185" cy="116" rx="68" ry="38" fill="#8c929c" stroke="#000000" stroke-width="5" />
+          <circle cx="122" cy="76" r="28" fill="#7c828c" stroke="#000000" stroke-width="5" />
+          <!-- Shiny green neck smear -->
+          <path d="M126 96 Q148 106 164 95" fill="none" stroke="#00cc44" stroke-width="10" stroke-linecap="round" />
+          <!-- Smug angry eye -->
+          <circle cx="114" cy="70" r="8" fill="#ffff00" stroke="#000000" stroke-width="3" />
+          <circle cx="112" cy="70" r="3" fill="#ff0000" />
+          <line x1="102" y1="58" x2="128" y2="65" stroke="#000000" stroke-width="4" />
+          <!-- Crooked orange beak -->
+          <polygon points="94,76 68,85 96,91" fill="#ff8800" stroke="#000000" stroke-width="4" />
+          <!-- Wing scribble -->
+          <path d="M158 104 Q212 88 242 122 Q196 136 158 118 Z" fill="#5e646e" stroke="#000000" stroke-width="4" />
+          <!-- Stick legs -->
+          <line x1="168" y1="152" x2="164" y2="178" stroke="#ff5500" stroke-width="5" />
+          <line x1="204" y1="152" x2="210" y2="178" stroke="#ff5500" stroke-width="5" />
+          <!-- Angry MS-Paint red X -->
+          <line x1="20" y1="16" x2="340" y2="186" stroke="#ff0000" stroke-width="9" opacity="0.72" />
+          <line x1="340" y1="16" x2="20" y2="186" stroke="#ff0000" stroke-width="9" opacity="0.72" />
+          <text x="180" y="34" text-anchor="middle" font-family="Impact, sans-serif" font-size="24" fill="#cc0000">KLIKO KËTU GODIT PËLLUMBIN</text>
+        </svg>
+      </button>
+
+      <div class="rage-meter-wrap" aria-hidden="true">
+        <div class="rage-meter-fill" id="rage-meter-fill"></div>
+      </div>
+      <p class="rage-status" id="rage-status">NIVELI I INATIT 0 NGA 5 KLIKO MBI PËLLUMBIN</p>
+
+      <div class="secret-box" id="secret-box-0" aria-live="polite"></div>
+    </section>
+
+    <!-- ================= MEGA RANT 1: PIGEONS ================= -->
+    <article id="pellumbat" class="rant-section">
+      <h2 class="rant-title">PËLLUMBAAT E SHESHIT SKËNDERBEJJ JANË MAFIA E VËRTETË</h2>
+      <p class="rant-date">SHKRUAR SOT NË MËNGJESS NGA AGIMI QË SFLEN DOT NGA INATI</p>
+
+      <div class="rant-body">
+        <p>
+          NUK E DI ÇFARË LLOJ KRIJESE PA TURP ËSHTË PËLLUMBI PO NË KËTË QYTET ATA ECIIN NËPËR TROTUAR SIKUR PAGUAJNË QIRA DHE TAKSA KOMUNALE UNË ECI DREJT TYRE ME HAPA TË RËNDË DHE PËLLUMBII NUK FLUTURON JO AI VETËM ECËN PAK MË SHPEJT NGA NJËRA ANË NË TJETRËN DHE MË SHEH NË SY ME ATË SYRIN E TIJ TË VERDHË PA ASNJË FRIKË DHE MENDON ME VETE KUSH JE TI QË PO MË PRISH SHËTITJEN
+        </p>
+        <p>
+          DJE NË MËNGJESS BLEVA NJË <span class="highlight-yellow">BYREKUU ME SPINAQ TË NXEHTË</span> QË MË KUSHTON 120 LEK DHE SAPO HAPA LETRËN U UL NJË PËLLUMB I SHËNDOSHË SA NJË PULË FIKS MBI TAVOLINËN TIME DHE FILLOI TË TUNDË KOKËN PARA PRAPA SIKUR PO DËGJON MUZIKË TË LARTË UNË I THASHË IK ORE PIS DHE AI MË PA DHE HËNGRI NJË COPË KORE BYREKU DHE U KTHYE NGA SHOQET E TIJA TË QESHIN ME MUA NUK JANË ZOGJ ATA JANË <span class="highlight-red">MINJ ME KRAHË QË KANË HUMBUR ÇDO RESPEKT PËR NJERËZIMIN</span>
+        </p>
+        <p>
+          DHE MOS TË FLAS PËR XHUPIN TIM TË PASTËR SAPO E NXORA NGA LAVATRIÇJA DHE DOLA PESË MINUTA NË BULEVARD KUR NJË PËLLUMB SNIPER NGA KATII I PESTË MË GJUJTI FIKS NË SHPATULL SIKUR KA RADAR USHTARAK PSE NUK GJUJNË MBI ASFALT PSE NUK GJUJNË MBI PEMË JO GJITHMONË MBI XHUPIN TIM TË ZI TË SAPO LARË MË KA ARDHUR NË MAJË TË HUNDËS ME KËTA PËLLUMBAAT E NDYRË QË RRIJNË NË GRUMBULLA SI BANDË LAGJEJE
+        </p>
+      </div>
+    </article>
+
+    <!-- ================= MEGA RANT 2: TAXI DRIVERS (PAYLOAD SLOT 2) ================= -->
+    <article id="taksisti" class="rant-section alt-red">
+      <h2 class="rant-title">TAKSISTII HAJDUT QË I PRISHET TAKSIMETRI FIKS KUR HYP UNË</h2>
+      <p class="rant-date">SHKRUAR PAS NJË UDHËTIMI 400 METRA QË KUSHTON SA NJË BILETË AVIONI</p>
+
+      <div class="paint-frame">
+        <svg viewBox="0 0 460 190" role="img" aria-label="VIZATIM I NJË TAKSIE TË VERDHË HAJDUTE">
+          <rect width="460" height="190" fill="#ffe6cc" />
+          <rect x="0" y="146" width="460" height="44" fill="#333333" />
+          <!-- Crooked yellow taxi -->
+          <polygon points="72,138 92,82 146,56 296,56 350,86 386,102 392,138" fill="#ffcc00" stroke="#000000" stroke-width="5" />
+          <rect x="148" y="68" width="66" height="32" fill="#88ddff" stroke="#000000" stroke-width="4" />
+          <rect x="226" y="68" width="70" height="32" fill="#88ddff" stroke="#000000" stroke-width="4" />
+          <!-- Roof sign -->
+          <rect x="184" y="32" width="92" height="24" fill="#ffffff" stroke="#000000" stroke-width="4" />
+          <text x="230" y="49" text-anchor="middle" font-family="Impact, sans-serif" font-size="16" fill="#cc0000">1200 LEK</text>
+          <!-- Wheels -->
+          <circle cx="136" cy="142" r="24" fill="#111111" stroke="#000000" stroke-width="4" />
+          <circle cx="136" cy="142" r="9" fill="#cccccc" />
+          <circle cx="326" cy="142" r="24" fill="#111111" stroke="#000000" stroke-width="4" />
+          <circle cx="326" cy="142" r="9" fill="#cccccc" />
+          <!-- Smug pigeon sitting on taxi hood -->
+          <ellipse cx="364" cy="84" rx="18" ry="11" fill="#7c828c" stroke="#000000" stroke-width="3" />
+          <circle cx="348" cy="74" r="8" fill="#7c828c" stroke="#000000" stroke-width="3" />
+          <text x="230" y="128" text-anchor="middle" font-family="Impact, sans-serif" font-size="18" fill="#000000">TAKSIMETRI U PRISH SOT</text>
+        </svg>
+        <p class="paint-caption">VIZATIM I SAKTË I TAKSISTIT ME NJË PËLLUMB BASHKËPUNËTOR MBI KOFANO</p>
+      </div>
+
+      <div class="rant-body">
+        <p>
+          HYRA NË TAKSI SEPSE PO BINTE SHI DHE KISHA VETËM DY BLLOQE PËR TË SHKUAR DHE SAPO MBYLLA DERËN TAKSISTII MË KTHEHET ME NJË BUZËQESHJE FALCO DHE MË THOTË ORE SHOKU TAKSIMETRI U PRISH FIKS PESË MINUTA MË PARË PO MOS U MERAKOS E RREGULLOJMË NE BASHKË ÇFARË DO TË THOTË E RREGULLOJMË NE BASHKË QË DO MË VJEEDHËSH ME SY HAPUR DHE DO MË BËSH XHIRO NËPËR TRE RRETHRROTULLIME KOT SA PËR TË THËNË KISHTE TRAFIK
+        </p>
+        <p>
+          RADIOJA BËRTISTE SA MË ÇAU VESHËT XHAMAT I KISHTE MBYLLUR SE THOSHTE MË RREH KORRENTI NDËRSA BRENDA KISHTE TYM DHE AROMË PEME PLASTIKE VANILJE QË TË ZË FRYMËN KUR ARRITËM PAS KATËR MINUTASH MË THA <span class="highlight-yellow">1200 LEK</span> UNË I THASHË A MË SOLLE NË DURRËS APO NË KËND TË RRUGËS DHE AI MË THA KA RRITUR NAFTA ORE SHOKU DHE FIKS NË ATË SEKONDË QË ZBRITA ME INAT NJË PËLLUMB U UL MBI XHAMIN E TAKSISË DHE PO MË SHIHTE SIKUR ISHIN ORTAKË NË KRIM
+        </p>
+      </div>
+
+      <button type="button" class="chunky-btn" id="btn-slot-1">SHIKO FATURËN E VJEDHUR TË TAKSISTIT</button>
+      <div class="secret-box" id="secret-box-1" aria-live="polite"></div>
+    </article>
+
+    <!-- ================= MEGA RANT 3: SUPERMARKET CASHIER (PAYLOAD SLOT 3) ================= -->
+    <article id="arketari" class="rant-section alt-blue">
+      <h2 class="rant-title">ARKËTARII NË MARKET QË SHEH KUTINË PLOT ME MONEDHA DHE THOTË SKAM KUSURR</h2>
+      <p class="rant-date">SHKRUAR ME DUAR QË MË DRIDHEN PASI MË DHA DY KARAMELE NË VEND TË 30 LEKËVE</p>
+
+      <div class="paint-frame">
+        <svg viewBox="0 0 460 190" role="img" aria-label="VIZATIM I ARKËS SË MARKETIT PA KUSUR">
+          <rect width="460" height="190" fill="#e6ffe6" />
+          <!-- Wonky cash register -->
+          <rect x="112" y="42" width="236" height="122" fill="#cccccc" stroke="#000000" stroke-width="5" />
+          <rect x="134" y="56" width="192" height="36" fill="#002200" stroke="#000000" stroke-width="4" />
+          <text x="230" y="80" text-anchor="middle" font-family="Courier New, monospace" font-size="20" font-weight="bold" fill="#00ff00">970 LEK TOTAL</text>
+          <!-- Open coin drawer full of yellow coins -->
+          <rect x="124" y="106" width="212" height="46" fill="#555555" stroke="#000000" stroke-width="4" />
+          <circle cx="152" cy="129" r="12" fill="#ffcc00" stroke="#000000" stroke-width="3" />
+          <circle cx="182" cy="129" r="12" fill="#ffcc00" stroke="#000000" stroke-width="3" />
+          <circle cx="212" cy="129" r="12" fill="#ffcc00" stroke="#000000" stroke-width="3" />
+          <circle cx="242" cy="129" r="12" fill="#ffcc00" stroke="#000000" stroke-width="3" />
+          <circle cx="272" cy="129" r="12" fill="#ffcc00" stroke="#000000" stroke-width="3" />
+          <circle cx="302" cy="129" r="12" fill="#ffcc00" stroke="#000000" stroke-width="3" />
+          <text x="230" y="28" text-anchor="middle" font-family="Impact, sans-serif" font-size="20" fill="#cc0000">A KE 30 LEK TË IMËTA ORE SHOKU</text>
+        </svg>
+        <p class="paint-caption">ARKA PLOT ME MONEDHA POR PRAPË MË JEP DY KARAMELE TË FORTA SI GUR</p>
+      </div>
+
+      <div class="rant-body">
+        <p>
+          SHKOJ NË MARKET PËR NJË KOS DHE NJË BUKË DHE PRISJA NË RADHË 15 MINUTA SEPSE ARKËTARII E KALON BARKODIN ME SHPEJTËSINË E NJË BRESHKE QË PO FLE GJUMË BEEP PASTAJ SHIKON TAVANIN PASTAJ RREGULLON FLOKËT PASTAJ MË THOTË 970 LEK UNË I JAP NJË 1000 LEKËSH TË RREGULLT DHE AI PSHËRTIN SIKUR I DHASHË NJË GUR 50 KILO NË DORË DHE MË PYET A KE 30 LEK TË IMËTA
+        </p>
+        <p>
+          ORE TI JE ULUR MBI NJË ARKË PLOT ME MONEDHA QË SHKËLQEJNË SI THESAR PIRATËSH UNË PO I SHOH ME SYTË E MI 20 LEKËSHAT DHE 10 LEKËSHAT BRENDA NË SIRTAR DHE AI PRAPË MË JEP <span class="highlight-yellow">DY KARAMELE MENTE TË SKADUARA QË TË THYEJNË DHËMBËT</span> DHE MË MER 15 LEK PËR NJË QESE MË TË HOLLË SE PËLKU I MERIMANGËS SAPO DOLA NGA DERA E MARKETIT QESEJA U ÇA NË MES DOMATET RROKULLISEN NËPËR TROTUAR DHE KATËR PËLLUMBAAT U HODHËN MENJËHERË TË HANË DOMATET E MIA SIKUR ISHIN NË DASMË
+        </p>
+      </div>
+
+      <button type="button" class="chunky-btn" id="btn-slot-2">KONTROLLO KUSURIN E HUMBUR NË ARKË</button>
+      <div class="secret-box" id="secret-box-2" aria-live="polite"></div>
+    </article>
+
+    <!-- ================= MEGA RANT 4: SMALL DAILY THINGS ================= -->
+    <article id="gjera-te-vogla" class="rant-section alt-purple">
+      <h2 class="rant-title">GJËRA TË VOGLA QË MË ÇMENDIN ÇDO DITË TË ZOTIT</h2>
+      <p class="rant-date">LISTA IME E GJATË E INATEVE TË PËRDITSHME QË NUK MBARON KURRË</p>
+
+      <div class="rant-body">
+        <p>
+          E PARA KUR POROSIS NJË <span class="highlight-yellow">ESPRESOO TË SHKURTËR</span> DHE KAMARIERI MË SJELL NJË FILXHAN QË TË DJEG GISHTAT SA NUK E KAP DOT PO KUR PI KAFEN BRENDA ËSHTË E VAKËT SI UJË ÇEZME SI ARRIJNË TA BËJNË FILXHANIN 500 GRADË DHE KAFEN 20 GRADË KJO ËSHTË SHKENCË E ZEZË
+        </p>
+        <p>
+          E DYTA KUR PRES ASSHENSORIN NË PALLAT DHE AI NDALON NË KATIN E PARË DHE HYP NJË DJALË 20 VJEÇ QË MUND TË NGJISTE 12 SHKALLË ME KËMBË DHE PASTAJ DERËT E AUTOBUZIT URBAN QË KËRCASIN SI SHARRË HEKURI DHE TË MBYLLEN FIKS NË SUP NDËRSA SHOFERI NUK SHIKON FARE NË PASQYRË
+        </p>
+        <p>
+          E TRETA KOMSHIU IM QË E PARKON MAKINËN ÇDO NATË NË MES TË DY VIJAVE TË BARDHA SIKUR KA BLERË GJITHË PALLATIN DHE INTERNETI QË MË IKËN FIKS NË SEKONDËN KUR PËRFUNDOJ NJË SHKRIM TË GJATË NË BLOG DHE PASTAJ HAP DRITAREN TË MARR PAK AJËR DHE ÇFARË SHOH NË BALLKONIN TIM NJË PËLLUMB I TRASHË QË PO MË SHIKON NGA PRAGII I DRITARES DHE PO BËN GURR GURR NË ORËN 6 TË MËNGJESIT <span class="highlight-red">MJAFT MË ME KËTA PËLLUMBAAT DO SHKOJ TË JETOJ NË MAL</span>
+        </p>
+      </div>
+    </article>
+
+    <!-- ================= FAKE GUESTBOOK ================= -->
+    <section id="vizitoret" class="rant-section">
+      <h2 class="rant-title">LIBRI I VIZITORËVE MOS SHKRUANI KOT</h2>
+      <p class="rant-date">KOMENTET E FUNDIT QË MË KANË LËNË NË FAQEN TIME</p>
+
+      <div class="guestbook-list">
+        <div class="guest-entry">
+          <p class="guest-author">ARDI NIPI 12 VJEÇ</p>
+          <p class="guest-msg">XHAXH AGIM TA RREGULLOVA FAQEN ME NGJYRA TË KUQE DHE TË VERDHA QË TË DUKET SHUMMM E BUKUR MË JEP 200 LEK PËR AKULLORE</p>
+        </div>
+        <div class="guest-entry">
+          <p class="guest-author">BESA NGA KATII 4</p>
+          <p class="guest-msg">AGIM KE SHUMË TË DREJTË EDHE MUA MË MORI NJË PËLLUMB GJYSËM SIMITE DJE TEK STACIONI I AUTOBUZIT JANË BËRË PA TURP FARE</p>
+        </div>
+        <div class="guest-entry">
+          <p class="guest-author">NJË PËLLUMB I SHESHIT</p>
+          <p class="guest-msg">GURR GURR BYREKUU YT ISHTE SHUMMM I SHIJSHËM NESËR DO VIJ PRAPË ME TETË SHOKË TË TJERË TEK BALLKONI YT</p>
+        </div>
+        <div class="guest-entry">
+          <p class="guest-author">AGIMI VETË</p>
+          <p class="guest-msg">KUSH TA DHA TASTIERËN TY ORE PËLLUMB I NDYRË ARDI FSHIJE MENJËHERË KËTË KOMENT SE PO THYEJ KOMPJUTERIN</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      BLOGU I INATIT TË AGIMIT 2007 E BËRË NË SHTËPI PA ASNJË PËLLUMB TË LEJUAR
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var payloads = [
+        "{{GAME_PAYLOAD}}".trim(),
+        "{{GAME_PAYLOAD}}".trim(),
+        "{{GAME_PAYLOAD}}".trim()
+      ];
+
+      var emptyMessages = [
+        "SHËNIMI SEKRET ËSHTË BOSH SOT PËLLUMBAAT E HËNGRËN EDHE KËTË LETËR",
+        "FATURA E TAKSISTIT ËSHTË BOSH ASNJË KOD I FSHEHUR NË KËTË XHIRO HAJDUTËSH",
+        "NË ARKË NUK KA AS KUSURR AS KOD VETËM DY KARAMELE TË FORTA SI GUR"
+      ];
+
+      function renderSecret(boxEl, index) {
+        var val = payloads[index];
+        boxEl.textContent = "";
+        if (val) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = val;
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "copy-btn";
+          copyBtn.textContent = "KOPJO";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(val).then(function () {
+                copyBtn.textContent = "U KOPJUA";
+                setTimeout(function () { copyBtn.textContent = "KOPJO"; }, 1400);
+              });
+            }
+          });
+          row.appendChild(code);
+          row.appendChild(copyBtn);
+          boxEl.appendChild(row);
+        } else {
+          var p = document.createElement("p");
+          p.className = "empty-rant";
+          p.textContent = emptyMessages[index];
+          boxEl.appendChild(p);
+        }
+        boxEl.classList.add("open");
+      }
+
+      // Slot 0: Slap the pigeon 5 times
+      var slaps = 0;
+      var pigeonBtn = document.getElementById("pigeon-target");
+      var meterFill = document.getElementById("rage-meter-fill");
+      var rageStatus = document.getElementById("rage-status");
+      var box0 = document.getElementById("secret-box-0");
+
+      pigeonBtn.addEventListener("click", function () {
+        pigeonBtn.classList.toggle("inverted");
+        if (slaps < 5) {
+          slaps += 1;
+          meterFill.style.width = String(slaps * 20) + "%";
+        }
+        if (slaps < 5) {
+          rageStatus.textContent = "NIVELI I INATIT " + slaps + " NGA 5 GODITE PRAPË PËLLUMBIN";
+        } else {
+          rageStatus.textContent = "INATI MAKSIMAL U ARRIT SHËNIMI IM SEKRET U HAP";
+          renderSecret(box0, 0);
+        }
+      });
+
+      // Slot 1: Taxi stolen receipt button
+      var btn1 = document.getElementById("btn-slot-1");
+      var box1 = document.getElementById("secret-box-1");
+      btn1.addEventListener("click", function () {
+        if (box1.classList.contains("open")) {
+          box1.classList.remove("open");
+          btn1.textContent = "SHIKO FATURËN E VJEDHUR TË TAKSISTIT";
+        } else {
+          renderSecret(box1, 1);
+          btn1.textContent = "MBYLL FATURËN E TAKSISTIT";
+        }
+      });
+
+      // Slot 2: Cashier missing change button
+      var btn2 = document.getElementById("btn-slot-2");
+      var box2 = document.getElementById("secret-box-2");
+      btn2.addEventListener("click", function () {
+        if (box2.classList.contains("open")) {
+          box2.classList.remove("open");
+          btn2.textContent = "KONTROLLO KUSURIN E HUMBUR NË ARKË";
+        } else {
+          renderSecret(box2, 2);
+          btn2.textContent = "MBYLL SIRTARIN E ARKËS";
+        }
+      });
+
+      // Random 3-10 second "GO SHQIPTARRRRRRR" instant Papyrus layover + sound
+      var popEl = document.getElementById("shqiptar-pop");
+      var popAudio = document.getElementById("shqiptar-audio");
+      function playPopSound() {
+        if (!popAudio) return;
+        try {
+          popAudio.currentTime = 0;
+          var p = popAudio.play();
+          if (p && typeof p.catch === "function") {
+            p.catch(function () {});
+          }
+        } catch (_) {}
+      }
+      function scheduleShqiptarPop() {
+        var delay = 3000 + Math.floor(Math.random() * 7000);
+        setTimeout(function () {
+          popEl.classList.add("show");
+          playPopSound();
+          setTimeout(function () {
+            popEl.classList.remove("show");
+            scheduleShqiptarPop();
+          }, 1500);
+        }, delay);
+      }
+      scheduleShqiptarPop();
+
+      // Random 17-35 second full-page black & white flash for 500ms
+      function scheduleBwFlash() {
+        var delay = 17000 + Math.floor(Math.random() * 18001);
+        setTimeout(function () {
+          document.documentElement.classList.add("bw-flash");
+          setTimeout(function () {
+            document.documentElement.classList.remove("bw-flash");
+            scheduleBwFlash();
+          }, 500);
+        }, delay);
+      }
+      scheduleBwFlash();
+    })();
+  </script>
+</body>
+</html>

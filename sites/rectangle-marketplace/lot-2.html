@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  ========================================================================
+  LOT TEMPLATE — Duplicate this file to add a new rectangle lot.
+  ========================================================================
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT: Page Title -->
+  <title>Lot II — 88 × 54 px (#6E1F2A) | The Rectangle Marketplace</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="salon-bar">
+    <div class="salon-bar-inner">
+      <span>London • Geneva • Mayfair</span>
+      <span>Private Viewing Room • Lot II</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="crest-link" href="index.html">
+        <svg class="crest-svg" viewBox="0 0 84 54" aria-hidden="true">
+          <rect x="3" y="3" width="78" height="48" fill="none" stroke="#9a7b3f" stroke-width="1.4" />
+          <rect x="9" y="9" width="66" height="36" fill="none" stroke="#161513" stroke-width="1" />
+          <rect x="26" y="18" width="32" height="18" fill="#161513" />
+        </svg>
+        <span class="house-name">The Rectangle Marketplace</span>
+      </a>
+      <p class="house-motto">Unchamfered Specimens of Distinguished Dimension &amp; Chrominance</p>
+    </div>
+  </header>
+
+  <main class="gallery-wrap">
+    <nav class="breadcrumb" aria-label="Lot Navigation">
+      <a href="index.html">← Return to Auction Catalogue</a>
+      <div>
+        <a href="lot-1.html">← Previous Lot</a>
+        &nbsp;•&nbsp;
+        <a href="lot-3.html">Next Lot →</a>
+      </div>
+    </nav>
+
+    <div class="lot-room-grid">
+      <section class="exhibition-frame" aria-label="Specimen Exhibition">
+        <div class="plinth-stage exhibition-plinth">
+          <!-- True 88x54 diminutive rectanglette floating in a vast museum plinth -->
+          <div class="specimen-rect" style="width: 88px; height: 54px; background: #6e1f2a;" role="img" aria-label="Diminutive claret rectanglette, 88 by 54 pixels, colour #6E1F2A"></div>
+        </div>
+        <p class="exhibition-caption">
+          Displayed at exact unmagnified 1:1 scale. Opera glasses are available upon written request to the usher.
+        </p>
+      </section>
+
+      <aside class="bidding-desk" aria-label="Bidding Desk">
+        <div>
+          <p class="section-kicker">Lot II • Diminutive Rectanglette</p>
+          <h1 class="lot-heading">A Restraint-Class Claret Rectanglette</h1>
+        </div>
+
+        <div class="trait-plaque">
+          <div>
+            <span class="trait-label">Dimensions</span>
+            <span class="trait-value">88 × 54 px</span>
+          </div>
+          <div>
+            <span class="trait-label">Colour</span>
+            <span class="trait-value"><span class="color-swatch" style="background: #6e1f2a;"></span>#6E1F2A</span>
+          </div>
+        </div>
+
+        <div class="current-bid-panel">
+          <div>
+            <span class="trait-label">Standing Bid</span>
+            <span class="bid-amount" id="current-bid">34,000 gns.</span>
+          </div>
+          <span class="bid-count" id="bid-count">4 Bids Recorded</span>
+        </div>
+
+        <div class="desk-actions">
+          <button type="button" class="luxury-btn" id="raise-paddle-btn">Raise Paddle (+1,000 gns.)</button>
+          <button type="button" class="luxury-btn secondary" id="provenance-btn">Inspect Provenance Certificate</button>
+          <p class="bid-notice" id="bid-notice" aria-live="polite"></p>
+        </div>
+
+        <div class="certificate-box" id="provenance-cert" aria-live="polite">
+          <p class="cert-kicker">Lot II • Wax-Sealed Provenance Certificate</p>
+          <div id="provenance-output"></div>
+        </div>
+
+        <div>
+          <p class="ledger-title">Bid Ledger</p>
+          <ul class="bid-ledger" id="bid-ledger">
+            <li><span class="bidder-name"><span class="paddle-tag">№ 004</span>The Dowager Countess of Kensington</span><span class="bidder-sum">34,000 gns.</span></li>
+            <li><span class="bidder-name"><span class="paddle-tag">№ 203</span>The Marquess of Oxblood</span><span class="bidder-sum">33,000 gns.</span></li>
+            <li><span class="bidder-name"><span class="paddle-tag">№ 117</span>Sir Barnaby Sterling-Cuff</span><span class="bidder-sum">32,000 gns.</span></li>
+            <li><span class="bidder-name"><span class="paddle-tag">№ 088</span>Lady Beatrice Ashworth-Hume</span><span class="bidder-sum">31,000 gns.</span></li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    <section class="salon-comments" aria-label="Connoisseurs' Salon Commentary">
+      <div class="salon-comments-head">
+        <div>
+          <p class="section-kicker">Peer-Reviewed Disquisitions</p>
+          <h2>The Connoisseurs' Salon</h2>
+        </div>
+        <span class="bid-count" id="comment-count">3 Recorded Remarks</span>
+      </div>
+
+      <div class="comment-stream" id="comment-stream">
+        <article class="salon-note">
+          <div class="salon-note-meta">
+            <div><span class="patron-author">The Dowager Countess of Kensington</span><span class="patron-title">Patroness of Miniature Forms</span></div>
+            <span class="note-time">Three Hours Past</span>
+          </div>
+          <p>
+            Ah, at last—a true rectanglette of unimpeachable breeding. Only the nouveau riche clamour for sprawling 400-pixel monstrosities. Eighty-eight by fifty-four speaks in a whisper, as wealth ought to do.
+          </p>
+        </article>
+
+        <article class="salon-note">
+          <div class="salon-note-meta">
+            <div><span class="patron-author">Sir Barnaby Sterling-Cuff</span><span class="patron-title">Keeper of the Pocket Oblong</span></div>
+            <span class="note-time">Ninety Minutes Past</span>
+          </div>
+          <p>
+            Charming little rectanglette, though I confess 88 pixels in width borders ever so slightly upon the theatrical. In my youth, a gentleman asserted his pedigree with a 62-pixel specimen and thought nothing of it.
+          </p>
+        </article>
+
+        <article class="salon-note">
+          <div class="salon-note-meta">
+            <div><span class="patron-author">The Marquess of Oxblood</span><span class="patron-title">Chrominance Purist</span></div>
+            <span class="note-time">Twenty Minutes Past</span>
+          </div>
+          <p>
+            That #6E1F2A tincture is sheer port wine decanted into geometry. I have already instructed my banker to liquidate two Leicestershire farms should bidding exceed forty thousand guineas.
+          </p>
+        </article>
+      </div>
+
+      <div class="composer-box">
+        <h3>Inscribe a Remark in the Salon Ledger</h3>
+        <p class="composer-hint">Select an approved aristocratic observation below or compose your own critique. <em>(House whisper: uttering the &ldquo;plain word&ldquo; in the Salon summons a private dispatch from the Curatorial Secretary.)</em></p>
+        <div class="preset-row">
+          <button type="button" class="preset-chip" data-preset="Such exquisite modesty! A rectanglette of 88 by 54 pixels renders all larger oblongs positively boorish.">“Such exquisite modesty…”</button>
+          <button type="button" class="preset-chip" data-preset="I had to lean in thrice with my lorgnette—which is precisely how one knows it is worth thirty-four thousand guineas.">“I had to lean in with my lorgnette…”</button>
+          <button type="button" class="preset-chip" data-preset="The #6E1F2A chrominance is passable, though a hair brighter than my family's ancestral claret swatch.">“Passable #6E1F2A chrominance…”</button>
+        </div>
+        <form class="composer-form" id="comment-form">
+          <input type="text" class="composer-input" id="patron-name" value="Visiting Patron (Paddle № 999)" aria-label="Patron Name" />
+          <textarea class="composer-textarea" id="patron-remark" placeholder="Deliver a suitably refined observation upon this rectanglette..."></textarea>
+          <div>
+            <button type="submit" class="luxury-btn">Inscribe Remark</button>
+          </div>
+        </form>
+        <div class="certificate-box" id="salon-secret-cert" aria-live="polite">
+          <p class="cert-kicker">Private Dispatch • Curatorial Secretary's Summons</p>
+          <div id="salon-secret-output"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="salon-footer">
+    <p>The Rectangle Marketplace • Lot II Viewing Room • Strictly 88 × 54 px • #6E1F2A</p>
+  </footer>
+
+  <script>
+    (function () {
+      var payload = "{{GAME_PAYLOAD}}".trim();
+      var commentPayload = "{{GAME_PAYLOAD}}".trim();
+      var currentBid = 34000;
+      var step = 1000;
+      var bidTotal = 4;
+      var rivalRetorts = [
+        "The Dowager Countess clutches her pearls—one does not lightly outbid Kensington for a rectanglette.",
+        "Sir Barnaby mutters that Paddle № 999 clearly possesses 'more guineas than modesty.'",
+        "The Marquess of Oxblood signals his footman for smelling salts."
+      ];
+      var retortIdx = 0;
+
+      var bidAmountEl = document.getElementById("current-bid");
+      var bidCountEl = document.getElementById("bid-count");
+      var bidNoticeEl = document.getElementById("bid-notice");
+      var ledgerEl = document.getElementById("bid-ledger");
+      var raiseBtn = document.getElementById("raise-paddle-btn");
+      var provBtn = document.getElementById("provenance-btn");
+      var provCert = document.getElementById("provenance-cert");
+      var provOut = document.getElementById("provenance-output");
+
+      function formatGns(n) {
+        return n.toLocaleString("en-US") + " gns.";
+      }
+
+      function revealCertificate() {
+        provOut.textContent = "";
+        if (payload) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = payload;
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "luxury-btn compact";
+          copyBtn.textContent = "Copy Cipher";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(payload).then(function () {
+                copyBtn.textContent = "Copied";
+                setTimeout(function () { copyBtn.textContent = "Copy Cipher"; }, 1400);
+              });
+            }
+          });
+          row.appendChild(code);
+          row.appendChild(copyBtn);
+          provOut.appendChild(row);
+        } else {
+          var p = document.createElement("p");
+          p.className = "cert-empty";
+          p.textContent = "No hidden cipher resides within this modest rectanglette—merely 4,752 pixels of unimpeachable #6E1F2A.";
+          provOut.appendChild(p);
+        }
+        provCert.classList.add("open");
+        provBtn.textContent = "Reseal Provenance Certificate";
+      }
+
+      raiseBtn.addEventListener("click", function () {
+        currentBid += step;
+        bidTotal += 1;
+        bidAmountEl.textContent = formatGns(currentBid);
+        bidCountEl.textContent = bidTotal + " Bids Recorded";
+        var li = document.createElement("li");
+        var left = document.createElement("span");
+        left.className = "bidder-name";
+        var tag = document.createElement("span");
+        tag.className = "paddle-tag";
+        tag.textContent = "№ 999";
+        left.appendChild(tag);
+        left.appendChild(document.createTextNode("Visiting Patron"));
+        var right = document.createElement("span");
+        right.className = "bidder-sum";
+        right.textContent = formatGns(currentBid);
+        li.appendChild(left);
+        li.appendChild(right);
+        ledgerEl.insertBefore(li, ledgerEl.firstChild);
+        bidNoticeEl.textContent = rivalRetorts[retortIdx % rivalRetorts.length];
+        retortIdx += 1;
+        revealCertificate();
+      });
+
+      provBtn.addEventListener("click", function () {
+        if (provCert.classList.contains("open")) {
+          provCert.classList.remove("open");
+          provBtn.textContent = "Inspect Provenance Certificate";
+        } else {
+          revealCertificate();
+        }
+      });
+
+      var streamEl = document.getElementById("comment-stream");
+      var commentCountEl = document.getElementById("comment-count");
+      var commentForm = document.getElementById("comment-form");
+      var nameInput = document.getElementById("patron-name");
+      var remarkInput = document.getElementById("patron-remark");
+      var salonSecretCert = document.getElementById("salon-secret-cert");
+      var salonSecretOut = document.getElementById("salon-secret-output");
+      var totalComments = 3;
+
+      function revealSalonSecret() {
+        salonSecretOut.textContent = "";
+        if (commentPayload) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = commentPayload;
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "luxury-btn compact";
+          copyBtn.textContent = "Copy Cipher";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(commentPayload).then(function () {
+                copyBtn.textContent = "Copied";
+                setTimeout(function () { copyBtn.textContent = "Copy Cipher"; }, 1400);
+              });
+            }
+          });
+          row.appendChild(code);
+          row.appendChild(copyBtn);
+          salonSecretOut.appendChild(row);
+        } else {
+          var p = document.createElement("p");
+          p.className = "cert-empty";
+          p.textContent = "The Dowager gasps at your plain utterance of 'rectangle', and the Secretary quietly reports that no cipher awaits in Lot II's Salon Ledger tonight.";
+          salonSecretOut.appendChild(p);
+        }
+        salonSecretCert.classList.add("open");
+      }
+
+      function appendComment(author, text) {
+        var art = document.createElement("article");
+        art.className = "salon-note";
+        var meta = document.createElement("div");
+        meta.className = "salon-note-meta";
+        var who = document.createElement("div");
+        var strong = document.createElement("span");
+        strong.className = "patron-author";
+        strong.textContent = author || "Visiting Patron";
+        var sub = document.createElement("span");
+        sub.className = "patron-title";
+        sub.textContent = "Accredited Bidder";
+        who.appendChild(strong);
+        who.appendChild(sub);
+        var time = document.createElement("span");
+        time.className = "note-time";
+        time.textContent = "Just Inscribed";
+        meta.appendChild(who);
+        meta.appendChild(time);
+        var body = document.createElement("p");
+        body.textContent = text;
+        art.appendChild(meta);
+        art.appendChild(body);
+        streamEl.appendChild(art);
+        totalComments += 1;
+        commentCountEl.textContent = totalComments + " Recorded Remarks";
+        if (/\brectangles?\b/i.test(text)) {
+          revealSalonSecret();
+        }
+      }
+
+      document.querySelectorAll(".preset-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          appendComment(nameInput.value.trim(), chip.getAttribute("data-preset"));
+        });
+      });
+
+      commentForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var text = remarkInput.value.trim();
+        if (!text) return;
+        appendComment(nameInput.value.trim(), text);
+        remarkInput.value = "";
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Rectangle Marketplace — Private Orthogonal Auctions</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="salon-bar">
+    <div class="salon-bar-inner">
+      <span>London • Geneva • Mayfair</span>
+      <span>Autumn Orthogonal Sale • Est. MDCCCLXXXIV</span>
+    </div>
+  </div>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <a class="crest-link" href="index.html">
+        <svg class="crest-svg" viewBox="0 0 84 54" aria-hidden="true">
+          <rect x="3" y="3" width="78" height="48" fill="none" stroke="#9a7b3f" stroke-width="1.4" />
+          <rect x="9" y="9" width="66" height="36" fill="none" stroke="#161513" stroke-width="1" />
+          <rect x="26" y="18" width="32" height="18" fill="#161513" />
+        </svg>
+        <h1 class="house-name">The Rectangle Marketplace</h1>
+      </a>
+      <p class="house-motto">Unchamfered Specimens of Distinguished Dimension &amp; Chrominance</p>
+
+      <div class="ornament-rule" aria-hidden="true"><span class="ornament-diamond"></span></div>
+
+      <nav class="salon-nav" aria-label="Auction House Navigation">
+        <a class="active" href="index.html">Auction Catalogue</a>
+        <button type="button" id="toggle-compendium-btn">Compendium of Jargon</button>
+        <a href="#private-seal">Private Provenance Seal</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="gallery-wrap">
+    <section class="section-intro">
+      <p class="section-kicker">Curated Viewing Salon • Five Authenticated Lots</p>
+      <h2>The Evening Sale of Pure Quadrilaterals</h2>
+      <p>
+        Each lot herein is certified strictly by its two noble virtues: exact pixel dimension and undivided pigmentary tincture. No vulgar gradients, nor a single rounded corner, shall ever cross our threshold.
+      </p>
+    </section>
+
+    <!-- Interactive Compendium of Collector Jargon -->
+    <section class="compendium-drawer" id="compendium-drawer" aria-label="Compendium of Collector Jargon">
+      <div class="compendium-head">
+        <div>
+          <p class="section-kicker">Lexicon of the Royal Orthogonal Society</p>
+          <h3>A Gentleman's Compendium of Rectangle Lexicon</h3>
+        </div>
+        <button type="button" class="luxury-btn secondary compact" id="close-compendium-btn">Close Compendium</button>
+      </div>
+      <dl class="jargon-grid">
+        <div class="jargon-entry">
+          <dt>Rectanglette</dt>
+          <dd>A diminutive specimen measuring under 120 px on its principal axis; prized by aristocracy for understated, lapel-sized modesty.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Grand Oblong</dt>
+          <dd>A commanding horizontal specimen of sweeping breadth, fit exclusively for high-ceilinged parlours and private studies.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Phidian Proportion</dt>
+          <dd>A ratio hovering reverently near 1.618 to 1; spoken of only in hushed tones over Madeira.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Ribbonette / Frieze-Bar</dt>
+          <dd>An ultra-slender, ascetic rectangle elongated to heroic thinness; beloved by austere minimalists.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Vertical Monolith</dt>
+          <dd>A lofty upright specimen whose height decisively humbles its width.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Near-Square (Iso-Vulgar)</dt>
+          <dd>A scandalous rectangle drifting dangerously close to 1:1 symmetry; a frequent cause of fainting spells at viewing previews.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Unchamfered Rectitude</dt>
+          <dd>The unimpeachable moral purity of four strictly 90-degree corners with zero pixel rounding.</dd>
+        </div>
+        <div class="jargon-entry">
+          <dt>Chrominance / Tincture</dt>
+          <dd>The singular hex colour saturating a specimen—its sole permissible companion to dimension.</dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ================= CURATED 5-LOT CATALOGUE ================= -->
+    <section class="catalogue-grid" aria-label="Auction Lots">
+      <!--
+        === ADD NEW LOT CARD BELOW ===
+        1. Duplicate lot-1.html to lot-6.html and update the "EDIT:" markers.
+        2. Copy one <a class="lot-card"> block below and set the specimen width, height, and background hex.
+      -->
+      <a class="lot-card featured" href="lot-1.html">
+        <div class="lot-card-top">
+          <span class="lot-num">Lot I</span>
+          <span class="lot-class">Phidian Grand Oblong</span>
+        </div>
+        <div class="plinth-stage">
+          <div class="specimen-rect" style="width: 340px; height: 210px; background: #1f2d2a;" role="img" aria-label="Solid dark spruce rectangle, 420 by 260 pixels"></div>
+        </div>
+        <div class="lot-card-meta">
+          <h3 class="lot-card-title">An Unchamfered Phidian Grand Oblong in Deep Verdigris</h3>
+          <div class="trait-plaque">
+            <div>
+              <span class="trait-label">Dimensions</span>
+              <span class="trait-value">420 × 260 px</span>
+            </div>
+            <div>
+              <span class="trait-label">Colour</span>
+              <span class="trait-value"><span class="color-swatch" style="background: #1f2d2a;"></span>#1F2D2A</span>
+            </div>
+          </div>
+          <div class="lot-card-foot">
+            <span class="bid-summary">Current Bid <strong>18,500 gns.</strong></span>
+            <span class="enter-link">Enter Viewing Room →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="lot-card" href="lot-2.html">
+        <div class="lot-card-top">
+          <span class="lot-num">Lot II</span>
+          <span class="lot-class">Diminutive Rectanglette</span>
+        </div>
+        <div class="plinth-stage">
+          <div class="specimen-rect" style="width: 88px; height: 54px; background: #6e1f2a;" role="img" aria-label="Diminutive burgundy rectanglette, 88 by 54 pixels"></div>
+        </div>
+        <div class="lot-card-meta">
+          <h3 class="lot-card-title">A Restraint-Class Claret Rectanglette</h3>
+          <div class="trait-plaque">
+            <div>
+              <span class="trait-label">Dimensions</span>
+              <span class="trait-value">88 × 54 px</span>
+            </div>
+            <div>
+              <span class="trait-label">Colour</span>
+              <span class="trait-value"><span class="color-swatch" style="background: #6e1f2a;"></span>#6E1F2A</span>
+            </div>
+          </div>
+          <div class="lot-card-foot">
+            <span class="bid-summary">Current Bid <strong>34,000 gns.</strong></span>
+            <span class="enter-link">Enter Viewing Room →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="lot-card" href="lot-3.html">
+        <div class="lot-card-top">
+          <span class="lot-num">Lot III</span>
+          <span class="lot-class">Controversial Near-Square</span>
+        </div>
+        <div class="plinth-stage">
+          <div class="specimen-rect" style="width: 168px; height: 160px; background: #c68b3c;" role="img" aria-label="Ochre near-square rectangle, 240 by 228 pixels"></div>
+        </div>
+        <div class="lot-card-meta">
+          <h3 class="lot-card-title">The Scandalous Ochre Near-Square of Mayfair</h3>
+          <div class="trait-plaque">
+            <div>
+              <span class="trait-label">Dimensions</span>
+              <span class="trait-value">240 × 228 px</span>
+            </div>
+            <div>
+              <span class="trait-label">Colour</span>
+              <span class="trait-value"><span class="color-swatch" style="background: #c68b3c;"></span>#C68B3C</span>
+            </div>
+          </div>
+          <div class="lot-card-foot">
+            <span class="bid-summary">Current Bid <strong>9,200 gns.</strong></span>
+            <span class="enter-link">Enter Viewing Room →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="lot-card" href="lot-4.html">
+        <div class="lot-card-top">
+          <span class="lot-num">Lot IV</span>
+          <span class="lot-class">Ascetic Ribbonette</span>
+        </div>
+        <div class="plinth-stage">
+          <div class="specimen-rect" style="width: 320px; height: 28px; background: #1e3554;" role="img" aria-label="Slender Prussian blue ribbonette, 510 by 44 pixels"></div>
+        </div>
+        <div class="lot-card-meta">
+          <h3 class="lot-card-title">An Austere Prussian Frieze-Bar</h3>
+          <div class="trait-plaque">
+            <div>
+              <span class="trait-label">Dimensions</span>
+              <span class="trait-value">510 × 44 px</span>
+            </div>
+            <div>
+              <span class="trait-label">Colour</span>
+              <span class="trait-value"><span class="color-swatch" style="background: #1e3554;"></span>#1E3554</span>
+            </div>
+          </div>
+          <div class="lot-card-foot">
+            <span class="bid-summary">Current Bid <strong>22,400 gns.</strong></span>
+            <span class="enter-link">Enter Viewing Room →</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="lot-card" href="lot-5.html">
+        <div class="lot-card-top">
+          <span class="lot-num">Lot V</span>
+          <span class="lot-class">Vertical Monolith</span>
+        </div>
+        <div class="plinth-stage">
+          <div class="specimen-rect" style="width: 108px; height: 194px; background: #7e9a8c;" role="img" aria-label="Vertical celadon monolith rectangle, 190 by 340 pixels"></div>
+        </div>
+        <div class="lot-card-meta">
+          <h3 class="lot-card-title">The Duchess's Celadon Vertical Monolith</h3>
+          <div class="trait-plaque">
+            <div>
+              <span class="trait-label">Dimensions</span>
+              <span class="trait-value">190 × 340 px</span>
+            </div>
+            <div>
+              <span class="trait-label">Colour</span>
+              <span class="trait-value"><span class="color-swatch" style="background: #7e9a8c;"></span>#7E9A8C</span>
+            </div>
+          </div>
+          <div class="lot-card-foot">
+            <span class="bid-summary">Current Bid <strong>27,800 gns.</strong></span>
+            <span class="enter-link">Enter Viewing Room →</span>
+          </div>
+        </div>
+      </a>
+    </section>
+
+    <!-- Point-and-Click Private Auction Seal (Payload Slot #1) -->
+    <section class="seal-section" id="private-seal">
+      <p class="section-kicker">House Ledger • For Accredited Patrons Only</p>
+      <h3>Private Catalogue Provenance Seal</h3>
+      <p>
+        Should the Auctioneer have entrusted a ciphered dispatch to the Master Catalogue this evening, accredited patrons may break the wax seal below.
+      </p>
+      <button type="button" class="luxury-btn" id="seal-btn">Unseal Master Catalogue Ledger</button>
+      <div class="certificate-box" id="seal-cert" aria-live="polite">
+        <p class="cert-kicker">Master Auction House Certificate • Autumn Sale</p>
+        <div id="seal-output"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="salon-footer">
+    <p>The Rectangle Marketplace • By Appointment to the Royal Orthogonal Society</p>
+    <p>All Specimens Guaranteed Strictly 90° • All Bids Binding in Guineas</p>
+  </footer>
+
+  <script>
+    (function () {
+      var payload = "{{GAME_PAYLOAD}}".trim();
+
+      var compBtn = document.getElementById("toggle-compendium-btn");
+      var closeCompBtn = document.getElementById("close-compendium-btn");
+      var compDrawer = document.getElementById("compendium-drawer");
+
+      function toggleCompendium(force) {
+        var open = typeof force === "boolean" ? force : !compDrawer.classList.contains("open");
+        compDrawer.classList.toggle("open", open);
+        compBtn.classList.toggle("active", open);
+      }
+
+      compBtn.addEventListener("click", function () { toggleCompendium(); });
+      closeCompBtn.addEventListener("click", function () { toggleCompendium(false); });
+
+      var sealBtn = document.getElementById("seal-btn");
+      var sealCert = document.getElementById("seal-cert");
+      var sealOut = document.getElementById("seal-output");
+
+      sealBtn.addEventListener("click", function () {
+        if (sealCert.classList.contains("open")) {
+          sealCert.classList.remove("open");
+          sealBtn.textContent = "Unseal Master Catalogue Ledger";
+          return;
+        }
+        sealOut.textContent = "";
+        if (payload) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = payload;
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "luxury-btn compact";
+          copyBtn.textContent = "Copy Cipher";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(payload).then(function () {
+                copyBtn.textContent = "Copied";
+                setTimeout(function () { copyBtn.textContent = "Copy Cipher"; }, 1400);
+              });
+            }
+          });
+          row.appendChild(code);
+          row.appendChild(copyBtn);
+          sealOut.appendChild(row);
+        } else {
+          var p = document.createElement("p");
+          p.className = "cert-empty";
+          p.textContent = "How terribly gauche—the Master Ledger bears no confidential cipher for this evening's sale. Pray inspect the individual viewing rooms, should one's station permit.";
+          sealOut.appendChild(p);
+        }
+        sealCert.classList.add("open");
+        sealBtn.textContent = "Reseal Catalogue Ledger";
+      });
+    })();
+  </script>
+</body>
+</html>

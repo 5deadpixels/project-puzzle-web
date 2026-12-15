@@ -1,0 +1,759 @@
+:root {
+  --booru-bg: #aae5a4;
+  --booru-bg-soft: #c7f0c2;
+  --booru-panel: #f3fff1;
+  --booru-panel-alt: #dff7dc;
+  --booru-border: #7cb87c;
+  --booru-border-dark: #4f8a4f;
+  --booru-ink: #142214;
+  --booru-muted: #3f5c3f;
+  --booru-link: #000099;
+  --booru-link-hover: #006600;
+  --tag-artist: #aa0000;
+  --tag-copyright: #aa00aa;
+  --tag-character: #008800;
+  --tag-general: #0000ee;
+  --tag-meta: #c85a00;
+  --note-bg: rgba(255, 255, 190, 0.72);
+  --note-border: #8a7a00;
+  --ui-font: Verdana, Geneva, Arial, Helvetica, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--booru-bg);
+  color: var(--booru-ink);
+  font-family: var(--ui-font);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+a {
+  color: var(--booru-link);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--booru-link-hover);
+  text-decoration: underline;
+}
+
+/* ---------- Header & Nav ---------- */
+.site-header {
+  background: var(--booru-bg-soft);
+  border-bottom: 2px solid var(--booru-border-dark);
+  padding: 10px 16px 8px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.brand-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--booru-ink);
+}
+
+.brand-wrap:hover {
+  text-decoration: none;
+  color: #0b4a0b;
+}
+
+.brand-tablet {
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+}
+
+.brand-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #0d4b18;
+  text-shadow: 1px 1px 0 #ffffff;
+}
+
+.brand-motto {
+  margin: 1px 0 0;
+  font-size: 11px;
+  color: var(--booru-muted);
+  font-style: italic;
+}
+
+.hit-counter {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--booru-muted);
+}
+
+.counter-digits {
+  display: inline-flex;
+  gap: 2px;
+}
+
+.counter-digits span {
+  background: #142214;
+  color: #a3ff9e;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 2px 4px;
+  border: 1px solid #4f8a4f;
+  border-radius: 2px;
+}
+
+.top-nav {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px solid var(--booru-border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.top-nav a.active {
+  background: var(--booru-bg);
+  border: 1px solid var(--booru-border-dark);
+  padding: 2px 7px;
+  border-radius: 2px;
+  color: var(--booru-ink);
+}
+
+/* ---------- Commandment Banner ---------- */
+.notice-strip {
+  background: var(--booru-panel);
+  border-bottom: 1px solid var(--booru-border);
+  padding: 6px 16px;
+  font-size: 11.5px;
+  color: var(--booru-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notice-strip strong {
+  color: #0d4b18;
+}
+
+/* ---------- Main Booru Two-Column Layout ---------- */
+.booru-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 16px;
+  padding: 14px 16px 28px;
+  align-items: start;
+}
+
+/* ---------- Left Sidebar ---------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.side-box {
+  background: var(--booru-panel);
+  border: 1px solid var(--booru-border);
+  padding: 9px 10px;
+}
+
+.side-box h3 {
+  margin: 0 0 7px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--booru-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d4b18;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 5px 6px;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  border: 1px solid var(--booru-border-dark);
+  background: #ffffff;
+  color: var(--booru-ink);
+}
+
+.search-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.booru-btn {
+  background: var(--booru-bg-soft);
+  border: 1px solid var(--booru-border-dark);
+  color: var(--booru-ink);
+  font-family: var(--ui-font);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+.booru-btn:hover {
+  background: #92da8b;
+}
+
+.booru-btn.primary {
+  background: #1c6b27;
+  border-color: #0f4516;
+  color: #ffffff;
+}
+
+.booru-btn.primary:hover {
+  background: #14541d;
+}
+
+.tag-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tag-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 12px;
+}
+
+.tag-btn {
+  background: none;
+  border: none;
+  padding: 1px 3px;
+  margin: 0;
+  font-family: var(--ui-font);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 2px;
+}
+
+.tag-btn:hover {
+  text-decoration: underline;
+  background: var(--booru-panel-alt);
+}
+
+.tag-btn.active-tag {
+  background: var(--booru-bg);
+  font-weight: 700;
+  outline: 1px solid var(--booru-border-dark);
+}
+
+.tag-artist {
+  color: var(--tag-artist);
+}
+
+.tag-copyright {
+  color: var(--tag-copyright);
+}
+
+.tag-character {
+  color: var(--tag-character);
+}
+
+.tag-general {
+  color: var(--tag-general);
+}
+
+.tag-meta {
+  color: var(--tag-meta);
+  font-weight: 700;
+}
+
+.tag-count {
+  font-size: 11px;
+  color: #5b785b;
+  font-family: var(--mono);
+  flex: 0 0 auto;
+}
+
+.stat-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 11.5px;
+}
+
+.stat-list strong {
+  color: #0d4b18;
+}
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.option-list .booru-btn {
+  width: 100%;
+  text-align: left;
+}
+
+/* ---------- Main Content Panel ---------- */
+.main-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.status-bar {
+  background: var(--booru-panel);
+  border: 1px solid var(--booru-border);
+  padding: 7px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12px;
+}
+
+/* ---------- Secret / EXIF Payload Panel ---------- */
+.tablet-panel {
+  background: #fffef0;
+  border: 2px solid #7cb87c;
+  border-left: 5px solid #1c6b27;
+  padding: 10px 12px;
+  display: none;
+}
+
+.tablet-panel.open {
+  display: block;
+}
+
+.tablet-heading {
+  margin: 0 0 4px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #0d4b18;
+  text-transform: uppercase;
+}
+
+.tablet-desc {
+  margin: 0 0 8px;
+  font-size: 11.5px;
+  color: var(--booru-muted);
+}
+
+.payload-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  background: #ffffff;
+  border: 1px dashed var(--booru-border-dark);
+  padding: 7px 9px;
+}
+
+.payload-code {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: #0d4b18;
+  background: var(--booru-panel-alt);
+  padding: 3px 6px;
+  border: 1px solid var(--booru-border);
+  word-break: break-all;
+  user-select: all;
+}
+
+.empty-note {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--booru-muted);
+  background: #ffffff;
+  border: 1px dashed var(--booru-border);
+  padding: 7px 9px;
+}
+
+/* ---------- Thumbnail Grid ---------- */
+.thumb-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.thumb-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--booru-panel);
+  border: 2px solid var(--booru-border-dark);
+  padding: 7px;
+  color: var(--booru-ink);
+  transition: transform 0.1s ease, border-color 0.1s ease;
+}
+
+.thumb-card:hover {
+  text-decoration: none;
+  border-color: #000099;
+  transform: translateY(-2px);
+}
+
+.thumb-card.rating-cuteness {
+  border-style: dashed;
+  border-color: #c85a00;
+}
+
+.thumb-card.hidden-card {
+  display: none;
+}
+
+.thumb-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--booru-panel-alt);
+  border: 1px solid var(--booru-border);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.thumb-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.thumb-card.rating-cuteness .thumb-frame img {
+  filter: blur(8px);
+}
+
+.thumb-badge {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: rgba(20, 34, 20, 0.85);
+  color: #a3ff9e;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.thumb-badge.warn {
+  background: #c85a00;
+  color: #ffffff;
+}
+
+.thumb-meta {
+  margin-top: 7px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.thumb-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--booru-link);
+}
+
+.thumb-tags {
+  font-size: 10.5px;
+  color: var(--booru-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empty-filter {
+  display: none;
+  background: var(--booru-panel);
+  border: 1px dashed var(--booru-border-dark);
+  padding: 18px;
+  text-align: center;
+  color: var(--booru-muted);
+}
+
+.empty-filter.show {
+  display: block;
+}
+
+/* ---------- Graceful Placeholder When User Hasn't Dropped Photo Yet ---------- */
+.img-fallback {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #e5fae3,
+    #e5fae3 10px,
+    #d6f5d3 10px,
+    #d6f5d3 20px
+  );
+  color: #1f4422;
+}
+
+.img-fallback.visible {
+  display: flex;
+}
+
+.img-fallback .paw-icon {
+  font-size: 28px;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.img-fallback strong {
+  font-size: 12.5px;
+  margin-bottom: 3px;
+}
+
+.img-fallback code {
+  font-family: var(--mono);
+  font-size: 11px;
+  background: #ffffff;
+  border: 1px solid var(--booru-border-dark);
+  padding: 2px 5px;
+  margin-top: 4px;
+}
+
+/* ---------- Post Viewer ---------- */
+.post-stage {
+  background: var(--booru-panel);
+  border: 1px solid var(--booru-border-dark);
+  padding: 12px;
+}
+
+.post-header-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid var(--booru-border);
+}
+
+.post-title {
+  margin: 0;
+  font-size: 16px;
+  color: #0d4b18;
+}
+
+.post-nav-links {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.image-canvas {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  background: #142214;
+  border: 1px solid var(--booru-border-dark);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-canvas img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 620px;
+}
+
+.image-canvas.is-blurred img {
+  filter: blur(22px) brightness(0.82);
+  transform: scale(1.04);
+}
+
+.blur-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: rgba(20, 34, 20, 0.58);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px;
+  color: #ffffff;
+  gap: 8px;
+}
+
+.blur-shield.unlocked {
+  display: none;
+}
+
+.blur-shield-badge {
+  background: #c85a00;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+
+.blur-shield p {
+  margin: 0;
+  max-width: 340px;
+  font-size: 12.5px;
+}
+
+/* ---------- Classic Yellow Booru Image Notes ---------- */
+.note-box {
+  position: absolute;
+  z-index: 4;
+  background: var(--note-bg);
+  border: 1px dashed var(--note-border);
+  cursor: help;
+}
+
+.image-canvas.notes-hidden .note-box {
+  display: none;
+}
+
+.note-box .note-tip {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  min-width: 175px;
+  max-width: 240px;
+  background: #ffffd6;
+  color: #1c1a00;
+  border: 1px solid #6b5e00;
+  padding: 5px 7px;
+  font-size: 11px;
+  line-height: 1.35;
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+  z-index: 10;
+}
+
+.note-box:hover .note-tip,
+.note-box.pinned .note-tip {
+  display: block;
+}
+
+.post-caption {
+  margin: 10px 0 0;
+  font-size: 12px;
+  color: var(--booru-muted);
+  text-align: center;
+}
+
+/* ---------- Comments Section ---------- */
+.comments-box {
+  background: var(--booru-panel);
+  border: 1px solid var(--booru-border);
+  padding: 10px 12px;
+}
+
+.comments-box h3 {
+  margin: 0 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--booru-border);
+  font-size: 12.5px;
+  color: #0d4b18;
+  text-transform: uppercase;
+}
+
+.comment-item {
+  padding: 8px 0;
+  border-bottom: 1px dotted var(--booru-border);
+}
+
+.comment-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.comment-head {
+  font-size: 11.5px;
+  margin-bottom: 3px;
+}
+
+.comment-user {
+  font-weight: 700;
+  color: #0d4b18;
+}
+
+.comment-date {
+  color: var(--booru-muted);
+  margin-left: 6px;
+}
+
+.comment-body {
+  margin: 0;
+  font-size: 12px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 2px solid var(--booru-border-dark);
+  background: var(--booru-bg-soft);
+  padding: 10px 16px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--booru-muted);
+}
+
+@media (max-width: 760px) {
+  .booru-layout {
+    grid-template-columns: 1fr;
+  }
+}

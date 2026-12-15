@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>34th Commandment — Wholesome Feline Booru</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-top">
+      <a class="brand-wrap" href="index.html">
+        <svg class="brand-tablet" viewBox="0 0 64 64" aria-hidden="true">
+          <polygon points="14,18 19,5 28,15" fill="#7cb87c" stroke="#142214" stroke-width="2.5" stroke-linejoin="round" />
+          <polygon points="50,18 45,5 36,15" fill="#7cb87c" stroke="#142214" stroke-width="2.5" stroke-linejoin="round" />
+          <path d="M12 22 C12 14, 52 14, 52 22 L52 58 L12 58 Z" fill="#f3fff1" stroke="#142214" stroke-width="2.5" />
+          <text x="32" y="39" text-anchor="middle" font-family="Georgia, serif" font-size="14" font-weight="bold" fill="#0d4b18">XXXIV</text>
+          <path d="M24 47 Q28 51 32 47 Q36 51 40 47" fill="none" stroke="#0d4b18" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div>
+          <h1 class="brand-title">34th Commandment</h1>
+          <p class="brand-motto">"Thou shalt not leave a cat unphotographed."</p>
+        </div>
+      </a>
+
+      <div class="hit-counter" aria-label="Serving 34,008 blessed felines">
+        <span>Serving</span>
+        <span class="counter-digits">
+          <span>0</span><span>0</span><span>0</span><span>3</span><span>4</span><span>0</span><span>0</span><span>8</span>
+        </span>
+        <span>blessed felines</span>
+      </div>
+    </div>
+
+    <nav class="top-nav" aria-label="Main Navigation">
+      <a class="active" href="index.html">Posts</a>
+      <a id="random-cat-link" href="post-1.html">Random Cat</a>
+      <a href="#commandments-note">The Commandments</a>
+    </nav>
+  </header>
+
+  <div class="notice-strip" id="commandments-note">
+    <span><strong>Commandment XXXIV:</strong> Thou shalt not leave a cat unphotographed. Click any tag on the left to filter the blessed archive.</span>
+    <span>Rating Scale: <strong>Safe (Wholesome)</strong> / <strong>Excessive Cuteness</strong></span>
+  </div>
+
+  <div class="booru-layout">
+    <!-- ================= LEFT BOORU SIDEBAR ================= -->
+    <aside class="sidebar" aria-label="Tag Search and Filters">
+      <section class="side-box">
+        <h3>Search Tags</h3>
+        <form class="search-form" id="search-form">
+          <input
+            type="text"
+            class="search-input"
+            id="tag-search"
+            placeholder="e.g. orange_tabby smol_kitten"
+            aria-label="Filter cat posts by tag"
+          />
+          <div class="search-actions">
+            <button type="submit" class="booru-btn primary">Search</button>
+            <button type="button" class="booru-btn" id="reset-filter-btn">Show All</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="side-box">
+        <h3>Tags</h3>
+        <ul class="tag-list" id="tag-list">
+          <li><button type="button" class="tag-btn tag-general active-tag" data-filter="all">all_cats</button><span class="tag-count">8</span></li>
+          <li><button type="button" class="tag-btn tag-copyright" data-filter="orange_tabby">orange_tabby</button><span class="tag-count">3</span></li>
+          <li><button type="button" class="tag-btn tag-copyright" data-filter="brown_tabby">brown_tabby</button><span class="tag-count">3</span></li>
+          <li><button type="button" class="tag-btn tag-copyright" data-filter="silver_tabby">silver_tabby</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-copyright" data-filter="siamese_ragdoll">siamese_ragdoll</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-copyright" data-filter="snow_white_cat">snow_white_cat</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="cheddar">cheddar</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="turbo">turbo</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="sir_aurelius">sir_aurelius</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="pip_and_mama">pip_and_mama</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="sprout">sprout</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="duchess_and_cloud">duchess_and_cloud</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="pebble">pebble</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-character" data-filter="frost">frost</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="smol_kitten">smol_kitten</button><span class="tag-count">3</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="upside_down">upside_down</button><span class="tag-count">2</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="1_shared_braincell">1_shared_braincell</button><span class="tag-count">2</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="airplane_ears">airplane_ears</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="mega_blep">mega_blep</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="flying_cat">flying_cat</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="toe_beans">toe_beans</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="majestic_floof">majestic_floof</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="white_mittens">white_mittens</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="fancy_collars">fancy_collars</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="curled_feetsies">curled_feetsies</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-general" data-filter="macro_boop">macro_boop</button><span class="tag-count">1</span></li>
+          <li><button type="button" class="tag-btn tag-artist" data-filter="cat_paparazzi">cat_paparazzi</button><span class="tag-count">3</span></li>
+          <li><button type="button" class="tag-btn tag-artist" data-filter="golden_hour_lens">golden_hour_lens</button><span class="tag-count">3</span></li>
+          <li><button type="button" class="tag-btn tag-meta" id="sacred-tablet-btn">meta:sacred_tablet</button><span class="tag-count">1</span></li>
+        </ul>
+      </section>
+
+      <section class="side-box">
+        <h3>Tag Legend</h3>
+        <ul class="stat-list">
+          <li><span class="tag-artist">■ Photographer</span></li>
+          <li><span class="tag-copyright">■ Breed / Coat</span></li>
+          <li><span class="tag-character">■ Cat Name</span></li>
+          <li><span class="tag-general">■ Behavior / Pose</span></li>
+          <li><span class="tag-meta">■ Meta / Mod Scroll</span></li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- ================= MAIN GALLERY ================= -->
+    <main class="main-pane">
+      <div class="status-bar">
+        <span id="filter-status">Showing <strong>8</strong> of 8 blessed feline posts</span>
+        <span>Click any thumbnail to inspect notes, comments &amp; EXIF</span>
+      </div>
+
+      <!-- Point-and-Click Meta Tag Payload Panel -->
+      <section class="tablet-panel" id="tablet-panel" aria-live="polite">
+        <p class="tablet-heading">Mod Notice // Commandment XXXIV Sacred Tablet</p>
+        <p class="tablet-desc">
+          You clicked the hidden <strong>meta:sacred_tablet</strong> tag. Checking archived mod-log transmission below:
+        </p>
+        <div id="tablet-output"></div>
+      </section>
+
+      <section class="thumb-grid" id="thumb-grid" aria-label="Cat Posts">
+        <!--
+          === ADD NEW CAT POST THUMBNAIL BELOW ===
+          1. Drop your image into images/.
+          2. Duplicate post-1.html to post-9.html and update the "EDIT:" markers.
+          3. Copy one <a class="thumb-card"> block below and update href, src, data-tags, and title.
+        -->
+        <a
+          class="thumb-card"
+          href="post-1.html"
+          data-tags="orange_tabby cheddar airplane_ears mega_blep 1_shared_braincell cursed_angle cat_paparazzi blessed_image"
+          title="Post #3401 — Cheddar (orange_tabby mega_blep airplane_ears 1_shared_braincell)"
+        >
+          <div class="thumb-frame">
+            <img src="images/402145-3846351163.jpg" alt="Cheddar the orange and white cat sticking his tongue way out with airplane ears" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3401 — Cheddar (Maximum Tongue)</span>
+            <span class="thumb-tags">orange_tabby mega_blep airplane_ears</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card"
+          href="post-2.html"
+          data-tags="orange_tabby turbo flying_cat toe_beans 1_shared_braincell action_paparazzi blessed_image"
+          title="Post #3402 — Turbo (orange_tabby flying_cat toe_beans 1_shared_braincell)"
+        >
+          <div class="thumb-frame">
+            <img src="images/532998-330776420.jpg" alt="Turbo the orange and white cat leaping mid-air to swat a pinecone" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3402 — Turbo (Mid-Air Pinecone Save)</span>
+            <span class="thumb-tags">orange_tabby flying_cat toe_beans</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card"
+          href="post-3.html"
+          data-tags="orange_tabby sir_aurelius majestic_floof green_eyes high_res golden_hour_lens blessed_image"
+          title="Post #3403 — Sir Aurelius (orange_tabby majestic_floof green_eyes high_res)"
+        >
+          <div class="thumb-frame">
+            <img src="images/87c4af8c7583e24c3ff2e09489f5c6af-269762725.jpg" alt="Sir Aurelius a majestic fluffy orange tabby backlit by golden sunset" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3403 — Sir Aurelius (Sunset Halo)</span>
+            <span class="thumb-tags">orange_tabby majestic_floof high_res</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card rating-cuteness"
+          href="post-4.html"
+          data-tags="brown_tabby pip_and_mama smol_kitten forehead_kiss excessive_cuteness cat_paparazzi blessed_image"
+          title="Post #3404 — Pip &amp; Mama (WARNING: Excessive Cuteness — smol_kitten forehead_kiss)"
+        >
+          <div class="thumb-frame">
+            <img src="images/beautiful-cats-2304-x-3072-picture-3gcucm3bbw0rllze-1716887694.jpg" alt="Tiny brown tabby kitten hugging and kissing mama cat on the forehead" />
+            <span class="thumb-badge warn">Cuteness!</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3404 — Pip &amp; Mama (Forehead Kiss)</span>
+            <span class="thumb-tags">brown_tabby smol_kitten forehead_kiss</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card"
+          href="post-5.html"
+          data-tags="brown_tabby sprout smol_kitten white_mittens big_steppy golden_hour_lens blessed_image"
+          title="Post #3405 — Sprout (brown_tabby smol_kitten white_mittens big_steppy)"
+        >
+          <div class="thumb-frame">
+            <img src="images/cute-cats-pictures-nzxlcdz2pwzkddrg-1650886294.jpg" alt="Tiny fluffy brown tabby kitten with white mittens stepping along a mossy log" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3405 — Sprout (Mossy Log Patrol)</span>
+            <span class="thumb-tags">brown_tabby smol_kitten white_mittens</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card"
+          href="post-6.html"
+          data-tags="siamese_ragdoll snow_white_cat duchess_and_cloud fancy_collars dual_judgment studio_portraits blessed_image"
+          title="Post #3406 — Duchess &amp; Cloud (siamese_ragdoll snow_white_cat fancy_collars)"
+        >
+          <div class="thumb-frame">
+            <img src="images/img-cat-whiskers-101-header-879452436.jpg" alt="A blue-eyed Siamese cat and a snow-white fluffy cat sitting side by side in fancy collars" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3406 — Duchess &amp; Cloud (The Council)</span>
+            <span class="thumb-tags">siamese_ragdoll snow_white_cat fancy_collars</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card"
+          href="post-7.html"
+          data-tags="brown_tabby pebble smol_kitten upside_down curled_feetsies cat_paparazzi blessed_image"
+          title="Post #3407 — Pebble (brown_tabby smol_kitten upside_down curled_feetsies)"
+        >
+          <div class="thumb-frame">
+            <img src="images/thumb-1920-381510-1645757575.jpg" alt="Adorable brown tabby kitten lying upside down on a white towel with curled paws" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3407 — Pebble (Upside-Down Feetsies)</span>
+            <span class="thumb-tags">brown_tabby upside_down curled_feetsies</span>
+          </div>
+        </a>
+
+        <a
+          class="thumb-card"
+          href="post-8.html"
+          data-tags="silver_tabby frost upside_down blue_eyes macro_boop high_res golden_hour_lens blessed_image"
+          title="Post #3408 — Frost (silver_tabby upside_down blue_eyes macro_boop high_res)"
+        >
+          <div class="thumb-frame">
+            <img src="images/thumb-1920-66536-3476145493.jpg" alt="Macro close-up of a silver tabby cat upside down with icy blue eyes and speckled pink nose" />
+            <span class="thumb-badge">Safe</span>
+          </div>
+          <div class="thumb-meta">
+            <span class="thumb-title">#3408 — Frost (Icy Blue Macro Boop)</span>
+            <span class="thumb-tags">silver_tabby upside_down macro_boop</span>
+          </div>
+        </a>
+      </section>
+
+      <div class="empty-filter" id="empty-filter">
+        No cats matched that tag query. Click <strong>Show All</strong> to restore the blessed gallery.
+      </div>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    34th Commandment Feline Booru • Running WholesomeBooru v0.34 • Thou shalt not leave a cat unphotographed.
+  </footer>
+
+  <script>
+    (function () {
+      var payload = "{{GAME_PAYLOAD}}".trim();
+
+      // Randomize the Random Cat anchor href (keeps NAV_BRIDGE_SCRIPT working)
+      var postLinks = [
+        "post-1.html",
+        "post-2.html",
+        "post-3.html",
+        "post-4.html",
+        "post-5.html",
+        "post-6.html",
+        "post-7.html",
+        "post-8.html"
+      ];
+      var randomLink = document.getElementById("random-cat-link");
+      if (randomLink) {
+        randomLink.setAttribute("href", postLinks[Math.floor(Math.random() * postLinks.length)]);
+      }
+
+      // Clickable tag filter + search
+      var cards = Array.prototype.slice.call(document.querySelectorAll("#thumb-grid .thumb-card"));
+      var tagButtons = Array.prototype.slice.call(document.querySelectorAll("#tag-list .tag-btn[data-filter]"));
+      var searchInput = document.getElementById("tag-search");
+      var searchForm = document.getElementById("search-form");
+      var resetBtn = document.getElementById("reset-filter-btn");
+      var statusEl = document.getElementById("filter-status");
+      var emptyEl = document.getElementById("empty-filter");
+
+      function applyFilter(queryText, activeTag) {
+        var terms = (queryText || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+        var shown = 0;
+        cards.forEach(function (card) {
+          var haystack = (card.getAttribute("data-tags") + " " + card.textContent).toLowerCase();
+          var matches = terms.length === 0 || terms.every(function (t) { return haystack.indexOf(t) !== -1; });
+          card.classList.toggle("hidden-card", !matches);
+          if (matches) shown += 1;
+        });
+        statusEl.innerHTML = "Showing <strong>" + shown + "</strong> of " + cards.length + " blessed feline posts";
+        emptyEl.classList.toggle("show", shown === 0);
+        tagButtons.forEach(function (btn) {
+          btn.classList.toggle("active-tag", activeTag && btn.getAttribute("data-filter") === activeTag);
+        });
+      }
+
+      tagButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tag = btn.getAttribute("data-filter");
+          if (tag === "all") {
+            searchInput.value = "";
+            applyFilter("", "all");
+          } else {
+            searchInput.value = tag;
+            applyFilter(tag, tag);
+          }
+        });
+      });
+
+      searchForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var q = searchInput.value.trim();
+        applyFilter(q, q ? null : "all");
+      });
+
+      resetBtn.addEventListener("click", function () {
+        searchInput.value = "";
+        applyFilter("", "all");
+      });
+
+      // Secret orange Meta tag payload reveal
+      var tabletBtn = document.getElementById("sacred-tablet-btn");
+      var tabletPanel = document.getElementById("tablet-panel");
+      var tabletOut = document.getElementById("tablet-output");
+
+      tabletBtn.addEventListener("click", function () {
+        if (tabletPanel.classList.contains("open")) {
+          tabletPanel.classList.remove("open");
+          tabletBtn.classList.remove("active-tag");
+          return;
+        }
+        tabletOut.textContent = "";
+        if (payload) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = payload;
+          var copyBtn = document.createElement("button");
+          copyBtn.type = "button";
+          copyBtn.className = "booru-btn primary";
+          copyBtn.textContent = "Copy";
+          copyBtn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(payload).then(function () {
+                copyBtn.textContent = "Copied!";
+                setTimeout(function () { copyBtn.textContent = "Copy"; }, 1400);
+              });
+            }
+          });
+          row.appendChild(code);
+          row.appendChild(copyBtn);
+          tabletOut.appendChild(row);
+        } else {
+          var note = document.createElement("p");
+          note.className = "empty-note";
+          note.textContent = "[MOD LOG CLEAN: NO HIDDEN COMMANDMENT EMBEDDED ON THE GALLERY INDEX — CHECK INDIVIDUAL CAT POSTS.]";
+          tabletOut.appendChild(note);
+        }
+        tabletPanel.classList.add("open");
+        tabletBtn.classList.add("active-tag");
+      });
+    })();
+  </script>
+</body>
+</html>
