@@ -1,0 +1,417 @@
+{
+  "redactionTaunts": [
+    "oh sure, click the black bar. worked wonders, didn't it.",
+    "wrong redaction. enjoy starting over on page one somewhere else.",
+    "fascinating guess. truly inspiring commitment to not reading the sentence first.",
+    "nope. back to the start of another volume with you.",
+    "you really just click every dark rectangle you see, huh.",
+    "brilliant deduction. that was literally boilerplate patent text.",
+    "swing and a miss. the library has relocated you for your own good.",
+    "ah yes, surely the secret code was hidden inside a routine manufacturing tolerance."
+  ],
+  "citationTaunts": [
+    "that citation was obviously broken and you still clicked it.",
+    "ah yes, an impossible page number in a ten-page patent. stellar instincts.",
+    "congratulations, you cited yourself straight into another volume.",
+    "bold of you to trust a corrupted patent reference. enjoy page one.",
+    "missing annex means missing. not secretly full of treasure.",
+    "do you click every underlined footnote without reading what it says.",
+    "the library regrets to inform you that zero-zero-zero is not a real patent."
+  ],
+  "volumes": [
+    {
+      "id": "vol-1",
+      "shortLabel": "Vol. I · US3544997A",
+      "hexCoord": "HEX 09A4 · WALL 2 · SHELF 4 · VOL. I",
+      "patentNumber": "US3544997A",
+      "title": "Countermeasure Radar Chaff",
+      "inventors": "James W. Turner; Charles J. Holly, Jr.",
+      "assignee": "United States of America as represented by the Secretary of the Navy",
+      "filed": "1968 · Declassified Archival Copy",
+      "pages": [
+        {
+          "heading": "Abstract & Archival Frontispiece",
+          "showMeta": true,
+          "paragraphs": [
+            "A radar countermeasure chaff strand comprising a plurality of dielectric glass fibers of substantially equal resonant length, wherein at least one fiber bears a thin metallic reflective coating to establish an active half-wave dipole radar reflection while the remaining uncoated fibers operate as mechanical stiffening elements.",
+            "Upon aerodynamic dispersion from an airborne dispenser cartridge, the composite stiffened strands resist tangling, clumping, and bird-nesting in high-velocity slipstreams, thereby establishing a rapidly blooming false radar cross-section [[CITE:page:5|see Fig. 1, p. 5]].",
+            "Filing office docket stamp recorded under routine classification code [[REDACT:bad:20]] prior to transfer into the hexagonal patent stacks."
+          ]
+        },
+        {
+          "heading": "Field of the Invention",
+          "paragraphs": [
+            "The present invention relates generally to passive electromagnetic countermeasures deployed by military aircraft and surface vessels against acquisition, fire-control, and tracking radar installations.",
+            "More particularly, the specification addresses dipole chaff filaments fabricated from metalized glass substrates engineered to preserve aerodynamic separation and predictable settling velocities across varied atmospheric densities.",
+            "Prior operational evaluations are indexed in supplemental naval ordnance memoranda [[CITE:bad|Ref. U.S. Pat. 0,000,000 — ERR]] and summarized in the background columns immediately following."
+          ]
+        },
+        {
+          "heading": "Background of the Prior Art",
+          "paragraphs": [
+            "Conventional radar chaff historically consisted of flat metallic foil strips, typically aluminum, sheared to lengths approximating one-half wavelength of the hostile radar emitter frequency. While inexpensive in bulk fabrication, bare metallic foil exhibits poor packing density inside compact dispenser magazines.",
+            "Later attempts introduced ultra-fine aluminum-coated glass monofilaments to multiply dipole counts per unit volume. However, individual hair-like glass dipoles lacked flexural rigidity; upon ejection into turbulent aircraft wakes, thousands of filaments clung electrostatically into useless matte clusters rather than blooming into independent scatterers.",
+            "Field reports from carrier test squadrons documented radar return losses exceeding [[REDACT:bad:16]] percent whenever humid storage conditions accelerated inter-fiber adhesion."
+          ]
+        },
+        {
+          "heading": "Summary of the Invention",
+          "paragraphs": [
+            "Accordingly, it is a primary object of the present disclosure to provide a radar chaff element combining the superior packing efficiency of glass filaments with the anti-clumping mechanical stiffness formerly attainable only in heavy metal strips.",
+            "In accordance with the invention, each discrete chaff strand binds a slender metallic-coated glass dipole alongside one or more uncoated dielectric glass stiffening filaments of identical cut length [[CITE:page:6|see Specification, p. 6]].",
+            "Because the uncoated stiffening fibers remain electromagnetically transparent at radar wavelengths, they contribute zero destructive phase interference while imparting decisive bending resistance during explosive cartridge ejection."
+          ]
+        },
+        {
+          "heading": "Brief Description of the Drawing — Fig. 1",
+          "diagramCaption": "FIG. 1 — Transverse & Longitudinal Schematic of Multi-Fiber Stiffened Chaff Dipole (US3544997A)",
+          "diagramSvg": "<svg viewBox='0 0 520 220' role='img' aria-label='Schematic diagram of multi-fiber radar chaff dipole'><rect x='1' y='1' width='518' height='218' fill='none' stroke='#5a4a78' stroke-width='1'/><text x='260' y='24' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='12'>FIG. 1 — COMPOSITE CHAFF STRAND</text><circle cx='120' cy='116' r='56' fill='none' stroke='#a69471' stroke-width='1.2' stroke-dasharray='4 3'/><circle cx='120' cy='92' r='16' fill='rgba(230,207,160,0.22)' stroke='#f5e7c6' stroke-width='2'/><circle cx='98' cy='130' r='16' fill='none' stroke='#e6cfa0' stroke-width='1.5'/><circle cx='142' cy='130' r='16' fill='none' stroke='#e6cfa0' stroke-width='1.5'/><line x1='132' y1='82' x2='186' y2='56' stroke='#a69471' stroke-width='1'/><text x='190' y='60' fill='#f5e7c6' font-family='Courier New, monospace' font-size='11'>12 METAL-COATED DIPOLE</text><line x1='154' y1='138' x2='196' y2='168' stroke='#a69471' stroke-width='1'/><text x='200' y='172' fill='#e6cfa0' font-family='Courier New, monospace' font-size='11'>14 UNCOATED STIFFENERS</text><rect x='295' y='88' width='190' height='12' fill='rgba(230,207,160,0.2)' stroke='#f5e7c6' stroke-width='1.5'/><rect x='295' y='100' width='190' height='12' fill='none' stroke='#e6cfa0' stroke-width='1.2'/><rect x='295' y='112' width='190' height='12' fill='none' stroke='#e6cfa0' stroke-width='1.2'/><line x1='295' y1='144' x2='485' y2='144' stroke='#a69471' stroke-width='1'/><line x1='295' y1='138' x2='295' y2='150' stroke='#a69471' stroke-width='1'/><line x1='485' y1='138' x2='485' y2='150' stroke='#a69471' stroke-width='1'/><text x='390' y='162' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='11'>L = λ / 2 RESONANT CUT</text></svg>",
+          "paragraphs": [
+            "Referring to Fig. 1 above, numeral 12 designates the vapor-deposited aluminum-coated glass dipole core, whereas numerals 14 denote parallel uncoated borosilicate stiffening filaments adhered along the resonant length L.",
+            "Further cross-sectional tolerances are enumerated in the formal claim set [[CITE:page:9|see Claims, p. 9]]."
+          ]
+        },
+        {
+          "heading": "Detailed Description — Filament Metallurgy",
+          "paragraphs": [
+            "In a preferred embodiment, the reflective filament 12 is drawn from continuous E-glass stock to a nominal diameter between 0.0007 and 0.0012 inches and subsequently passed through a molten aluminum or vacuum-deposition coating bath to establish an unbroken conductive skin of sufficient skin depth at X-band and S-band frequencies.",
+            "Adjacent stiffening fibers 14 are drawn simultaneously from matched glass bushings without entering the metallization chamber. A minimal dielectric sizing resin holds the parallel bundle in contact during precision guillotine shearing, yet fractures cleanly or retains loose parallel stiffness upon air-blast ejection.",
+            "Alternative coating alloys evaluated at the Naval Avionics Facility included [[REDACT:bad:28]] which proved uneconomical for mass cartridge loading."
+          ]
+        },
+        {
+          "heading": "Aerodynamic Bloom & Archivist's Annex",
+          "paragraphs": [
+            "Upon firing of the pyrotechnic impulse squib within an aircraft chaff pod, the sheared bundles encounter shear turbulence exceeding 250 knots. Because the uncoated glass rods elevate the composite moment of inertia by nearly an order of magnitude, individual strands resist folding and rapidly separate into a spherical cloud.",
+            "Observed bloom times to 90 percent maximum radar cross-section drop below 1.2 seconds across X-band tracking beams, yielding an effective decoy centroid well aft of the maneuvering airframe.",
+            "Archivist's classified annex — intercepted relay fragment appended during transcription of Vol. I: [[REDACT:ok:30]] — verify against active wiki ledger."
+          ]
+        },
+        {
+          "heading": "Cartridge Packaging & Moisture Mitigation",
+          "paragraphs": [
+            "To prevent electrostatic welding during long-term shipboard storage, the sheared composite strands are dusted lightly with hydrophobic silica aerogel prior to compression into cylindrical dispensing tubes.",
+            "Cartridge end-caps are hermetically sealed against salt-spray ingress. Detailed environmental chamber logs were allegedly filed under [[CITE:bad|see p. 411 — CORRUPTED]], though no such folio exists in this hexagon.",
+            "Each tube may be segregated into sub-compartments tuned to distinct half-wavelength cuts so a single salvo blankets multiple hostile fire-control bands simultaneously."
+          ]
+        },
+        {
+          "heading": "Claims (1 through 4)",
+          "paragraphs": [
+            "1. A radar countermeasure chaff strand comprising a plurality of parallel glass fibers cut to substantially identical resonant half-wavelength lengths, wherein at least one fiber carries an electrically conductive metallic coating acting as a dipole reflector and at least two adjoining fibers remain uncoated dielectric stiffening elements.",
+            "2. The radar chaff strand of claim 1, wherein said metallic coating consists essentially of vapor-deposited aluminum having uniform electrical continuity across the cut length [[CITE:page:5|see Fig. 1, p. 5]].",
+            "3. The radar chaff strand of claim 1, wherein the uncoated stiffening elements possess a greater cross-sectional diameter than the coated reflective dipole to maximize flexural rigidity without enlarging radar shadowing.",
+            "4. The radar chaff strand of claim 1, further treated with an anti-static particulate slip agent to accelerate post-ejection aerodynamic dispersion."
+          ]
+        },
+        {
+          "heading": "Claims (5 through 6) & Colophon",
+          "paragraphs": [
+            "5. A countermeasure dispenser package loaded with a compacted mass of composite chaff strands according to claim 1, arranged in discrete wavelength strata corresponding to predetermined threat radar frequencies.",
+            "6. A method of fabricating stiffened radar chaff comprising drawing uncoated dielectric fibers alongside metal-coated glass dipoles, binding the parallel array with a light sizing agent, and shearing the composite tow into uniform resonant dipoles.",
+            "End of Volume I (US3544997A). Return to the opening leaf [[CITE:page:1|see Frontispiece, p. 1]] or consult an adjacent volume on the shelf above."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vol-2",
+      "shortLabel": "Vol. II · US5069109A",
+      "hexCoord": "HEX 3C18 · WALL 1 · SHELF 2 · VOL. II",
+      "patentNumber": "US5069109A",
+      "title": "Torpedo Countermeasures",
+      "inventors": "Charles K. Lavan, Jr.",
+      "assignee": "Loral Corporation",
+      "filed": "1991 · Declassified Archival Copy",
+      "pages": [
+        {
+          "heading": "Abstract & Archival Frontispiece",
+          "showMeta": true,
+          "paragraphs": [
+            "A deployable maritime countermeasure apparatus engineered to defeat active acoustic-homing torpedoes in open-ocean and littoral waters, comprising a folded synthetic mesh net structure unfurled into the acoustic path between an incoming torpedo and its intended vessel.",
+            "The mesh barrier is constructed from a plurality of flat, high-tenacity synthetic ribbons—such as extended-chain polyethylene (SPECTRA) yarns interlaced with nylon, polyester, or aramid (KEVLAR) fibers—maintained at uniform spatial intervals [[CITE:page:5|see Fig. 2, p. 5]].",
+            "Routine clerical registry mark [[REDACT:bad:24]] stamped across the original Loral submission cover sheet."
+          ]
+        },
+        {
+          "heading": "Field of the Invention",
+          "paragraphs": [
+            "This invention pertains to underwater naval defense systems and, more specifically, to passive physical-and-acoustic barrier curtains deployed astern of surface combatants or submerged submarines to disrupt or arrest incoming torpedoes.",
+            "Modern homing torpedoes combine high-frequency active sonar seekers with wake-following guidance processors capable of discriminating simple bubble screens or point-source acoustic decoys.",
+            "Historical sea-trial appendices referenced by an older cataloguer appear under [[CITE:bad|cf. Annex IX — MISSING]] and are presumed lost."
+          ]
+        },
+        {
+          "heading": "Background of the Prior Art",
+          "paragraphs": [
+            "Early anti-torpedo nets suspended heavy steel wire rings from stationary harbor booms. While effective for anchored ships in protected roadsteads, steel nets imposed prohibitive weight, hydrodynamic drag, and corrosion penalties that rendered them wholly impractical for underway fleet deployment.",
+            "Subsequent mobile countermeasures relied primarily upon towed noisemakers or expendable acoustic jammers. Yet advanced digital homing heads increasingly reject stationary point decoys by evaluating Doppler shift, spatial highlight distribution, and angular target extent.",
+            "Test-range post-mortems noted that conventional towed noisemakers required towing cable tensions exceeding [[REDACT:bad:18]] pounds at flank speed."
+          ]
+        },
+        {
+          "heading": "Summary of the Invention",
+          "paragraphs": [
+            "The present invention overcomes the weight and drag limitations of metallic barriers by utilizing a lightweight, nearly neutrally buoyant synthetic ribbon mesh folded compactly inside a launchable canister.",
+            "Upon water entry, hydrodynamic drogue chutes and perimeter buoyancy elements unfurl the net vertically across the threat azimuth, forming both an acoustic-scattering baffle and a mechanical entanglement curtain capable of fouling torpedo propulsors [[CITE:page:6|see Materials, p. 6]].",
+            "Because the flat ribbons exhibit minimal edge-on drag while presenting broad tensile strength across the mesh plane, the barrier sustains its vertical geometry long enough to intercept high-speed salvos."
+          ]
+        },
+        {
+          "heading": "Brief Description of the Drawing — Fig. 2",
+          "diagramCaption": "FIG. 2 — Deployed Neutrally Buoyant Synthetic Ribbon Mesh Curtain (US5069109A)",
+          "diagramSvg": "<svg viewBox='0 0 520 220' role='img' aria-label='Schematic diagram of deployed torpedo countermeasure ribbon mesh'><rect x='1' y='1' width='518' height='218' fill='none' stroke='#5a4a78' stroke-width='1'/><text x='260' y='24' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='12'>FIG. 2 — SYNTHETIC RIBBON MESH ARRAY</text><line x1='80' y1='48' x2='360' y2='48' stroke='#f5e7c6' stroke-width='2'/><circle cx='120' cy='48' r='5' fill='#e6cfa0'/><circle cx='220' cy='48' r='5' fill='#e6cfa0'/><circle cx='320' cy='48' r='5' fill='#e6cfa0'/><line x1='80' y1='178' x2='360' y2='178' stroke='#a69471' stroke-width='2' stroke-dasharray='6 3'/><g stroke='#e6cfa0' stroke-width='1.2'><line x1='100' y1='48' x2='100' y2='178'/><line x1='140' y1='48' x2='140' y2='178'/><line x1='180' y1='48' x2='180' y2='178'/><line x1='220' y1='48' x2='220' y2='178'/><line x1='260' y1='48' x2='260' y2='178'/><line x1='300' y1='48' x2='300' y2='178'/><line x1='340' y1='48' x2='340' y2='178'/><line x1='80' y1='80' x2='360' y2='80'/><line x1='80' y1='112' x2='360' y2='112'/><line x1='80' y1='144' x2='360' y2='144'/></g><text x='382' y='52' fill='#f5e7c6' font-family='Courier New, monospace' font-size='10.5'>20 FLOAT LINE</text><text x='382' y='115' fill='#e6cfa0' font-family='Courier New, monospace' font-size='10.5'>24 RIBBON MESH</text><text x='382' y='182' fill='#a69471' font-family='Courier New, monospace' font-size='10.5'>26 BALLAST FOOT</text><text x='220' y='204' text-anchor='middle' fill='#a69471' font-family='Courier New, monospace' font-size='10.5'>UNIFORM RIBBON SPACING (SPECTRA / ARAMID)</text></svg>",
+          "paragraphs": [
+            "As illustrated in Fig. 2, upper float line 20 and lower ballast foot 26 establish vertical tension across the synthetic ribbon lattice 24.",
+            "Uniform cell spacing prevents nose-cone deflection while ensuring propulsor blades snag multiple high-tenacity filaments simultaneously [[CITE:page:9|see Claims, p. 9]]."
+          ]
+        },
+        {
+          "heading": "Detailed Description — Synthetic Ribbon Construction",
+          "paragraphs": [
+            "Each structural ribbon is woven from ultra-high-molecular-weight polyethylene yarns (commercially designated SPECTRA) blended with nylon, polyester, or para-aramid (KEVLAR) reinforcement strands. Because SPECTRA possesses a specific gravity slightly less than seawater (approximately 0.97), pairing it with denser aramid or polyester yarns allows precise tuning toward neutral buoyancy.",
+            "Flat ribbon cross-sections reduce volumetric bulk inside stowage canisters by more than 40 percent compared to round braided rope of equal breaking strength.",
+            "Abrasion resistance tests conducted in chlorinated tank water were catalogued under batch suffix [[REDACT:bad:34]] for quality assurance."
+          ]
+        },
+        {
+          "heading": "Hydrodynamic Unfurling & Acoustic Effects",
+          "paragraphs": [
+            "Upon threat bearing detection, a pneumatic mortar or rail dispenser ejects the packed canister into the ship's wake. A hydrostatic release valve triggers at a preselected depth, freeing the ballast foot 26 to sink while the syntactic-foam float line 20 ascends.",
+            "When an incoming active torpedo intersects the curtain, ribbon intersections snare the counter-rotating propellers or pump-jet shroud, rapidly arresting forward thrust and spoiling fuse arming trajectories.",
+            "Optional micro-encapsulated gas beads woven into select intersections introduce diffuse acoustic backscatter that masks the escaping vessel's hull echo."
+          ]
+        },
+        {
+          "heading": "Deployment Envelope & Classified Addendum",
+          "paragraphs": [
+            "Multiple canisters may be salvoed in overlapping curtains to erect a staggered defense wall across wide stern sectors during evasive high-speed turns.",
+            "Following mission passage, biodegradable galvanic links along the float line dissolve after a scheduled immersion period, allowing the spent synthetic mesh to sink cleanly below commercial shipping lanes.",
+            "Unscheduled fleet cipher addendum — recovered dead-drop token inserted into Vol. II margin: [[REDACT:ok:26]] — cross-check with active session."
+          ]
+        },
+        {
+          "heading": "Claims (1 through 4)",
+          "paragraphs": [
+            "1. A torpedo countermeasure apparatus deployable into an ocean environment to intercept an active homing torpedo, comprising a flexible mesh net structure formed of a plurality of flat synthetic ribbons arranged with uniform spacings between adjacent ribbons.",
+            "2. The countermeasure apparatus of claim 1, wherein said flat synthetic ribbons comprise extended-chain polyethylene yarns combined with at least one auxiliary fiber selected from the group consisting of nylon, polyester, and aramid fibers [[CITE:page:6|see Materials, p. 6]].",
+            "3. The countermeasure apparatus of claim 1, wherein the combined specific gravity of the synthetic ribbons approximates neutral buoyancy in seawater.",
+            "4. The countermeasure apparatus of claim 1, further comprising a stowage canister, an upper buoyant header line, and a lower weighted ballast line operative to unfurl the mesh into a substantially vertical underwater barrier."
+          ]
+        },
+        {
+          "heading": "Claims (5 through 6) & Colophon",
+          "paragraphs": [
+            "5. The countermeasure apparatus of claim 4, wherein said uniform ribbon spacing is dimensioned to admit a torpedo nose section while entangling aft propulsor assemblies [[CITE:page:5|see Fig. 2, p. 5]].",
+            "6. A method of defending a naval vessel against an incoming torpedo comprising launching a folded ribbon mesh canister along the threat bearing and unfurling a neutrally buoyant barrier across the torpedo path.",
+            "End of Volume II (US5069109A). Return to the opening leaf [[CITE:page:1|see Frontispiece, p. 1]] or select another volume above."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vol-3",
+      "shortLabel": "Vol. III · US6600694B1",
+      "hexCoord": "HEX 7E02 · WALL 4 · SHELF 5 · VOL. III",
+      "patentNumber": "US6600694B1",
+      "title": "Digital Signal Processor Based Torpedo Counter-Measure",
+      "inventors": "Martin L. Whitfield; Donald P. Brutzman",
+      "assignee": "United States of America as represented by the Secretary of the Navy",
+      "filed": "2003 · Declassified Archival Copy",
+      "pages": [
+        {
+          "heading": "Abstract & Archival Frontispiece",
+          "showMeta": true,
+          "paragraphs": [
+            "An underwater acoustic decoy system enabling a naval target to evade an active homing torpedo that transmits sonar pings to localize its quarry. The apparatus employs a reversible electro-acoustic transducer operating alternately in a receive mode and a transmit mode.",
+            "A digital signal processor coupled to the transducer analyzes received electrical waveforms to distinguish genuine torpedo homing pings from ambient ocean clutter, then switches the transducer to transmit mode to emit synthesized false-target return pulses [[CITE:page:6|see Fig. 3, p. 6]].",
+            "Patent examiner correspondence log stamped [[REDACT:bad:22]] on the Naval Postgraduate School filing jacket."
+          ]
+        },
+        {
+          "heading": "Field of the Invention",
+          "paragraphs": [
+            "The present invention relates to undersea electronic warfare and autonomous acoustic countermeasure engineering, specifically programmable digital signal processing decoys deployed against active-sonar homing torpedoes.",
+            "Unlike static broadband noisemakers that merely elevate local noise floors, a repeater decoy emulates the coherent acoustic echo signature of a full-sized submarine hull.",
+            "Supplemental hydrophone calibration tables were misfiled under [[CITE:bad|Ref. Naval Folio 999 — CORRUPTED]] during archival migration."
+          ]
+        },
+        {
+          "heading": "Background of the Prior Art",
+          "paragraphs": [
+            "Active homing torpedoes transmit periodic acoustic pulses across narrow frequency bands and evaluate returning echoes for pulse duration, Doppler frequency shift, and target strength consistency.",
+            "Earlier analog repeater decoys suffered from fixed hardware delay lines and rigid frequency-filter banks. Consequently, a modern torpedo employing frequency agility or coded pulse-compression waveforms could easily recognize an analog decoy echo as unnaturally distorted or temporally misplaced.",
+            "Analog delay-line prototypes tested in Monterey Bay exhibited drift tolerances of [[REDACT:bad:19]] milliseconds across thermal layers."
+          ]
+        },
+        {
+          "heading": "Summary of the Invention",
+          "paragraphs": [
+            "The disclosed architecture replaces rigid analog repeater circuits with a compact, low-power digital signal processor (DSP) paired with high-speed analog-to-digital and digital-to-analog conversion stages.",
+            "In receive mode, the transducer converts incoming underwater pressure waves into digitized samples scrutinized in real time by spectral estimation and pulse-width classification routines [[CITE:page:7|see DSP Classification, p. 7]].",
+            "Once a hostile homing ping is confirmed, the DSP transitions the shared transducer through a transmit/receive switch into transmit mode and projects a coherent, Doppler-shifted decoy echo mimicking a realistic vessel at an offset range."
+          ]
+        },
+        {
+          "heading": "System Architecture Overview",
+          "paragraphs": [
+            "The expendable cylindrical body houses a lithium battery pack, an omnidirectional piezoelectric ceramic transducer ring, a low-noise preamplifier, a programmable transmit/receive isolation relay, a power amplifier, and the central DSP controller.",
+            "Storing multiple threat waveform templates in non-volatile memory permits rapid software reconfiguration prior to launch without modifying hardware boards.",
+            "An acoustic depth sensor governs a small variable-buoyancy bladder so the decoy hovers at the thermocline depth most favorable for acoustic refraction."
+          ]
+        },
+        {
+          "heading": "Brief Description of the Drawing — Fig. 3",
+          "diagramCaption": "FIG. 3 — Transducer Receive/Transmit Switching & DSP Echo Synthesis Loop (US6600694B1)",
+          "diagramSvg": "<svg viewBox='0 0 520 220' role='img' aria-label='Block diagram of DSP based torpedo countermeasure transducer loop'><rect x='1' y='1' width='518' height='218' fill='none' stroke='#5a4a78' stroke-width='1'/><text x='260' y='24' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='12'>FIG. 3 — DSP TRANSDUCER REPEATER LOOP</text><rect x='26' y='84' width='112' height='54' fill='rgba(230,207,160,0.12)' stroke='#f5e7c6' stroke-width='1.5'/><text x='82' y='107' text-anchor='middle' fill='#f5e7c6' font-family='Courier New, monospace' font-size='11'>TRANSDUCER</text><text x='82' y='124' text-anchor='middle' fill='#a69471' font-family='Courier New, monospace' font-size='10'>RX / TX RING</text><rect x='184' y='84' width='96' height='54' fill='none' stroke='#e6cfa0' stroke-width='1.3'/><text x='232' y='107' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='11'>T/R SWITCH</text><text x='232' y='124' text-anchor='middle' fill='#a69471' font-family='Courier New, monospace' font-size='10'>ISOLATOR</text><rect x='332' y='54' width='156' height='46' fill='none' stroke='#e6cfa0' stroke-width='1.3'/><text x='410' y='81' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='11'>ADC + PING CLASSIFIER</text><rect x='332' y='126' width='156' height='46' fill='rgba(230,207,160,0.12)' stroke='#f5e7c6' stroke-width='1.5'/><text x='410' y='153' text-anchor='middle' fill='#f5e7c6' font-family='Courier New, monospace' font-size='11'>DSP ECHO + DAC + AMP</text><line x1='138' y1='111' x2='184' y2='111' stroke='#f5e7c6' stroke-width='1.5'/><polyline points='280,98 306,98 306,77 332,77' fill='none' stroke='#e6cfa0' stroke-width='1.3'/><polyline points='410,100 410,126' fill='none' stroke='#f5e7c6' stroke-width='1.5'/><polyline points='332,149 306,149 306,124 280,124' fill='none' stroke='#e6cfa0' stroke-width='1.3' stroke-dasharray='4 3'/><text x='260' y='202' text-anchor='middle' fill='#a69471' font-family='Courier New, monospace' font-size='10.5'>DETECT SONAR PING → SWITCH TO TX → EMIT DOPPLER DECOY PULSE</text></svg>",
+          "paragraphs": [
+            "Fig. 3 illustrates the bidirectional signal path linking the piezoelectric transducer ring through the high-voltage T/R isolation switch to the receive ADC stage and the DSP transmit synthesis chain.",
+            "Formal apparatus claims appear at the conclusion of this volume [[CITE:page:11|see Claims, p. 11]]."
+          ]
+        },
+        {
+          "heading": "DSP Ping Classification & Filtering",
+          "paragraphs": [
+            "During receive intervals, the DSP executes continuous fast Fourier transforms (FFTs) over sliding time windows. Incoming acoustic energy is evaluated against frequency bounds, pulse repetition intervals, and chirp slopes characteristic of known homing torpedoes.",
+            "Ambient snapping shrimp, vessel cavitation, and surface wave noise are rejected by adaptive thresholding so the decoy conserves battery power and avoids broadcasting premature beacons before a threat seeker actually illuminates the area.",
+            "Firmware version strings compiled for prototype bench trials carried internal hash [[REDACT:bad:36]] in the laboratory notebook."
+          ]
+        },
+        {
+          "heading": "Synthetic Echo Delay & Highlight Elongation",
+          "paragraphs": [
+            "Rather than re-transmitting a single point-like pulse immediately, the DSP buffers the digitized ping waveform and synthesizes a multi-highlight echo train spread over several milliseconds, replicating acoustic reflections off a submarine's bow, sail, and stern planes.",
+            "By applying a programmable phase shift across the buffered samples, the processor imparts an artificial Doppler shift corresponding to a believable target course and speed diverging away from the true host ship."
+          ]
+        },
+        {
+          "heading": "Transmit Mode Switching & Self-Blanking",
+          "paragraphs": [
+            "Prior to driving the power amplifier, the DSP asserts a blanking gate across the T/R switch to shield the sensitive receive preamplifier from kilovolt transmit transients.",
+            "Immediately upon completion of the synthesized decoy pulse, the switch returns to receive mode following a brief ring-down guard interval so the next torpedo interrogation ping is captured cleanly without reverberation lock-up.",
+            "Erroneous wiring revisions once attributed to [[CITE:bad|see p. 808 — OUT OF RANGE]] were purged from final navy drawings."
+          ]
+        },
+        {
+          "heading": "Power Management & Intercepted Margin Note",
+          "paragraphs": [
+            "While awaiting initial acoustic trigger events, the DSP remains in a low-duty wake-on-energy sleep state capable of sustaining patrol readiness for several hours after deployment.",
+            "Battery thermal cutoffs and seawater scuttling plugs ensure the expended unit floods and sinks once operational voltage drops below transmission threshold.",
+            "Unindexed archival intercept — classified transmission recorded inside Vol. III colophon margin: [[REDACT:ok:34]] — retain verbatim."
+          ]
+        },
+        {
+          "heading": "Claims (1 through 4)",
+          "paragraphs": [
+            "1. A decoy system for enabling a maritime target to evade a homing torpedo transmitting sonar interrogation pings, comprising an electro-acoustic transducer switchable between a receive mode and a transmit mode, and a digital signal processor coupled thereto.",
+            "2. The decoy system of claim 1, wherein said digital signal processor analyzes digitized electrical waveforms produced in the receive mode to determine whether received acoustic energy originated from a homing torpedo [[CITE:page:6|see Fig. 3, p. 6]].",
+            "3. The decoy system of claim 1, wherein upon confirming receipt of a homing sonar ping, said processor switches the transducer to the transmit mode and generates a return pulse acting as a false-target decoy echo.",
+            "4. The decoy system of claim 3, wherein said generated return pulse incorporates a computed Doppler shift and temporal elongation simulating an extended hull signature."
+          ]
+        },
+        {
+          "heading": "Claims (5 through 6) & Colophon",
+          "paragraphs": [
+            "5. The decoy system of claim 1, further including a transmit/receive isolation switch controlled by said digital signal processor to protect receive circuitry during transmit bursts.",
+            "6. A method of countering an active homing torpedo comprising passively monitoring underwater acoustic signals with a reversible transducer, identifying a torpedo sonar ping via digital signal processing, and transmitting a synthesized false-target echo from the same transducer.",
+            "Patent review board clerical notation [[REDACT:bad:15]] affixed at close of prosecution. Return to leaf one [[CITE:page:1|see Frontispiece, p. 1]]."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vol-4",
+      "shortLabel": "Vol. IV · US4606848A",
+      "hexCoord": "HEX B44D · WALL 3 · SHELF 1 · VOL. IV",
+      "patentNumber": "US4606848A",
+      "title": "Radar Attenuating Paint",
+      "inventors": "J. W. Bond",
+      "assignee": "Defense Materials & Electromagnetic Research",
+      "filed": "1986 · Declassified Archival Copy",
+      "pages": [
+        {
+          "heading": "Abstract & Archival Frontispiece",
+          "showMeta": true,
+          "paragraphs": [
+            "An electromagnetic radar-attenuating paint composition designed to suppress microwave backscatter from metallic military airframes, deck superstructures, and ground vehicles.",
+            "The coating comprises a dielectric polymeric binder loaded with a controlled dispersion of finely chopped electrically conductive fibers—such as stainless steel, carbon, or graphite micro-filaments—selected in length and volume fraction to dissipate incident radar energy as low-grade heat [[CITE:page:5|see Fig. 4, p. 5]].",
+            "Archival microfiche cataloguing key [[REDACT:bad:17]] stamped along the upper margin of the original specification."
+          ]
+        },
+        {
+          "heading": "Field of the Invention",
+          "paragraphs": [
+            "The invention resides in the domain of radar-absorbing materials (RAM) and low-observable surface coatings applied directly over electrically conductive structural substrates.",
+            "Specifically, the formulation enables conventional spray-gun or roller application of broadband microwave attenuation layers without requiring heavy elastomeric tiles bonded to exterior skins.",
+            "Comparative stealth-coating wind-tunnel studies are misreferenced under [[CITE:bad|Ref. U.S. Pat. 9,999,999 — INVALID]]."
+          ]
+        },
+        {
+          "heading": "Background of the Prior Art",
+          "paragraphs": [
+            "Prior magnetic radar absorbers relied heavily upon carbonyl iron or sintered ferrite powders suspended in neoprene or polyurethane matrices. Although effective across narrow frequency windows, ferrite-loaded sheets imposed severe weight penalties on high-performance aircraft and degraded rapidly under aerodynamic rain erosion.",
+            "Carbon-black dielectric foams offered lighter weight but demanded layer thicknesses of several centimeters to achieve quarter-wave cancellation, rendering them unsuitable for thin aerodynamic control surfaces or naval masts.",
+            "Early laboratory test coupons weighing above [[REDACT:bad:21]] grams per square foot were rejected by airframe weight boards."
+          ]
+        },
+        {
+          "heading": "Summary of the Invention",
+          "paragraphs": [
+            "It is therefore an object of the present invention to formulate a lightweight, sprayable radar-attenuating paint achieving substantial backscatter reduction at practical dry-film thicknesses.",
+            "By suspending short, randomly oriented conductive fibers—specifically stainless steel, carbon, or graphite fibers—within a weather-resistant dielectric resin, incident electromagnetic fields induce tiny resistive eddy currents along each fiber, converting radar energy directly into negligible thermal dissipation [[CITE:page:7|see Fiber Geometry, p. 7]]."
+          ]
+        },
+        {
+          "heading": "Brief Description of the Drawing — Fig. 4",
+          "diagramCaption": "FIG. 4 — Multi-Layer Conductive-Fiber Radar Attenuating Coating (US4606848A)",
+          "diagramSvg": "<svg viewBox='0 0 520 220' role='img' aria-label='Cross-section diagram of radar attenuating paint layers'><rect x='1' y='1' width='518' height='218' fill='none' stroke='#5a4a78' stroke-width='1'/><text x='260' y='24' text-anchor='middle' fill='#e6cfa0' font-family='Courier New, monospace' font-size='12'>FIG. 4 — CONDUCTIVE-FIBER COATING SECTION</text><path d='M52 46 Q68 38 84 46 T116 46 T148 46' fill='none' stroke='#f5e7c6' stroke-width='1.5'/><polygon points='148,46 140,42 140,50' fill='#f5e7c6'/><text x='100' y='66' text-anchor='middle' fill='#a69471' font-family='Courier New, monospace' font-size='10'>INCIDENT RF</text><rect x='60' y='82' width='290' height='24' fill='rgba(230,207,160,0.08)' stroke='#a69471' stroke-width='1.2'/><rect x='60' y='106' width='290' height='46' fill='rgba(230,207,160,0.16)' stroke='#f5e7c6' stroke-width='1.5'/><g stroke='#f5e7c6' stroke-width='1.3'><line x1='80' y1='118' x2='104' y2='132'/><line x1='126' y1='140' x2='156' y2='118'/><line x1='178' y1='122' x2='210' y2='136'/><line x1='232' y1='142' x2='258' y2='116'/><line x1='282' y1='120' x2='314' y2='138'/><line x1='322' y1='114' x2='342' y2='132'/></g><rect x='60' y='152' width='290' height='28' fill='rgba(14,10,22,0.75)' stroke='#e6cfa0' stroke-width='1.4'/><text x='368' y='98' fill='#a69471' font-family='Courier New, monospace' font-size='10.5'>30 DIELECTRIC TOPCOAT</text><text x='368' y='133' fill='#f5e7c6' font-family='Courier New, monospace' font-size='10.5'>32 FIBER-LOADED BINDER</text><text x='368' y='170' fill='#e6cfa0' font-family='Courier New, monospace' font-size='10.5'>34 METALLIC SUBSTRATE</text></svg>",
+          "paragraphs": [
+            "In Fig. 4, outer dielectric impedance-matching topcoat 30 admits incident radar waves into conductive-fiber binder stratum 32 bonded over conductive airframe skin 34.",
+            "Controlled random orientation of the suspended micro-fibers yields polarization-independent attenuation across wide incidence angles [[CITE:page:9|see Claims, p. 9]]."
+          ]
+        },
+        {
+          "heading": "Binder Formulation & Curator's Addendum",
+          "paragraphs": [
+            "Suitable dielectric binders include moisture-cured polyurethane, epoxy-polyamide marine primers, and fluoropolymer aerospace resins selected for low intrinsic dielectric constant and resistance to jet fuel or salt mist.",
+            "To prevent fiber settling inside spray reservoirs, thixotropic fumed silica thickeners maintain uniform suspension viscosity prior to atomization.",
+            "Classified curator's addendum — covert relay cipher transcribed into Vol. IV specification sheet: [[REDACT:ok:28]] — handle under session protocol."
+          ]
+        },
+        {
+          "heading": "Fiber Geometry & Percolation Threshold",
+          "paragraphs": [
+            "Critical performance depends upon maintaining conductive fiber loading strictly below the DC electrical percolation threshold. Should excess fiber concentration create a continuous conducting mesh, the paint layer acts as an unwanted metallic mirror, reflecting rather than absorbing incoming radiation.",
+            "Optimal attenuation across 8 to 18 GHz is achieved using chopped carbon or stainless steel fibers between 1 and 4 millimeters in length at volume concentrations tuned to yield controlled complex permittivity.",
+            "Routine solvent flash-point figures were redacted under industrial label [[REDACT:bad:25]] in the printed bulletin."
+          ]
+        },
+        {
+          "heading": "Graded Multi-Coat Application",
+          "paragraphs": [
+            "Broadband stealth performance may be further enhanced by applying successive spray passes of gradually increasing fiber concentration from the exterior topcoat inward toward the metallic substrate.",
+            "This graded impedance taper minimizes front-surface reflection while maximizing internal ohmic absorption across multiple octave bands.",
+            "An alleged field maintenance supplement listed at [[CITE:bad|cf. Page 204 — NOT IN STACKS]] does not correspond to any surviving volume."
+          ]
+        },
+        {
+          "heading": "Claims (1 through 4)",
+          "paragraphs": [
+            "1. A radar-attenuating paint composition adapted for application to reflective military surfaces, comprising a non-conductive polymeric binder and a dispersed plurality of chopped electrically conductive fibers selected from stainless steel, carbon, and graphite fibers.",
+            "2. The paint composition of claim 1, wherein said conductive fibers are maintained at a volume concentration below the electrical percolation threshold so as to dissipate incident microwave energy resistively without forming a reflective sheet [[CITE:page:5|see Fig. 4, p. 5]].",
+            "3. The paint composition of claim 1, further comprising a thixotropic suspending agent preventing gravitational settling of said conductive fibers prior to curing.",
+            "4. The paint composition of claim 1, wherein said polymeric binder comprises an abrasion-resistant polyurethane or epoxy resin."
+          ]
+        },
+        {
+          "heading": "Claims (5 through 6) & Colophon",
+          "paragraphs": [
+            "5. A low-observable coating system applied to a conductive substrate comprising at least two superposed cured layers of the paint composition of claim 1, wherein fiber concentration increases progressively from the outermost layer toward the substrate.",
+            "6. A method of reducing radar backscatter from a metallic structure by spraying graded strata of conductive-fiber dielectric paint according to claim 5.",
+            "End of Volume IV (US4606848A). Return to the opening leaf [[CITE:page:1|see Frontispiece, p. 1]] or inspect another volume on the shelf above."
+          ]
+        }
+      ]
+    }
+  ]
+}

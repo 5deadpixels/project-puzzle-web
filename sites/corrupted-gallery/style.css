@@ -1,0 +1,361 @@
+:root {
+  --bg-deep: #171220;
+  --bg-canvas: #1c1626;
+  --bg-page: #221b2f;
+  --bg-elevated: #292138;
+  --bg-redact: #0e0a16;
+  --gold-bright: #f5e7c6;
+  --gold-text: #e6cfa0;
+  --gold-muted: #a69471;
+  --gold-dim: #756752;
+  --rule: #3d3254;
+  --rule-bright: #5a4a78;
+  --redact-border: #4d3e69;
+  --taunt-bg: #29182e;
+  --taunt-border: #8b6d5c;
+  --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+  --mono: "Courier New", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--gold-text);
+  font-family: var(--serif);
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Top Archival Header ---------- */
+.babel-header {
+  background: var(--bg-deep);
+  border-bottom: 1px solid var(--rule);
+  padding: 1.5rem 1.25rem 1.15rem;
+  text-align: center;
+}
+
+.babel-title {
+  margin: 0;
+  font-size: clamp(1.35rem, 3vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.babel-sub {
+  margin: 0.35rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+/* ---------- Volume Shelf Selector ---------- */
+.shelf-bar {
+  max-width: 820px;
+  margin: 1.05rem auto 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.6rem;
+}
+
+.vol-btn {
+  background: transparent;
+  color: var(--gold-muted);
+  border: 1px solid var(--rule);
+  padding: 0.36rem 0.72rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.vol-btn:hover {
+  color: var(--gold-bright);
+  border-color: var(--gold-muted);
+}
+
+.vol-btn.active {
+  background: var(--bg-elevated);
+  color: var(--gold-bright);
+  border-color: var(--gold-text);
+}
+
+/* ---------- Main Archival Reading Well ---------- */
+.archive-shell {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 3.2rem;
+}
+
+/* ---------- Sarcastic Lowercase Taunt Whisper ---------- */
+.taunt-bar {
+  display: none;
+  margin: 0 0 1.15rem;
+  padding: 0.72rem 1rem;
+  background: var(--taunt-bg);
+  border: 1px solid var(--taunt-border);
+  border-left: 3px solid var(--gold-text);
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--gold-bright);
+  letter-spacing: 0.01em;
+}
+
+.taunt-bar.visible {
+  display: block;
+}
+
+/* ---------- Library of Babel Coordinate & Pager Strip ---------- */
+.locator-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.73rem;
+  color: var(--gold-muted);
+}
+
+.hex-coord {
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pager-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.pager-btn {
+  background: var(--bg-deep);
+  color: var(--gold-text);
+  border: 1px solid var(--rule);
+  padding: 0.3rem 0.65rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.pager-btn:hover:not(:disabled) {
+  border-color: var(--gold-text);
+  color: var(--gold-bright);
+}
+
+.pager-btn:disabled {
+  opacity: 0.38;
+  cursor: default;
+}
+
+.page-select {
+  background: var(--bg-deep);
+  color: var(--gold-text);
+  border: 1px solid var(--rule);
+  padding: 0.28rem 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+/* ---------- Book Page Frame ---------- */
+.folio-page {
+  background: var(--bg-page);
+  border: 1px solid var(--rule);
+  outline: 1px solid rgba(230, 207, 160, 0.08);
+  outline-offset: -7px;
+  padding: 2.2rem 2.4rem 2.4rem;
+  min-height: 460px;
+}
+
+.folio-running-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-bottom: 0.75rem;
+  margin-bottom: 1.35rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-muted);
+}
+
+.folio-section-title {
+  margin: 0 0 1.1rem;
+  font-size: 1.15rem;
+  font-weight: 400;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-align: center;
+}
+
+.patent-meta-block {
+  margin: 0 0 1.35rem;
+  padding: 0.85rem 1rem;
+  background: rgba(14, 10, 22, 0.35);
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.65;
+  color: var(--gold-text);
+}
+
+.patent-meta-block div {
+  margin: 0.12rem 0;
+}
+
+.patent-meta-label {
+  color: var(--gold-muted);
+}
+
+.folio-body {
+  max-width: 64ch;
+  margin: 0 auto;
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  line-height: 1.85;
+  color: var(--gold-text);
+}
+
+.folio-body p {
+  margin: 0 0 1.15rem;
+  text-align: justify;
+  hyphens: auto;
+}
+
+/* ---------- Minimalist Gold-Line Patent Diagram ---------- */
+.diagram-box {
+  margin: 1.3rem auto 1.5rem;
+  padding: 1rem;
+  background: var(--bg-deep);
+  border: 1px solid var(--rule);
+  text-align: center;
+}
+
+.diagram-box svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.diagram-caption {
+  margin: 0.65rem 0 0;
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--gold-muted);
+  letter-spacing: 0.05em;
+}
+
+/* ---------- Clickable Fixed-Length Redactions ---------- */
+.redaction {
+  display: inline-block;
+  vertical-align: baseline;
+  background: var(--bg-redact);
+  color: transparent;
+  border: 1px solid var(--redact-border);
+  padding: 0 0.35em;
+  margin: 0 0.15em;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.redaction:hover {
+  border-color: var(--gold-text);
+  background: #171024;
+}
+
+.redaction.declassified {
+  background: rgba(230, 207, 160, 0.12);
+  color: var(--gold-bright);
+  border-color: var(--gold-text);
+  cursor: text;
+  user-select: all;
+  -webkit-user-select: all;
+  padding: 0.08em 0.5em;
+  word-break: break-all;
+}
+
+/* ---------- Inline Patent Citations (Good & Bad) ---------- */
+.citation-btn {
+  display: inline;
+  background: none;
+  border: none;
+  border-bottom: 1px dotted var(--gold-muted);
+  padding: 0 0.1em;
+  margin: 0 0.08em;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  color: var(--gold-bright);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.citation-btn:hover {
+  color: #ffffff;
+  border-bottom-color: var(--gold-bright);
+}
+
+/* ---------- Page Footer & Bottom Pager ---------- */
+.folio-footer {
+  margin-top: 1.8rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--rule);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--gold-muted);
+}
+
+.archive-colophon {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--gold-dim);
+  letter-spacing: 0.08em;
+}
+
+@media (max-width: 640px) {
+  .folio-page {
+    padding: 1.4rem 1.15rem 1.6rem;
+  }
+
+  .folio-body p {
+    text-align: left;
+  }
+}

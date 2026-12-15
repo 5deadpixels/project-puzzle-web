@@ -2,34 +2,412 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Corrupted Dossier Gallery</title>
-  <style>
-    body { background: #141218; color: #e2e8f0; font-family: sans-serif; padding: 28px; }
-    .wrap { max-width: 680px; margin: 0 auto; }
-    .card { border: 1px solid #475569; background: #1e1b26; padding: 14px 16px; margin-bottom: 12px; cursor: pointer; }
-    .redacted { display: inline-block; background: #000; color: #000; padding: 2px 8px; user-select: none; font-family: monospace; }
-    .card.open .redacted { background: #27272a; color: #fef08a; user-select: text; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="wrap">
-    <h1>CORRUPTED DOSSIER GALLERY</h1>
-    <p>Click each classified dossier below to strip the redaction tape.</p>
+  <header class="babel-header">
+    <h1 class="babel-title">The Corrupted Gallery</h1>
+    <p class="babel-sub">Archive of Redacted Patents · Browse Carefully</p>
+    <nav class="shelf-bar" id="shelfBar" aria-label="Archive Volumes"></nav>
+  </header>
 
-    <div class="card" onclick="this.classList.toggle('open')">
-      <strong>File #01 — Relay Handshake</strong>
-      <p>Recovered note: <span class="redacted">{{GAME_PAYLOAD}} // EOF</span></p>
+  <main class="archive-shell">
+    <div class="taunt-bar" id="tauntBar" role="status" aria-live="polite"></div>
+
+    <div class="locator-bar">
+      <span class="hex-coord" id="hexCoord"></span>
+      <div class="pager-controls">
+        <button type="button" class="pager-btn" id="prevTopBtn">&lt; Prev</button>
+        <select class="page-select" id="pageSelect" aria-label="Jump to page"></select>
+        <button type="button" class="pager-btn" id="nextTopBtn">Next &gt;</button>
+      </div>
     </div>
 
-    <div class="card" onclick="this.classList.toggle('open')">
-      <strong>File #02 — Courier Manifest</strong>
-      <p>Recovered note: <span class="redacted">{{GAME_PAYLOAD}} // VERIFIED</span></p>
-    </div>
+    <article class="folio-page" id="folioPage">
+      <div class="folio-running-head">
+        <span id="runningPatent"></span>
+        <span id="runningPage"></span>
+      </div>
 
-    <div class="card" onclick="this.classList.toggle('open')">
-      <strong>File #03 — Dead Drop Ledger</strong>
-      <p>Recovered note: <span class="redacted">{{GAME_PAYLOAD}} // ARCHIVED</span></p>
-    </div>
-  </div>
+      <h2 class="folio-section-title" id="sectionHeading"></h2>
+      <div class="patent-meta-block" id="metaBlock" hidden></div>
+      <div class="diagram-box" id="diagramBox" hidden></div>
+      <div class="folio-body" id="folioBody"></div>
+
+      <div class="folio-footer">
+        <span id="footerCoord"></span>
+        <div class="pager-controls">
+          <button type="button" class="pager-btn" id="prevBotBtn">&lt; Prev Page</button>
+          <button type="button" class="pager-btn" id="nextBotBtn">Next Page &gt;</button>
+        </div>
+      </div>
+    </article>
+
+    <p class="archive-colophon">
+      THE UNIVERSE (WHICH OTHERS CALL THE STACKS) IS COMPOSED OF AN INDEFINITE NUMBER OF HEXAGONAL GALLERIES
+    </p>
+  </main>
+
+  <script>
+    (function () {
+      var VOLUME_PAYLOADS = [
+        "{{GAME_PAYLOAD}}".trim(),
+        "{{GAME_PAYLOAD}}".trim(),
+        "{{GAME_PAYLOAD}}".trim(),
+        "{{GAME_PAYLOAD}}".trim()
+      ];
+
+      var volumes = [];
+      var redactionTaunts = ["wrong redaction."];
+      var citationTaunts = ["bad citation."];
+
+      var currentVolIdx = 0;
+      var currentPageIdx = 0;
+      var declassifiedMap = {};
+      var lastTaunt = "";
+
+      var shelfBar = document.getElementById("shelfBar");
+      var tauntBar = document.getElementById("tauntBar");
+      var hexCoord = document.getElementById("hexCoord");
+      var pageSelect = document.getElementById("pageSelect");
+      var runningPatent = document.getElementById("runningPatent");
+      var runningPage = document.getElementById("runningPage");
+      var sectionHeading = document.getElementById("sectionHeading");
+      var metaBlock = document.getElementById("metaBlock");
+      var diagramBox = document.getElementById("diagramBox");
+      var folioBody = document.getElementById("folioBody");
+      var footerCoord = document.getElementById("footerCoord");
+      var prevTopBtn = document.getElementById("prevTopBtn");
+      var nextTopBtn = document.getElementById("nextTopBtn");
+      var prevBotBtn = document.getElementById("prevBotBtn");
+      var nextBotBtn = document.getElementById("nextBotBtn");
+
+      // ---------- 50ms 100Hz Square Tone (Web Audio API) ----------
+      var audioCtx = null;
+
+      function playBadTone() {
+        var AudioCtor = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtor) return;
+        try {
+          if (!audioCtx) {
+            audioCtx = new AudioCtor();
+          }
+          if (audioCtx.state === "suspended") {
+            audioCtx.resume().catch(function () {});
+          }
+          var now = audioCtx.currentTime;
+          var osc = audioCtx.createOscillator();
+          var gain = audioCtx.createGain();
+          osc.type = "square";
+          osc.frequency.setValueAtTime(100, now);
+          gain.gain.setValueAtTime(0.14, now);
+          gain.gain.setValueAtTime(0.14, now + 0.044);
+          gain.gain.linearRampToValueAtTime(0.0001, now + 0.05);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.052);
+        } catch (_) {}
+      }
+
+      function pickTaunt(pool) {
+        if (pool.length <= 1) return pool[0] || "nope.";
+        var candidate = pool[Math.floor(Math.random() * pool.length)];
+        if (candidate === lastTaunt) {
+          candidate = pool[(pool.indexOf(candidate) + 1) % pool.length];
+        }
+        lastTaunt = candidate;
+        return candidate;
+      }
+
+      function showTaunt(msg) {
+        tauntBar.textContent = msg.toLowerCase();
+        tauntBar.classList.add("visible");
+      }
+
+      function hideTaunt() {
+        tauntBar.classList.remove("visible");
+        tauntBar.textContent = "";
+      }
+
+      function jumpToAnotherRandomVolume(tauntPool) {
+        playBadTone();
+        showTaunt(pickTaunt(tauntPool));
+        if (volumes.length > 1) {
+          var nextIdx = currentVolIdx;
+          while (nextIdx === currentVolIdx) {
+            nextIdx = Math.floor(Math.random() * volumes.length);
+          }
+          currentVolIdx = nextIdx;
+        }
+        currentPageIdx = 0;
+        render(true);
+        window.scrollTo(0, 0);
+      }
+
+      // ---------- Token Parser for Patent Paragraphs ----------
+      var TOKEN_RE = /\[\[(REDACT:(ok|bad):(\d+)|CITE:(page:(\d+)|bad)\|([^\]]+))\]\]/g;
+
+      function renderParagraph(rawText, volIdx) {
+        var p = document.createElement("p");
+        var lastIndex = 0;
+        TOKEN_RE.lastIndex = 0;
+        var match;
+
+        while ((match = TOKEN_RE.exec(rawText)) !== null) {
+          if (match.index > lastIndex) {
+            p.appendChild(document.createTextNode(rawText.slice(lastIndex, match.index)));
+          }
+
+          if (match[2]) {
+            // Fixed-length redaction bar
+            var kind = match[2];
+            var charLen = Math.max(12, Math.min(46, parseInt(match[3], 10) || 20));
+            var span = document.createElement("span");
+            span.className = "redaction";
+            span.setAttribute("role", "button");
+            span.setAttribute("tabindex", "0");
+            span.style.minWidth = charLen + "ch";
+
+            if (kind === "ok" && declassifiedMap[volIdx]) {
+              span.classList.add("declassified");
+              span.style.minWidth = "";
+              span.textContent = VOLUME_PAYLOADS[volIdx] || "[declassified — no active cipher in this volume]";
+            } else {
+              var mask = "";
+              for (var k = 0; k < charLen; k++) mask += "\u2588";
+              span.textContent = mask;
+            }
+
+            (function (el, knd, vIdx) {
+              function activate() {
+                if (knd === "ok") {
+                  declassifiedMap[vIdx] = true;
+                  hideTaunt();
+                  el.classList.add("declassified");
+                  el.style.minWidth = "";
+                  el.textContent = VOLUME_PAYLOADS[vIdx] || "[declassified — no active cipher in this volume]";
+                } else {
+                  jumpToAnotherRandomVolume(redactionTaunts);
+                }
+              }
+              el.addEventListener("click", activate);
+              el.addEventListener("keydown", function (e) {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  activate();
+                }
+              });
+            })(span, kind, volIdx);
+
+            p.appendChild(span);
+          } else {
+            // Inline citation (valid page link or bad citation trap)
+            var targetPageNum = match[5] ? parseInt(match[5], 10) : null;
+            var label = match[6];
+            var btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "citation-btn";
+            btn.textContent = "[" + label + "]";
+
+            (function (pageNum) {
+              btn.addEventListener("click", function () {
+                var vol = volumes[currentVolIdx];
+                if (pageNum && vol && pageNum >= 1 && pageNum <= vol.pages.length) {
+                  hideTaunt();
+                  currentPageIdx = pageNum - 1;
+                  render(false);
+                  window.scrollTo(0, 0);
+                } else {
+                  jumpToAnotherRandomVolume(citationTaunts);
+                }
+              });
+            })(targetPageNum);
+
+            p.appendChild(btn);
+          }
+
+          lastIndex = TOKEN_RE.lastIndex;
+        }
+
+        if (lastIndex < rawText.length) {
+          p.appendChild(document.createTextNode(rawText.slice(lastIndex)));
+        }
+
+        return p;
+      }
+
+      function makeBadRedactionEl(rawLen) {
+        var charLen = Math.max(12, Math.min(44, rawLen || 18));
+        var span = document.createElement("span");
+        span.className = "redaction";
+        span.setAttribute("role", "button");
+        span.setAttribute("tabindex", "0");
+        span.style.minWidth = charLen + "ch";
+        var mask = "";
+        for (var k = 0; k < charLen; k++) mask += "\u2588";
+        span.textContent = mask;
+        function activate() {
+          jumpToAnotherRandomVolume(redactionTaunts);
+        }
+        span.addEventListener("click", activate);
+        span.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+        return span;
+      }
+
+      var ROMANS = ["I", "II", "III", "IV", "V", "VI"];
+
+      function renderShelf() {
+        shelfBar.textContent = "";
+        volumes.forEach(function (vol, idx) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "vol-btn" + (idx === currentVolIdx ? " active" : "");
+          btn.textContent = "Vol. " + (ROMANS[idx] || (idx + 1)) + " · " + vol.title;
+          btn.addEventListener("click", function () {
+            hideTaunt();
+            currentVolIdx = idx;
+            currentPageIdx = 0;
+            render(false);
+            window.scrollTo(0, 0);
+          });
+          shelfBar.appendChild(btn);
+        });
+      }
+
+      function render(preserveTaunt) {
+        if (!preserveTaunt) hideTaunt();
+        var vol = volumes[currentVolIdx];
+        if (!vol) return;
+        var page = vol.pages[currentPageIdx];
+        var totalPages = vol.pages.length;
+
+        renderShelf();
+
+        hexCoord.textContent = vol.hexCoord + " · LEAF " + (currentPageIdx + 1) + " / " + totalPages;
+        runningPatent.textContent = "";
+        runningPatent.appendChild(makeBadRedactionEl(12));
+        runningPatent.appendChild(document.createTextNode(" — " + vol.title));
+        runningPage.textContent = "PAGE " + (currentPageIdx + 1) + " OF " + totalPages;
+        footerCoord.textContent = vol.hexCoord;
+        sectionHeading.textContent = page.heading;
+
+        // Page dropdown
+        pageSelect.textContent = "";
+        for (var i = 0; i < totalPages; i++) {
+          var opt = document.createElement("option");
+          opt.value = String(i);
+          opt.textContent = "Page " + (i + 1) + " / " + totalPages;
+          if (i === currentPageIdx) opt.selected = true;
+          pageSelect.appendChild(opt);
+        }
+
+        var atStart = currentPageIdx === 0;
+        var atEnd = currentPageIdx === totalPages - 1;
+        prevTopBtn.disabled = atStart;
+        prevBotBtn.disabled = atStart;
+        nextTopBtn.disabled = atEnd;
+        nextBotBtn.disabled = atEnd;
+
+        // Patent frontispiece metadata on page 1 (all header fields redacted except patent title)
+        if (page.showMeta) {
+          metaBlock.hidden = false;
+          metaBlock.textContent = "";
+          var fields = [
+            ["PATENT NO.: ", vol.patentNumber, true],
+            ["TITLE:      ", vol.title, false],
+            ["INVENTORS:  ", vol.inventors, true],
+            ["ASSIGNEE:   ", vol.assignee, true],
+            ["CATALOGUED: ", vol.filed, true]
+          ];
+          fields.forEach(function (entry) {
+            var row = document.createElement("div");
+            var lbl = document.createElement("span");
+            lbl.className = "patent-meta-label";
+            lbl.textContent = entry[0];
+            row.appendChild(lbl);
+            if (entry[2]) {
+              row.appendChild(makeBadRedactionEl(String(entry[1] || "").length));
+            } else {
+              row.appendChild(document.createTextNode(entry[1]));
+            }
+            metaBlock.appendChild(row);
+          });
+        } else {
+          metaBlock.hidden = true;
+          metaBlock.textContent = "";
+        }
+
+        // Optional minimalist gold-line SVG diagram
+        if (page.diagramSvg) {
+          diagramBox.hidden = false;
+          diagramBox.innerHTML = page.diagramSvg;
+          if (page.diagramCaption) {
+            var cap = document.createElement("p");
+            cap.className = "diagram-caption";
+            cap.textContent = page.diagramCaption;
+            diagramBox.appendChild(cap);
+          }
+        } else {
+          diagramBox.hidden = true;
+          diagramBox.textContent = "";
+        }
+
+        // Paragraphs with redactions and citations
+        folioBody.textContent = "";
+        page.paragraphs.forEach(function (txt) {
+          folioBody.appendChild(renderParagraph(txt, currentVolIdx));
+        });
+      }
+
+      function stepPage(delta) {
+        var vol = volumes[currentVolIdx];
+        if (!vol) return;
+        var target = currentPageIdx + delta;
+        if (target < 0 || target >= vol.pages.length) return;
+        hideTaunt();
+        currentPageIdx = target;
+        render(false);
+        window.scrollTo(0, 0);
+      }
+
+      prevTopBtn.addEventListener("click", function () { stepPage(-1); });
+      prevBotBtn.addEventListener("click", function () { stepPage(-1); });
+      nextTopBtn.addEventListener("click", function () { stepPage(1); });
+      nextBotBtn.addEventListener("click", function () { stepPage(1); });
+      pageSelect.addEventListener("change", function () {
+        var idx = parseInt(pageSelect.value, 10);
+        if (!isNaN(idx)) {
+          hideTaunt();
+          currentPageIdx = idx;
+          render(false);
+          window.scrollTo(0, 0);
+        }
+      });
+
+      fetch("patents.json")
+        .then(function (res) { return res.json(); })
+        .then(function (data) {
+          volumes = data.volumes || [];
+          if (Array.isArray(data.redactionTaunts) && data.redactionTaunts.length) {
+            redactionTaunts = data.redactionTaunts;
+          }
+          if (Array.isArray(data.citationTaunts) && data.citationTaunts.length) {
+            citationTaunts = data.citationTaunts;
+          }
+          render(false);
+        })
+        .catch(function () {
+          sectionHeading.textContent = "ARCHIVE INDEX UNAVAILABLE";
+        });
+    })();
+  </script>
 </body>
 </html>
