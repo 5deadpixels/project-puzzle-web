@@ -98,7 +98,11 @@
 			{/if}
 		</div>
 
-		<Leaderboard title="Top players" />
+		<Leaderboard title="Top players" currentUserId={data.user?.id}>
+			{#snippet headerAction()}
+				<a class="leaderboard-link" href={resolve('/leaderboard')}>Full board →</a>
+			{/snippet}
+		</Leaderboard>
 	</div>
 </main>
 
@@ -260,5 +264,15 @@
 		margin: 16px 0 0 0;
 		color: #fbbf24;
 		font-size: 13px;
+	}
+
+	.leaderboard-link {
+		color: #34d399;
+		text-decoration: none;
+		font-size: 12px;
+	}
+
+	.leaderboard-link:hover {
+		text-decoration: underline;
 	}
 </style>
