@@ -11,14 +11,13 @@
 	let keyInput = $state('');
 	let submitting = $state(false);
 	let submitError = $state('');
-	let wonDurationMs = $state<number | null>(null);
 	let abandoning = $state(false);
 	let bookmark = $derived(data.bookmark);
 	let bookmarking = $state(false);
 	let bookmarkSaved = $state(false);
 
 	let remainingMs = $derived(Math.max(0, data.expiresAt - now));
-	let isExpired = $derived(remainingMs <= 0 && wonDurationMs === null);
+	let isExpired = $derived(remainingMs <= 0);
 
 	function parseGamePath(path: string): { slug: string; subpath: string } {
 		const qIdx = path.search(/[?#]/);
@@ -37,14 +36,6 @@
 		const secs = totalSec % 60;
 		return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
 	});
-
-	function formatDuration(ms: number): string {
-		const totalSec = Math.floor(ms / 1000);
-		const mins = Math.floor(totalSec / 60);
-		const secs = totalSec % 60;
-		const remMs = ms % 1000;
-		return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}.${String(remMs).padStart(3, '0')}`;
-	}
 
 	$effect(() => {
 		now = Date.now();
@@ -89,12 +80,16 @@
 			});
 			const result = (await res.json()) as {
 				ok: boolean;
+				gameId?: string;
 				durationMs?: number;
 				reason?: string;
 			};
 
-			if (result.ok && typeof result.durationMs === 'number') {
-				wonDurationMs = result.durationMs;
+			if (result.ok && typeof result.gameId === 'string') {
+				modalOpen = false;
+				await goto(resolve('/end/[gameId]', { gameId: result.gameId }));
+			} else if (res.status === 401) {
+				await goto(resolve('/login'));
 			} else if (result.reason === 'EXPIRED') {
 				submitError = 'Session expired! Time ran out.';
 			} else {
@@ -211,7 +206,7 @@
 	</main>
 </div>
 
-{#if modalOpen || wonDurationMs !== null}
+{#if modalOpen}
 	<div
 		class="modal-backdrop"
 		role="dialog"
@@ -219,38 +214,29 @@
 		aria-label="Submit Secret Key"
 	>
 		<div class="modal">
-			{#if wonDurationMs !== null}
-				<h2>ACCESS GRANTED</h2>
-				<p class="win-copy">You assembled and verified the full session key.</p>
-				<p class="win-time">Completion time: <strong>{formatDuration(wonDurationMs)}</strong></p>
+			<h2>Submit Session Key</h2>
+			<p class="modal-hint">Concatenate the 3 hex chunks found across Wiki 1, 2, and 3 (24 chars).</p>
+			<form onsubmit={handleSubmitKey}>
+				<input
+					type="text"
+					class="key-input"
+					placeholder="e.g. a1b2c3d4e5f60718293a4b5c"
+					bind:value={keyInput}
+					autocomplete="off"
+					spellcheck="false"
+				/>
+				{#if submitError}
+					<p class="error-text">{submitError}</p>
+				{/if}
 				<div class="modal-actions">
-					<a class="hud-btn primary" href={resolve('/')}>Back to Lobby</a>
+					<button type="button" class="hud-btn" onclick={() => (modalOpen = false)}>
+						Cancel
+					</button>
+					<button type="submit" class="hud-btn primary" disabled={submitting}>
+						{submitting ? 'Verifying...' : 'Verify Key'}
+					</button>
 				</div>
-			{:else}
-				<h2>Submit Session Key</h2>
-				<p class="modal-hint">Concatenate the 3 hex chunks found across Wiki 1, 2, and 3 (24 chars).</p>
-				<form onsubmit={handleSubmitKey}>
-					<input
-						type="text"
-						class="key-input"
-						placeholder="e.g. a1b2c3d4e5f60718293a4b5c"
-						bind:value={keyInput}
-						autocomplete="off"
-						spellcheck="false"
-					/>
-					{#if submitError}
-						<p class="error-text">{submitError}</p>
-					{/if}
-					<div class="modal-actions">
-						<button type="button" class="hud-btn" onclick={() => (modalOpen = false)}>
-							Cancel
-						</button>
-						<button type="submit" class="hud-btn primary" disabled={submitting}>
-							{submitting ? 'Verifying...' : 'Verify Key'}
-						</button>
-					</div>
-				</form>
-			{/if}
+			</form>
 		</div>
 	</div>
 {/if}
@@ -404,17 +390,10 @@
 		color: #34d399;
 	}
 
-	.modal-hint,
-	.win-copy {
+	.modal-hint {
 		margin: 0 0 14px 0;
 		font-size: 13px;
 		color: #9ca3af;
-	}
-
-	.win-time {
-		font-size: 15px;
-		margin: 0 0 18px 0;
-		color: #f9fafb;
 	}
 
 	.key-input {
