@@ -1,14 +1,14 @@
 :root {
-  --booru-bg: #aae5a4;
-  --booru-bg-soft: #c7f0c2;
-  --booru-panel: #f3fff1;
-  --booru-panel-alt: #dff7dc;
-  --booru-border: #7cb87c;
-  --booru-border-dark: #4f8a4f;
-  --booru-ink: #142214;
-  --booru-muted: #3f5c3f;
-  --booru-link: #000099;
-  --booru-link-hover: #006600;
+  --booru-bg: #8da9cf;
+  --booru-bg-soft: #b2c7e3;
+  --booru-panel: #f2f6fc;
+  --booru-panel-alt: #dce6f5;
+  --booru-border: #6d8db8;
+  --booru-border-dark: #3b5d8a;
+  --booru-ink: #121e30;
+  --booru-muted: #3b506e;
+  --booru-link: #133a7c;
+  --booru-link-hover: #2b5ea8;
   --tag-artist: #aa0000;
   --tag-copyright: #aa00aa;
   --tag-character: #008800;
@@ -71,7 +71,7 @@ a:hover {
 
 .brand-wrap:hover {
   text-decoration: none;
-  color: #0b4a0b;
+  color: #173766;
 }
 
 .brand-tablet {
@@ -85,7 +85,7 @@ a:hover {
   font-size: 22px;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: #0d4b18;
+  color: #173766;
   text-shadow: 1px 1px 0 #ffffff;
 }
 
@@ -110,13 +110,13 @@ a:hover {
 }
 
 .counter-digits span {
-  background: #142214;
-  color: #a3ff9e;
+  background: #121e30;
+  color: #9ec5ff;
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 700;
   padding: 2px 4px;
-  border: 1px solid #4f8a4f;
+  border: 1px solid #3b5d8a;
   border-radius: 2px;
 }
 
@@ -155,7 +155,7 @@ a:hover {
 }
 
 .notice-strip strong {
-  color: #0d4b18;
+  color: #173766;
 }
 
 /* ---------- Main Booru Two-Column Layout ---------- */
@@ -186,7 +186,7 @@ a:hover {
   border-bottom: 1px solid var(--booru-border);
   font-size: 12px;
   font-weight: 700;
-  color: #0d4b18;
+  color: #173766;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
@@ -224,17 +224,17 @@ a:hover {
 }
 
 .booru-btn:hover {
-  background: #92da8b;
+  background: #9bb5da;
 }
 
 .booru-btn.primary {
-  background: #1c6b27;
-  border-color: #0f4516;
+  background: #234c85;
+  border-color: #15335e;
   color: #ffffff;
 }
 
 .booru-btn.primary:hover {
-  background: #14541d;
+  background: #1a3d6e;
 }
 
 .tag-list {
@@ -300,7 +300,7 @@ a:hover {
 
 .tag-count {
   font-size: 11px;
-  color: #5b785b;
+  color: #516a8c;
   font-family: var(--mono);
   flex: 0 0 auto;
 }
@@ -316,7 +316,7 @@ a:hover {
 }
 
 .stat-list strong {
-  color: #0d4b18;
+  color: #173766;
 }
 
 .option-list {
@@ -352,9 +352,9 @@ a:hover {
 
 /* ---------- Secret / EXIF Payload Panel ---------- */
 .tablet-panel {
-  background: #fffef0;
-  border: 2px solid #7cb87c;
-  border-left: 5px solid #1c6b27;
+  background: #f7f9ff;
+  border: 2px solid #6d8db8;
+  border-left: 5px solid #234c85;
   padding: 10px 12px;
   display: none;
 }
@@ -367,7 +367,7 @@ a:hover {
   margin: 0 0 4px;
   font-size: 12px;
   font-weight: 700;
-  color: #0d4b18;
+  color: #173766;
   text-transform: uppercase;
 }
 
@@ -392,7 +392,7 @@ a:hover {
   font-family: var(--mono);
   font-size: 13px;
   font-weight: 700;
-  color: #0d4b18;
+  color: #173766;
   background: var(--booru-panel-alt);
   padding: 3px 6px;
   border: 1px solid var(--booru-border);
@@ -429,7 +429,7 @@ a:hover {
 
 .thumb-card:hover {
   text-decoration: none;
-  border-color: #000099;
+  border-color: #173766;
   transform: translateY(-2px);
 }
 
@@ -469,8 +469,8 @@ a:hover {
   position: absolute;
   top: 5px;
   right: 5px;
-  background: rgba(20, 34, 20, 0.85);
-  color: #a3ff9e;
+  background: rgba(18, 30, 48, 0.85);
+  color: #9ec5ff;
   font-size: 10px;
   font-weight: 700;
   padding: 2px 5px;
@@ -528,12 +528,12 @@ a:hover {
   height: 100%;
   background: repeating-linear-gradient(
     -45deg,
-    #e5fae3,
-    #e5fae3 10px,
-    #d6f5d3 10px,
-    #d6f5d3 20px
+    #e3ecf8,
+    #e3ecf8 10px,
+    #d2e0f2 10px,
+    #d2e0f2 20px
   );
-  color: #1f4422;
+  color: #1d3557;
 }
 
 .img-fallback.visible {
@@ -581,7 +581,7 @@ a:hover {
 .post-title {
   margin: 0;
   font-size: 16px;
-  color: #0d4b18;
+  color: #173766;
 }
 
 .post-nav-links {
@@ -596,7 +596,7 @@ a:hover {
   width: fit-content;
   max-width: 100%;
   margin: 0 auto;
-  background: #142214;
+  background: #121e30;
   border: 1px solid var(--booru-border-dark);
   overflow: hidden;
   display: flex;
@@ -621,7 +621,7 @@ a:hover {
   position: absolute;
   inset: 0;
   z-index: 6;
-  background: rgba(20, 34, 20, 0.58);
+  background: rgba(18, 30, 48, 0.58);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -708,7 +708,7 @@ a:hover {
   padding-bottom: 4px;
   border-bottom: 1px solid var(--booru-border);
   font-size: 12.5px;
-  color: #0d4b18;
+  color: #173766;
   text-transform: uppercase;
 }
 
@@ -729,7 +729,7 @@ a:hover {
 
 .comment-user {
   font-weight: 700;
-  color: #0d4b18;
+  color: #173766;
 }
 
 .comment-date {

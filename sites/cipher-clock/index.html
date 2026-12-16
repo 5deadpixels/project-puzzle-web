@@ -81,6 +81,7 @@
     (function () {
       var MIN_KHZ = 10;
       var MAX_KHZ = 1300;
+      var CHATTER_RADIUS = 28;
       var SWEET_SPOT_RADIUS = 6;
       var LOCK_RADIUS = 1.5;
       var SWEET_SPOT_DWELL_MS = 200; // must stay inside +/-6 kHz for 200ms before text prompt appears
@@ -98,7 +99,7 @@
 
       var khz = 100.0;
       var sweetSpot = 100;
-      while (Math.abs(sweetSpot - khz) < 25) {
+      while (Math.abs(sweetSpot - khz) < CHATTER_RADIUS + 15) {
         sweetSpot = Math.floor(MIN_KHZ + Math.random() * (MAX_KHZ - MIN_KHZ + 1));
       }
 
@@ -117,14 +118,14 @@
       ambientIds.forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
-        var radius = Math.floor(14 + Math.random() * 14); // 14-27 kHz half-width
+        var radius = Math.floor(55 + Math.random() * 36); // 55-90 kHz half-width (110-180 kHz span)
         var center = 0;
         var placed = false;
-        for (var attempt = 0; attempt < 80; attempt++) {
+        for (var attempt = 0; attempt < 200; attempt++) {
           center = Math.floor((MIN_KHZ + radius) + Math.random() * (MAX_KHZ - MIN_KHZ - radius * 2));
-          if (Math.abs(center - sweetSpot) < radius + SWEET_SPOT_RADIUS + 25) continue;
+          if (Math.abs(center - sweetSpot) < radius + CHATTER_RADIUS + 15) continue;
           var overlaps = ambientStations.some(function (st) {
-            return Math.abs(center - st.center) < radius + st.radius + 18;
+            return Math.abs(center - st.center) < radius + st.radius + 15;
           });
           if (!overlaps) {
             placed = true;
@@ -208,20 +209,21 @@
       function updateAudio(dist) {
         if (!audioUnlocked) return;
         var norm = freqNorm(khz);
-        var inChatter = dist <= SWEET_SPOT_RADIUS;
-        var proximity = inChatter ? clamp(1 - dist / SWEET_SPOT_RADIUS, 0, 1) : 0;
+        var inChatter = dist <= CHATTER_RADIUS;
+        var chatterProx = inChatter ? clamp(1 - dist / CHATTER_RADIUS, 0, 1) : 0;
+        var sweetProx = dist <= SWEET_SPOT_RADIUS ? clamp(1 - dist / SWEET_SPOT_RADIUS, 0, 1) : 0;
 
         if (audioCtx && oscNode && oscGain && noiseGain) {
           var now = audioCtx.currentTime;
           var audibleHz = 110 * Math.pow(10, norm); // 110 Hz at 10 kHz -> 1100 Hz at 1300 kHz
           oscNode.frequency.setTargetAtTime(audibleHz, now, 0.03);
-          oscGain.gain.setTargetAtTime(0.05 + proximity * 0.02, now, 0.05);
-          noiseGain.gain.setTargetAtTime(0.024 * (1 - proximity * 0.82), now, 0.05);
+          oscGain.gain.setTargetAtTime(0.05 + sweetProx * 0.02, now, 0.05);
+          noiseGain.gain.setTargetAtTime(0.024 * (1 - chatterProx * 0.82), now, 0.05);
         }
 
         if (chatterAudio) {
           if (inChatter) {
-            chatterAudio.volume = clamp(0.15 + 0.85 * proximity, 0, 1);
+            chatterAudio.volume = clamp(Math.pow(chatterProx, 1.35), 0, 1);
             if (chatterAudio.paused) {
               var p = chatterAudio.play();
               if (p && typeof p.catch === "function") {
@@ -242,8 +244,8 @@
           var d = Math.abs(khz - st.center);
           if (d <= st.radius) {
             var pNorm = clamp(1 - d / st.radius, 0, 1);
-            // Smooth quadratic fade from 0 at interval edge up to 0.85 at center
-            st.el.volume = clamp(pNorm * pNorm * 0.85, 0, 1);
+            // Smooth fade from 0 at interval edge up to 0.85 at center
+            st.el.volume = clamp(Math.pow(pNorm, 1.4) * 0.85, 0, 1);
             if (st.el.paused) {
               var ap = st.el.play();
               if (ap && typeof ap.catch === "function") {
@@ -365,17 +367,17 @@
       // ---------- Live Sine Wave Canvas ----------
       var phase = 0;
 
-      function drawWave(dt, dist) {
+      function drawWave(dt, dist, signalRevealed) {
         var w = canvas.width;
         var h = canvas.height;
         var midY = h / 2;
         var norm = freqNorm(khz);
         var cycles = 1.5 + norm * 24;
-        var inChatter = dist <= SWEET_SPOT_RADIUS;
-        var proximity = inChatter ? clamp(1 - dist / SWEET_SPOT_RADIUS, 0, 1) : 0;
-        var locked = dist <= LOCK_RADIUS;
+        var locked = Boolean(signalRevealed) && dist <= LOCK_RADIUS;
 
-        phase += dt * (2.6 + norm * 14);
+        if (locked) {
+          phase += dt * (4.0 + norm * 10);
+        }
 
         ctx2d.fillStyle = "#ffffff";
         ctx2d.fillRect(0, 0, w, h);
@@ -388,20 +390,22 @@
         ctx2d.lineTo(w, midY);
         ctx2d.stroke();
 
-        // Sine wave
-        var amp = h * (0.28 + proximity * 0.1);
-        var jitter = locked ? 0 : (1 - proximity * 0.85) * 6;
+        // Sine wave — stationary until carrier is locked, then dances
+        var amp = locked ? h * 0.36 : h * 0.26;
         ctx2d.strokeStyle = "#000000";
         ctx2d.lineWidth = locked ? 2 : 1.5;
         ctx2d.beginPath();
 
         for (var x = 0; x <= w; x += 2) {
-          var theta = (x / w) * cycles * Math.PI * 2 + phase;
-          var carrier = Math.sin(theta);
-          // Subtle amplitude modulation when radio chatter is present
-          var mod = inChatter && !locked ? (0.85 + 0.15 * Math.sin(theta * 0.15 - phase * 1.7)) : 1;
-          var noise = jitter > 0 ? (Math.random() - 0.5) * 2 * jitter : 0;
-          var y = midY + carrier * amp * mod + noise;
+          var ratio = x / w;
+          var theta = ratio * cycles * Math.PI * 2 + (locked ? phase : 0);
+          var wave = Math.sin(theta);
+          if (locked) {
+            var envelope = 0.72 + 0.28 * Math.sin(phase * 1.9 - ratio * Math.PI * 3);
+            var harmonic = 0.18 * Math.sin(theta * 2 - phase * 1.4);
+            wave = wave * envelope + harmonic;
+          }
+          var y = midY + wave * amp;
           if (x === 0) {
             ctx2d.moveTo(x, y);
           } else {
@@ -457,7 +461,7 @@
 
         updateAudio(dist);
         updateReadout(now, dist, signalRevealed);
-        drawWave(dt, dist);
+        drawWave(dt, dist, signalRevealed);
 
         requestAnimationFrame(frame);
       }
