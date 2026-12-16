@@ -1,5 +1,6 @@
 import { randomBytes, randomInt, randomUUID, timingSafeEqual } from 'node:crypto';
 import type { Cookies } from '@sveltejs/kit';
+import { DEMO } from '$app/env/private';
 import {
 	SESSION_COOKIE,
 	getSession,
@@ -8,7 +9,7 @@ import {
 	type WikiData,
 	type WikiSiteAssignment
 } from './sessionStore';
-import { discoverSites, findPayloadSlots } from './sites';
+import { discoverSites, findPayloadSlots, type SiteMeta } from './sites';
 import { encodeSlug } from './slugs';
 
 export const GAME_DURATION_MS = 30 * 60 * 1000;
@@ -30,7 +31,68 @@ function assignPayloadTarget(siteDir: string): { relPath: string; occurrenceInde
 	return slots[randomInt(slots.length)];
 }
 
-export function createGameSession(): GameSession {
+function logDemoGameStart(
+	session: GameSession,
+	metaMap: Map<string, SiteMeta>,
+	origin = ''
+): void {
+	const wikiLinks = ([1, 2, 3] as const).map((level) => {
+		const slug = encodeSlug(session.slugSecret, { kind: 'WIKI', level });
+		return `  Wiki ${level}: ${origin}/w/${slug}`;
+	});
+
+	const keyEntries: Array<{
+		keyIndex: 1 | 2 | 3;
+		chunk: string;
+		wikiLevel: 1 | 2 | 3;
+		siteDir: string;
+		title: string;
+		relPath: string;
+		url: string;
+	}> = [];
+
+	for (const wiki of session.wikis) {
+		for (const site of wiki.sites) {
+			if (site.role !== 'KEY_CHUNK' || !site.keyIndex || !site.payloadTarget) continue;
+			const siteSlug = encodeSlug(session.slugSecret, {
+				kind: 'SITE',
+				wikiLevel: wiki.level,
+				siteDir: site.siteDir
+			});
+			const relPath = site.payloadTarget.relPath;
+			const pagePath = relPath === 'index.html' ? `/w/${siteSlug}` : `/w/${siteSlug}/${relPath}`;
+			keyEntries.push({
+				keyIndex: site.keyIndex,
+				chunk: session.keyChunks[site.keyIndex - 1],
+				wikiLevel: wiki.level,
+				siteDir: site.siteDir,
+				title: metaMap.get(site.siteDir)?.title ?? site.siteDir,
+				relPath,
+				url: `${origin}${pagePath}`
+			});
+		}
+	}
+
+	keyEntries.sort((a, b) => a.keyIndex - b.keyIndex);
+
+	const keyLines = keyEntries.map(
+		(entry) =>
+			`  Key ${entry.keyIndex} (${entry.chunk}): Wiki ${entry.wikiLevel} | ${entry.title} (${entry.siteDir}/${entry.relPath}) -> ${entry.url}`
+	);
+
+	console.log(
+		[
+			`[DEMO] Game started (${session.id})`,
+			`[DEMO] Secret key: ${session.secretKey}`,
+			'[DEMO] Wikis:',
+			...wikiLinks,
+			'[DEMO] Keys:',
+			...keyLines
+		].join('\n')
+	);
+}
+
+export function createGameSession(origin?: string): GameSession {
 	const pool = discoverSites();
 	const payloadPool = pool.filter((s) => !s.offline && s.payloadSlotCount > 0);
 	if (payloadPool.length < 5) {
@@ -134,6 +196,9 @@ export function createGameSession(): GameSession {
 	};
 
 	saveSession(session);
+	if (DEMO) {
+		logDemoGameStart(session, metaMap, origin);
+	}
 	return session;
 }
 

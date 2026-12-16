@@ -16,7 +16,7 @@ export const POST: RequestHandler = ({ cookies, locals, request, url }) => {
 		deleteSession(existingId);
 	}
 
-	const session = createGameSession();
+	const session = createGameSession(url.origin);
 	const wiki1Url = `/w/${getWiki1Slug(session)}`;
 
 	cookies.set(SESSION_COOKIE, session.id, {

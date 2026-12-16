@@ -72,4 +72,9 @@ export const variables = defineEnvVars({
       "postgresql://postgres:postgres@localhost:5432/puzzle",
     ),
   },
+  DEMO: {
+    description:
+      "When set to '1', prints key locations and all 3 wiki links on game start.",
+    schema: (value: string | undefined): boolean => value?.trim() === "1",
+  },
 });
