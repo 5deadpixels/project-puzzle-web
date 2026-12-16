@@ -2,19 +2,42 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Dead Drop #77</title>
-  <style>
-    body { background: #14110f; color: #e7e5e4; font-family: monospace; padding: 32px; }
-    .box { max-width: 640px; margin: 0 auto; border: 1px solid #44403c; padding: 20px; }
-    .slot { padding: 8px; margin: 10px 0; background: #1c1917; border: 1px dashed #57534e; }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="box">
-    <h1>DEAD DROP #77</h1>
-    <p>Slot A: <span class="slot">{{GAME_PAYLOAD}}</span></p>
-    <p>Slot B: <span class="slot">{{GAME_PAYLOAD}}</span></p>
-    <p>Slot C: <span class="slot">{{GAME_PAYLOAD}}</span></p>
+  <div class="doc-column">
+    <header class="menubar" role="menubar" aria-label="Document Menu">
+      <div class="menu-items">
+        <span class="menu-item">File</span>
+        <span class="menu-item">Edit</span>
+        <span class="menu-item">Format</span>
+        <span class="menu-item">View</span>
+      </div>
+      <div class="menu-path">deaddrop/<strong>77</strong></div>
+    </header>
+
+    <main class="doc-body">
+      <blockquote class="riddle">
+        <span>Trust not what is shown,</span>
+        <span>Pry the scaffold of this page,</span>
+        <span>Hushed ink there doth bide.</span>
+      </blockquote>
+
+      <div class="sealed" hidden aria-hidden="true">
+        <p data-slot="a">Slot A: {{GAME_PAYLOAD}}</p>
+        <p data-slot="b">Slot B: {{GAME_PAYLOAD}}</p>
+        <p data-slot="c">Slot C: {{GAME_PAYLOAD}}</p>
+      </div>
+    </main>
+
+    <footer class="statusbar" aria-label="Document Status">
+      <span class="status-cell">Read-only</span>
+      <span class="status-cell">3 lines</span>
+      <span class="status-cell">UTF-8</span>
+      <span class="status-cell">text/plain</span>
+    </footer>
   </div>
 </body>
 </html>
