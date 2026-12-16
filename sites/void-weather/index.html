@@ -2,18 +2,1192 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>Void Weather Telemetry</title>
-  <style>
-    body { background: #091520; color: #bae6fd; font-family: monospace; padding: 30px; }
-    .grid { max-width: 660px; margin: 0 auto; border: 1px solid #0369a1; padding: 20px; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ecocentric... Sector 4 Weather Operations</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <div class="grid">
-    <h1>SECTOR 4 TELEMETRY</h1>
-    <p>Barometer: 984 hPa // Visibility: 0.2 km</p>
-    <p>Sensor 1 readout: {{GAME_PAYLOAD}}</p>
-    <p>Sensor 2 readout: {{GAME_PAYLOAD}}</p>
+  <!-- Global Enterprise Utility Strip -->
+  <div class="util-bar">
+    <div class="wrap util-inner">
+      <span>Global | EN · Sector 4</span>
+      <div class="util-links">
+        <button type="button" class="corp-link" data-msg="Investor Relations is currently observing a barometer.">Investor Relations</button>
+        <button type="button" class="corp-link" data-msg="Sustainability report: our accent color remains green for fiscal 2026.">Sustainability</button>
+        <button type="button" class="corp-link" data-msg="There are currently no open positions. Please do not send a resume.">Careers</button>
+        <a href="logs.html">Governance Records</a>
+      </div>
+    </div>
   </div>
+
+  <!-- Main Corporate Header -->
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="ecocentric home">
+        <span class="brand-word">ecocentric</span>
+        <span class="brand-bar" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#map" class="active">Sector 4 Grid</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#plans">Commercial</a>
+        <a href="#news">Announcements</a>
+        <a href="logs.html">Records</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="logs.html" class="btn btn-sm">Records</a>
+        <button type="button" class="btn btn-primary btn-sm corp-link" data-msg="Thank you for contacting ecocentric. Nobody will follow up with you.">Contact</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Full-Bleed Executive Hero (No Photos) -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-rule"></div>
+        <div class="hero-kicker">ecocentric global · sector 4 atmospheric division</div>
+        <h1>You can check the weather here.</h1>
+        <p class="hero-lead">
+          ecocentric is a corporate entity that monitors some rectangular-shaped buildings across a city
+          grid in Sector 4. Most of them are still standing. Our platform operates on computers and
+          delivers continuity when conditions are present outside. That sounds worth investing into.
+        </p>
+        <div class="hero-actions">
+          <a href="#map" class="btn btn-primary">Open Sector 4 Grid →</a>
+          <a href="logs.html" class="btn btn-outline-light">Governance Records</a>
+        </div>
+      </div>
+
+      <div class="hero-figures" aria-label="Key Sector 4 Figures">
+        <div class="fig-item">
+          <div class="fig-label">Barometer</div>
+          <div class="fig-val">984 hPa</div>
+          <div class="fig-sub">That is survivable</div>
+        </div>
+        <div class="fig-item">
+          <div class="fig-label">Visibility</div>
+          <div class="fig-val">0.2 km</div>
+          <div class="fig-sub">Not very far</div>
+        </div>
+        <div class="fig-item">
+          <div class="fig-label">Grid Size</div>
+          <div class="fig-val">8 × 10</div>
+          <div class="fig-sub">36 packed buildings</div>
+        </div>
+        <div class="fig-item">
+          <div class="fig-label">Environment</div>
+          <div class="fig-val">Present</div>
+          <div class="fig-sub">Mostly green</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 / Sector 4 Operational Grid -->
+  <section class="grid-section" id="map">
+    <div class="wrap">
+      <div class="sec-eyebrow">01 / Operational Grid</div>
+      <div class="sec-header">
+        <h2>Sector 4 Building Network (8 × 10)</h2>
+        <p>
+          Click any building to highlight and inspect it. Connect touching buildings from the teal
+          start block to the gold end block without exceeding total power. Feel... limited... power.
+        </p>
+      </div>
+
+      <div class="ops-frame">
+        <div class="ops-toolbar">
+          <div class="ops-metrics">
+            <span>ROUTE <strong id="hudRoute">B-01 → --</strong></span>
+            <span>POWER <strong id="hudPower">0 / --</strong></span>
+            <span>STATUS <strong id="hudStatus">Not connected</strong></span>
+          </div>
+          <div class="ops-actions">
+            <button type="button" class="btn btn-sm" id="undoBtn" disabled>Undo</button>
+            <button type="button" class="btn btn-sm" id="resetBtn">Reset</button>
+            <a href="logs.html" class="btn btn-sm">Records →</a>
+          </div>
+        </div>
+
+        <div class="ops-workspace">
+          <div class="map-stage">
+            <div class="map-note-bar" id="mapNote">Loading Sector 4 buildings…</div>
+
+            <div class="map-cost-badge" id="costBadge" aria-live="polite">
+              <div class="cost-badge-label">Selected Cost</div>
+              <div class="cost-badge-row">
+                <span class="cost-badge-num c-0" id="costBadgeNum">0</span>
+                <span class="cost-badge-unit" id="costBadgeUnit">power</span>
+              </div>
+              <div class="cost-badge-sub" id="costBadgeSub">B-01 · Headquarters</div>
+            </div>
+
+            <svg id="cityMap" class="map-svg" viewBox="0 0 1120 620" role="img" aria-label="Packed 8 by 10 isometric city block map">
+              <g id="layerBase"></g>
+              <g id="layerPrisms"></g>
+              <g id="layerLines"></g>
+            </svg>
+
+            <div class="map-legend">
+              <span class="leg-item"><span class="leg-swatch" style="background:#4aa87d;"></span>1</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#5193a6;"></span>2</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#766bb0;"></span>3</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#934ca8;"></span>4 power</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#008c7a;"></span>Start</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#d49623;"></span>End</span>
+              <span class="leg-item"><span class="leg-swatch" style="background:#98837a;"></span>Weather</span>
+            </div>
+          </div>
+
+          <aside class="sidebar" aria-label="Route and Building Inspector">
+            <div class="side-block">
+              <div class="side-head">
+                <span class="side-label">Route Status</span>
+                <span class="tag" id="routeTag">Standby</span>
+              </div>
+
+              <div class="bar-row">
+                <span>Power Consumption</span>
+                <span id="barText">0 / --</span>
+              </div>
+              <div class="bar-track">
+                <div class="bar-fill" id="barFill"></div>
+              </div>
+
+              <div class="chain-row" id="chainRow"></div>
+
+              <div class="status-box" id="statusBox">
+                Click a building touching B-01 to begin connecting.
+              </div>
+
+              <div class="result-box" id="resultBox">
+                <div class="result-title">Sensor 1 Readout</div>
+                <div id="resultBody"></div>
+              </div>
+            </div>
+
+            <div class="side-block">
+              <div class="side-head">
+                <span class="side-label">Selected Asset</span>
+                <span class="tag ok" id="bTag">Start</span>
+              </div>
+
+              <h3 class="b-name" id="bName">Headquarters</h3>
+              <div class="b-code" id="bCode">B-01</div>
+
+              <div class="b-specs">
+                <div class="b-spec">
+                  <span>Consumption</span>
+                  <strong id="bPower">0 power</strong>
+                </div>
+                <div class="b-spec">
+                  <span>Footprint</span>
+                  <strong id="bCells">3 cells</strong>
+                </div>
+              </div>
+
+              <p class="b-note" id="bNote">
+                Our main office. Connections start here because that is where the wire is.
+              </p>
+
+              <div class="b-actions" id="bActions"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 / Business Areas -->
+  <section class="band muted" id="capabilities">
+    <div class="wrap">
+      <div class="sec-eyebrow">02 / Capabilities</div>
+      <div class="sec-header" style="margin-bottom:0;">
+        <h2>Core Business Areas</h2>
+        <p>Structured offerings for organizations operating inside Sector 4.</p>
+      </div>
+
+      <div class="pillars">
+        <article class="pillar accent">
+          <div class="pillar-num">01</div>
+          <h3>Packed Buildings</h3>
+          <p>
+            Thirty-six rectangular and L-shaped structures arranged tightly on an 8 by 10 grid.
+            Each building may be clicked at any time to confirm it is still there.
+          </p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-num">02</div>
+          <h3>Consumption Management</h3>
+          <p>
+            Assets consume between 1 and 4 units of power. Routing through lower-consumption
+            corridors keeps total expenditure within approved corporate limits.
+          </p>
+        </article>
+
+        <article class="pillar">
+          <div class="pillar-num">03</div>
+          <h3>Atmospheric Continuity</h3>
+          <p>
+            Weather occasionally settles over specific blocks, making them unavailable. Older
+            readings and Sensor 2 files are retained in <a href="logs.html">Governance Records</a>.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 / Commercial Agreements -->
+  <section class="band" id="plans">
+    <div class="wrap">
+      <div class="sec-eyebrow">03 / Commercial</div>
+      <div class="sec-header" style="margin-bottom:0;">
+        <h2>Licensing Agreements</h2>
+        <p>Select a tier that aligns with your department’s expectations, or do not.</p>
+      </div>
+
+      <div class="tiers">
+        <div class="tier">
+          <div class="tier-label">Tier 01</div>
+          <h3>Standard</h3>
+          <p class="tier-desc">For teams that require a map with buildings on it.</p>
+          <div class="tier-price">$200 <span>/ month</span></div>
+          <ul class="tier-list">
+            <li>Read access to all 36 blocks</li>
+            <li>One barometer figure (984 hPa)</li>
+            <li>Support desk closed on weekdays</li>
+          </ul>
+          <button type="button" class="btn corp-link" data-msg="You selected Standard. Nothing has been billed. You may close this.">Select Standard</button>
+        </div>
+
+        <div class="tier featured">
+          <div class="tier-label">Tier 02 · Corporate</div>
+          <h3>Business</h3>
+          <p class="tier-desc">Our regular institutional agreement for Sector 4.</p>
+          <div class="tier-price">$900 <span>/ month</span></div>
+          <ul class="tier-list">
+            <li>The same 8 × 10 grid, presented formally</li>
+            <li>Permission to highlight any prism</li>
+            <li>One annual email that says "Hello"</li>
+          </ul>
+          <button type="button" class="btn btn-primary corp-link" data-msg="You selected Business. An account manager will not reach out.">Select Business</button>
+        </div>
+
+        <div class="tier">
+          <div class="tier-label">Tier 03 · Institutional</div>
+          <h3>Global Framework</h3>
+          <p class="tier-desc">For multi-department committees with procurement forms.</p>
+          <div class="tier-price">Contact us</div>
+          <ul class="tier-list">
+            <li>Please do not actually call us</li>
+            <li>We will look at the sky on your behalf</li>
+            <li>Includes a quarterly PDF about air</li>
+          </ul>
+          <button type="button" class="btn corp-link" data-msg="Global Framework inquiry logged. No action is required on your part.">Inquire</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 / Corporate Announcements -->
+  <section class="band muted" id="news">
+    <div class="wrap">
+      <div class="sec-eyebrow">04 / Newsroom</div>
+      <div class="sec-header" style="margin-bottom:0;">
+        <h2>Corporate Announcements</h2>
+        <p>Official disclosures issued by ecocentric Communications.</p>
+      </div>
+
+      <div class="press-grid">
+        <article class="press-item">
+          <div class="press-date">12 DEC 2026 · OPERATIONS</div>
+          <h3>ecocentric confirms Sector 4 remains rectangular in Q4 audit</h3>
+          <p>All thirty-six monitored blocks retained right angles throughout the fourth quarter.</p>
+        </article>
+        <article class="press-item">
+          <div class="press-date">03 NOV 2026 · SUSTAINABILITY</div>
+          <h3>Annual ESG Disclosure: Website accent colors continue to be green</h3>
+          <p>Management reaffirmed its commitment to putting potted plants in selected lobbies.</p>
+        </article>
+        <article class="press-item">
+          <div class="press-date">18 OCT 2026 · GOVERNANCE</div>
+          <h3>Board approves continued observation of 984 hPa barometer reading</h3>
+          <p>Visibility remains 0.2 km. Historical files have been transferred to <a href="logs.html">Records</a>.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Institutional Footer -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#ffffff;margin-bottom:12px;">
+            <span class="brand-word">ecocentric</span>
+            <span class="brand-bar"></span>
+          </div>
+          <p style="margin:0;max-width:300px;color:#9da1b5;">
+            A company monitoring weather and rectangular buildings in Sector 4.
+          </p>
+        </div>
+        <div>
+          <h4>Operations</h4>
+          <ul>
+            <li><a href="#map">Sector 4 Grid (8 × 10)</a></li>
+            <li><a href="#capabilities">Capabilities</a></li>
+            <li><a href="logs.html">Governance Records</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#plans">Commercial Licensing</a></li>
+            <li><a href="#news">Announcements</a></li>
+            <li><a href="logs.html">Folder 2 Archive</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Sector 4</h4>
+          <ul>
+            <li>Pressure: 984 hPa</li>
+            <li>Visibility: 0.2 km</li>
+            <li>Grid: 8 × 10</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 ecocentric AG. We are a company.</span>
+        <span>GLOBAL | EN · SECTOR 4</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      var LIVE_PAYLOAD = "{{GAME_PAYLOAD}}".trim();
+      var SVG_NS = "http://www.w3.org/2000/svg";
+
+      // Tuned for 8x10 packed slab inside viewBox 0 0 1120 620
+      var ORIGIN_X = 605;
+      var ORIGIN_Y = 126;
+      var TILE_W = 48;
+      var TILE_H = 24;
+      var UNIT_Z = 21;
+
+      function iso(gx, gy, gz) {
+        var z = gz || 0;
+        return {
+          x: ORIGIN_X + (gx - gy) * TILE_W,
+          y: ORIGIN_Y + (gx + gy) * TILE_H - z * UNIT_Z
+        };
+      }
+
+      function pts(arr) {
+        return arr.map(function (p) { return p.x.toFixed(1) + "," + p.y.toFixed(1); }).join(" ");
+      }
+
+      function el(tag, attrs, parent) {
+        var node = document.createElementNS(SVG_NS, tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) { node.setAttribute(k, String(attrs[k])); });
+        }
+        if (parent) parent.appendChild(node);
+        return node;
+      }
+
+      // Compute exact outer boundary polygon of any connected set of grid cells
+      function traceOuterPolygon(cells) {
+        var edgeSet = {};
+        function addEdge(x1, y1, x2, y2) {
+          var rev = x2 + "," + y2 + ">" + x1 + "," + y1;
+          if (edgeSet[rev]) {
+            delete edgeSet[rev];
+          } else {
+            edgeSet[x1 + "," + y1 + ">" + x2 + "," + y2] = [x1, y1, x2, y2];
+          }
+        }
+        cells.forEach(function (c) {
+          var x = c[0], y = c[1];
+          addEdge(x, y, x + 1, y);
+          addEdge(x + 1, y, x + 1, y + 1);
+          addEdge(x + 1, y + 1, x, y + 1);
+          addEdge(x, y + 1, x, y);
+        });
+
+        var nextMap = {};
+        var startKey = null;
+        Object.keys(edgeSet).forEach(function (k) {
+          var e = edgeSet[k];
+          var sk = e[0] + "," + e[1];
+          if (!startKey) startKey = sk;
+          nextMap[sk] = [e[2], e[3]];
+        });
+
+        var loop = [];
+        var curKey = startKey;
+        var guard = 0;
+        while (curKey && guard < 100) {
+          var parts = curKey.split(",");
+          loop.push([Number(parts[0]), Number(parts[1])]);
+          var nxt = nextMap[curKey];
+          if (!nxt) break;
+          curKey = nxt[0] + "," + nxt[1];
+          if (curKey === startKey) break;
+          guard++;
+        }
+        return loop;
+      }
+
+      // Pick the solid center cell for placing the roof numeral & connection dot
+      function anchorCell(cells) {
+        if (cells.length === 1) return { x: cells[0][0] + 0.5, y: cells[0][1] + 0.5 };
+        // Check if rectangle (bounding box area === cell count) -> geometric center
+        var minX = 99, maxX = -1, minY = 99, maxY = -1;
+        cells.forEach(function (c) {
+          if (c[0] < minX) minX = c[0];
+          if (c[0] > maxX) maxX = c[0];
+          if (c[1] < minY) minY = c[1];
+          if (c[1] > maxY) maxY = c[1];
+        });
+        if ((maxX - minX + 1) * (maxY - minY + 1) === cells.length) {
+          return { x: (minX + maxX + 1) / 2, y: (minY + maxY + 1) / 2 };
+        }
+        // For L-shapes, pick the elbow cell (the one with 2 orthogonal neighbors in cells)
+        var set = {};
+        cells.forEach(function (c) { set[c[0] + "," + c[1]] = true; });
+        for (var i = 0; i < cells.length; i++) {
+          var cx = cells[i][0], cy = cells[i][1];
+          var n = (set[(cx + 1) + "," + cy] ? 1 : 0) +
+                  (set[(cx - 1) + "," + cy] ? 1 : 0) +
+                  (set[cx + "," + (cy + 1)] ? 1 : 0) +
+                  (set[cx + "," + (cy - 1)] ? 1 : 0);
+          if (n >= 2) return { x: cx + 0.5, y: cy + 0.5 };
+        }
+        return { x: cells[0][0] + 0.5, y: cells[0][1] + 0.5 };
+      }
+
+      // Topological back-to-front order for glitch-free isometric occlusion
+      function topoSortBuildings(buildings) {
+        var edges = {};
+        var indeg = {};
+        buildings.forEach(function (b) {
+          edges[b.id] = [];
+          indeg[b.id] = 0;
+        });
+
+        for (var i = 0; i < buildings.length; i++) {
+          for (var j = 0; j < buildings.length; j++) {
+            if (i === j) continue;
+            var a = buildings[i], b = buildings[j];
+            var behind = false;
+            for (var ai = 0; ai < a.cells.length && !behind; ai++) {
+              for (var bi = 0; bi < b.cells.length; bi++) {
+                var ax = a.cells[ai][0], ay = a.cells[ai][1];
+                var bx = b.cells[bi][0], by = b.cells[bi][1];
+                if (ax <= bx && ay <= by && (ax < bx || ay < by)) {
+                  behind = true;
+                  break;
+                }
+              }
+            }
+            if (behind) {
+              edges[a.id].push(b.id);
+              indeg[b.id] += 1;
+            }
+          }
+        }
+
+        var map = {};
+        buildings.forEach(function (b) { map[b.id] = b; });
+        var queue = buildings.filter(function (b) { return indeg[b.id] === 0; }).map(function (b) { return b.id; });
+        var out = [];
+        while (queue.length) {
+          var u = queue.shift();
+          out.push(map[u]);
+          edges[u].forEach(function (v) {
+            indeg[v] -= 1;
+            if (indeg[v] === 0) queue.push(v);
+          });
+        }
+        return out.length === buildings.length ? out : buildings;
+      }
+
+      // Build 4-neighbor edge adjacency between buildings
+      function buildAdjacency(data) {
+        var grid = [];
+        for (var y = 0; y < data.rows; y++) {
+          grid[y] = [];
+          for (var x = 0; x < data.cols; x++) grid[y][x] = null;
+        }
+        data.buildings.forEach(function (b) {
+          b.cells.forEach(function (c) { grid[c[1]][c[0]] = b.id; });
+        });
+
+        var adj = {};
+        data.buildings.forEach(function (b) { adj[b.id] = {}; });
+        var dirs = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (var gy = 0; gy < data.rows; gy++) {
+          for (var gx = 0; gx < data.cols; gx++) {
+            var id = grid[gy][gx];
+            if (!id) continue;
+            dirs.forEach(function (d) {
+              var nx = gx + d[0], ny = gy + d[1];
+              if (nx >= 0 && nx < data.cols && ny >= 0 && ny < data.rows) {
+                var nid = grid[ny][nx];
+                if (nid && nid !== id) adj[id][nid] = true;
+              }
+            });
+          }
+        }
+        return adj;
+      }
+
+      // Dijkstra over edge-adjacent buildings
+      function solveMinPower(buildings, adj, originId, targetId, blocked) {
+        var map = {};
+        var cost = {};
+        var hops = {};
+        var seen = {};
+        buildings.forEach(function (b) {
+          map[b.id] = b;
+          cost[b.id] = Infinity;
+          hops[b.id] = Infinity;
+        });
+        cost[originId] = 0;
+        hops[originId] = 0;
+
+        while (true) {
+          var u = null;
+          var best = Infinity;
+          buildings.forEach(function (b) {
+            if (!seen[b.id] && cost[b.id] < best) {
+              best = cost[b.id];
+              u = b.id;
+            }
+          });
+          if (!u) break;
+          seen[u] = true;
+          if (u === targetId) break;
+
+          Object.keys(adj[u]).forEach(function (v) {
+            if (seen[v] || blocked[v]) return;
+            var cand = cost[u] + map[v].power;
+            if (cand < cost[v] || (cand === cost[v] && hops[u] + 1 < hops[v])) {
+              cost[v] = cand;
+              hops[v] = hops[u] + 1;
+            }
+          });
+        }
+        return { minPower: cost[targetId], minHops: hops[targetId] };
+      }
+
+      // State
+      var city = null;
+      var byId = {};
+      var adj = {};
+      var anchors = {};
+      var scenario = null;
+      var blocked = {};
+      var maxPower = 14;
+      var chain = [];
+      var selectedId = null;
+      var hoveredId = null;
+      var solved = false;
+      var prismEls = {};
+
+      // DOM
+      var layerBase = document.getElementById("layerBase");
+      var layerPrisms = document.getElementById("layerPrisms");
+      var layerLines = document.getElementById("layerLines");
+
+      var hudRoute = document.getElementById("hudRoute");
+      var hudPower = document.getElementById("hudPower");
+      var hudStatus = document.getElementById("hudStatus");
+      var undoBtn = document.getElementById("undoBtn");
+      var resetBtn = document.getElementById("resetBtn");
+      var mapNote = document.getElementById("mapNote");
+      var costBadge = document.getElementById("costBadge");
+      var costBadgeNum = document.getElementById("costBadgeNum");
+      var costBadgeUnit = document.getElementById("costBadgeUnit");
+      var costBadgeSub = document.getElementById("costBadgeSub");
+
+      var routeTag = document.getElementById("routeTag");
+      var barText = document.getElementById("barText");
+      var barFill = document.getElementById("barFill");
+      var chainRow = document.getElementById("chainRow");
+      var statusBox = document.getElementById("statusBox");
+      var resultBox = document.getElementById("resultBox");
+      var resultBody = document.getElementById("resultBody");
+
+      var bTag = document.getElementById("bTag");
+      var bName = document.getElementById("bName");
+      var bCode = document.getElementById("bCode");
+      var bPower = document.getElementById("bPower");
+      var bCells = document.getElementById("bCells");
+      var bNote = document.getElementById("bNote");
+      var bActions = document.getElementById("bActions");
+
+      function tipId() {
+        return chain[chain.length - 1];
+      }
+
+      function usedPower() {
+        var total = 0;
+        chain.forEach(function (id) { total += byId[id].power; });
+        return total;
+      }
+
+      function canConnect(id) {
+        if (blocked[id] || chain.indexOf(id) !== -1) return false;
+        var tip = tipId();
+        if (!tip || tip === scenario.targetId) return false;
+        return Boolean(adj[tip] && adj[tip][id]);
+      }
+
+      function setStatus(text, cls) {
+        statusBox.textContent = text;
+        statusBox.className = "status-box" + (cls ? " " + cls : "");
+      }
+
+      // Draw crisp architectural plinth beneath the 8x10 city slab
+      function drawSlabPlinth() {
+        layerBase.textContent = "";
+        var W = city.cols, H = city.rows;
+        var c0 = iso(0, 0, 0), c1 = iso(W, 0, 0), c2 = iso(W, H, 0), c3 = iso(0, H, 0);
+        var d1 = iso(W, 0, -0.35), d2 = iso(W, H, -0.35), d3 = iso(0, H, -0.35);
+
+        el("polygon", { points: pts([c3, c2, d2, d3]), fill: "#7a848c" }, layerBase);
+        el("polygon", { points: pts([c2, c1, d1, d2]), fill: "#181c24" }, layerBase);
+        el("polygon", { points: pts([c0, c1, c2, c3]), fill: "#dde2e6" }, layerBase);
+      }
+
+      // Render a monolithic building prism from its grid cells (merged exposed walls + outer roof)
+      function drawPackedPrisms() {
+        layerPrisms.textContent = "";
+        prismEls = {};
+        anchors = {};
+
+        var ordered = topoSortBuildings(city.buildings);
+
+        ordered.forEach(function (b) {
+          var cellSet = {};
+          b.cells.forEach(function (c) { cellSet[c[0] + "," + c[1]] = true; });
+          function has(x, y) { return Boolean(cellSet[x + "," + y]); }
+
+          var g = el("g", {
+            class: "prism pwr-" + b.power,
+            "data-id": b.id,
+            tabindex: "0",
+            role: "button",
+            "aria-label": b.id + " " + b.name + " (" + b.power + " power)"
+          }, layerPrisms);
+
+          // Collect & merge contiguous exposed walls
+          var walls = [];
+
+          // Exposed +Y (left-facing) segments grouped by row y
+          var byRow = {};
+          b.cells.forEach(function (c) {
+            if (!has(c[0], c[1] + 1)) {
+              if (!byRow[c[1]]) byRow[c[1]] = [];
+              byRow[c[1]].push(c[0]);
+            }
+          });
+          Object.keys(byRow).forEach(function (yk) {
+            var y = Number(yk);
+            var xs = byRow[yk].sort(function (a, c) { return a - c; });
+            var start = xs[0], end = xs[0];
+            for (var i = 1; i <= xs.length; i++) {
+              if (i < xs.length && xs[i] === end + 1) {
+                end = xs[i];
+              } else {
+                walls.push({
+                  kind: "left",
+                  depth: (start + end) / 2 + (y + 1),
+                  pts: [
+                    iso(start, y + 1, 0),
+                    iso(end + 1, y + 1, 0),
+                    iso(end + 1, y + 1, b.h),
+                    iso(start, y + 1, b.h)
+                  ]
+                });
+                if (i < xs.length) { start = xs[i]; end = xs[i]; }
+              }
+            }
+          });
+
+          // Exposed +X (right-facing) segments grouped by col x
+          var byCol = {};
+          b.cells.forEach(function (c) {
+            if (!has(c[0] + 1, c[1])) {
+              if (!byCol[c[0]]) byCol[c[0]] = [];
+              byCol[c[0]].push(c[1]);
+            }
+          });
+          Object.keys(byCol).forEach(function (xk) {
+            var x = Number(xk);
+            var ys = byCol[xk].sort(function (a, c) { return a - c; });
+            var start = ys[0], end = ys[0];
+            for (var i = 1; i <= ys.length; i++) {
+              if (i < ys.length && ys[i] === end + 1) {
+                end = ys[i];
+              } else {
+                walls.push({
+                  kind: "right",
+                  depth: (x + 1) + (start + end) / 2,
+                  pts: [
+                    iso(x + 1, end + 1, 0),
+                    iso(x + 1, start, 0),
+                    iso(x + 1, start, b.h),
+                    iso(x + 1, end + 1, b.h)
+                  ]
+                });
+                if (i < ys.length) { start = ys[i]; end = ys[i]; }
+              }
+            }
+          });
+
+          walls.sort(function (w1, w2) { return w1.depth - w2.depth; });
+          walls.forEach(function (w) {
+            el("polygon", {
+              points: pts(w.pts),
+              class: w.kind === "left" ? "face-left" : "face-right"
+            }, g);
+          });
+
+          // Monolithic outer roof polygon
+          var roofLoop = traceOuterPolygon(b.cells).map(function (v) {
+            return iso(v[0], v[1], b.h);
+          });
+          el("polygon", { points: pts(roofLoop), class: "face-top" }, g);
+
+          // Roof anchor for lines & special markers (S / E / × only — no power numbers on roofs)
+          var anc = anchorCell(b.cells);
+          var roofPt = iso(anc.x, anc.y, b.h);
+          anchors[b.id] = roofPt;
+
+          el("text", {
+            x: roofPt.x,
+            y: roofPt.y + 4,
+            "text-anchor": "middle",
+            class: "prism-mark"
+          }, g);
+
+          g.addEventListener("mouseenter", function () {
+            hoveredId = b.id;
+            renderState();
+          });
+          g.addEventListener("mouseleave", function () {
+            if (hoveredId === b.id) {
+              hoveredId = null;
+              renderState();
+            }
+          });
+          g.addEventListener("click", function () {
+            handleClick(b.id);
+          });
+          g.addEventListener("keydown", function (ev) {
+            if (ev.key === "Enter" || ev.key === " ") {
+              ev.preventDefault();
+              handleClick(b.id);
+            }
+          });
+
+          prismEls[b.id] = g;
+        });
+      }
+
+      function updateCostBadge() {
+        var activeId = hoveredId || selectedId || city.originId;
+        var b = byId[activeId];
+        if (!b) return;
+
+        var isBlocked = Boolean(blocked[b.id]);
+        var borderColors = {
+          0: "#168055",
+          1: "#168055",
+          2: "#2b758a",
+          3: "#5b4fa1",
+          4: "#7e2d96"
+        };
+
+        if (isBlocked) {
+          costBadgeNum.textContent = "×";
+          costBadgeNum.className = "cost-badge-num c-blocked";
+          costBadgeUnit.textContent = "weather";
+          costBadge.style.borderTopColor = "#863726";
+        } else {
+          costBadgeNum.textContent = String(b.power);
+          costBadgeNum.className = "cost-badge-num c-" + b.power;
+          costBadgeUnit.textContent = "power";
+          costBadge.style.borderTopColor = borderColors[b.power] || "#008c7a";
+        }
+        costBadgeSub.textContent = b.id + " · " + b.name;
+      }
+
+      function renderState() {
+        layerLines.textContent = "";
+        updateCostBadge();
+
+        city.buildings.forEach(function (b) {
+          var g = prismEls[b.id];
+          if (!g) return;
+          var inChain = chain.indexOf(b.id) !== -1;
+          var isOrigin = b.id === city.originId;
+          var isTarget = b.id === scenario.targetId;
+          var isBlocked = Boolean(blocked[b.id]);
+          var isSelected = selectedId === b.id;
+          var reachable = canConnect(b.id);
+
+          g.classList.toggle("is-chained", inChain);
+          g.classList.toggle("is-origin", isOrigin);
+          g.classList.toggle("is-target", isTarget);
+          g.classList.toggle("is-blocked", isBlocked);
+          g.classList.toggle("is-selected", isSelected);
+          g.classList.toggle("is-reachable", reachable);
+
+          var markEl = g.querySelector(".prism-mark");
+          if (markEl) {
+            if (isOrigin) markEl.textContent = "S";
+            else if (isBlocked) markEl.textContent = "×";
+            else if (isTarget) markEl.textContent = "E";
+            else markEl.textContent = "";
+          }
+        });
+
+        // Rooftop connection lines + node dots along the active chain
+        var over = usedPower() > maxPower;
+        var strokeCol = over ? "#c97a00" : "#007263";
+        for (var i = 0; i < chain.length - 1; i++) {
+          var p1 = anchors[chain[i]];
+          var p2 = anchors[chain[i + 1]];
+          el("line", {
+            x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+            stroke: "#ffffff", "stroke-width": 4.4, "stroke-linecap": "round", opacity: 0.88
+          }, layerLines);
+          el("line", {
+            x1: p1.x, y1: p1.y, x2: p2.x, y2: p2.y,
+            stroke: strokeCol, "stroke-width": 2.6, "stroke-linecap": "round"
+          }, layerLines);
+        }
+        chain.forEach(function (id, idx) {
+          if (idx === 0 || id === scenario.targetId) return;
+          var pt = anchors[id];
+          el("circle", {
+            cx: pt.x, cy: pt.y, r: 4.5,
+            fill: strokeCol, stroke: "#ffffff", "stroke-width": 1.8
+          }, layerLines);
+        });
+
+        // Hover preview line when hovering a connectable neighbor
+        if (hoveredId && canConnect(hoveredId)) {
+          var hp1 = anchors[tipId()];
+          var hp2 = anchors[hoveredId];
+          el("line", {
+            x1: hp1.x, y1: hp1.y, x2: hp2.x, y2: hp2.y,
+            stroke: "#008c7a", "stroke-width": 1.8, "stroke-dasharray": "4 4", opacity: 0.85
+          }, layerLines);
+        }
+      }
+
+      function renderResult() {
+        resultBody.textContent = "";
+        if (LIVE_PAYLOAD) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = LIVE_PAYLOAD;
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-btn";
+          btn.textContent = "Copy";
+          btn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(LIVE_PAYLOAD).then(function () {
+                btn.textContent = "Copied";
+                setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+              });
+            }
+          });
+
+          row.appendChild(code);
+          row.appendChild(btn);
+          resultBody.appendChild(row);
+        } else {
+          var p = document.createElement("p");
+          p.className = "empty-note";
+          p.appendChild(document.createTextNode("Nothing came through on Sensor 1 today. You could check "));
+          var a = document.createElement("a");
+          a.href = "logs.html";
+          a.textContent = "Governance Records";
+          p.appendChild(a);
+          p.appendChild(document.createTextNode(" instead."));
+          resultBody.appendChild(p);
+        }
+      }
+
+      function updateInspector() {
+        var pwr = usedPower();
+        var over = pwr > maxPower;
+        var atEnd = tipId() === scenario.targetId;
+        solved = atEnd && !over;
+
+        hudRoute.textContent = city.originId + " → " + scenario.targetId;
+        hudPower.textContent = pwr + " / " + maxPower;
+        hudPower.className = over ? "over" : (solved ? "done" : "");
+        hudStatus.textContent = solved ? "Connected" : (over ? "Over power" : "Not connected");
+        hudStatus.className = solved ? "done" : (over ? "over" : "");
+        undoBtn.disabled = chain.length <= 1;
+
+        barText.textContent = pwr + " / " + maxPower;
+        barFill.style.width = Math.min(100, Math.round((pwr / Math.max(maxPower, 1)) * 100)) + "%";
+        barFill.classList.toggle("over", over);
+
+        if (solved) {
+          routeTag.textContent = "Connected";
+          routeTag.className = "tag ok";
+          resultBox.classList.add("open");
+          renderResult();
+        } else if (over) {
+          routeTag.textContent = "Over power";
+          routeTag.className = "tag warn";
+          resultBox.classList.remove("open");
+        } else {
+          routeTag.textContent = "Standby";
+          routeTag.className = "tag";
+          resultBox.classList.remove("open");
+        }
+
+        // Breadcrumb chain
+        chainRow.textContent = "";
+        chain.forEach(function (id, idx) {
+          if (idx > 0) {
+            var sep = document.createElement("span");
+            sep.className = "chain-sep";
+            sep.textContent = "→";
+            chainRow.appendChild(sep);
+          }
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chain-btn";
+          btn.textContent = id;
+          btn.addEventListener("click", function () {
+            selectedId = id;
+            updateInspector();
+            renderState();
+          });
+          chainRow.appendChild(btn);
+        });
+
+        // Selected building details
+        var sb = byId[selectedId] || byId[city.originId];
+        bName.textContent = sb.name;
+        bCode.textContent = sb.id;
+        bPower.textContent = sb.power + " power";
+        bCells.textContent = sb.cells.length + (sb.cells.length === 1 ? " cell" : " cells");
+        bNote.textContent = sb.note;
+
+        var idx = chain.indexOf(sb.id);
+        if (sb.id === city.originId) {
+          bTag.textContent = "Start";
+          bTag.className = "tag ok";
+        } else if (sb.id === scenario.targetId) {
+          bTag.textContent = solved ? "Connected" : "End";
+          bTag.className = solved ? "tag ok" : "tag warn";
+        } else if (blocked[sb.id]) {
+          bTag.textContent = "Weather";
+          bTag.className = "tag closed";
+        } else if (idx !== -1) {
+          bTag.textContent = "In route";
+          bTag.className = "tag ok";
+        } else if (canConnect(sb.id)) {
+          bTag.textContent = "Adjacent";
+          bTag.className = "tag ok";
+        } else {
+          bTag.textContent = "Not adjacent";
+          bTag.className = "tag";
+        }
+
+        bActions.textContent = "";
+        if (canConnect(sb.id)) {
+          var addBtn = document.createElement("button");
+          addBtn.type = "button";
+          addBtn.className = "btn btn-primary btn-sm";
+          addBtn.textContent = "Connect (" + sb.power + " power)";
+          addBtn.addEventListener("click", function () { handleClick(sb.id); });
+          bActions.appendChild(addBtn);
+        } else if (idx === chain.length - 1 && chain.length > 1) {
+          var remBtn = document.createElement("button");
+          remBtn.type = "button";
+          remBtn.className = "btn btn-sm";
+          remBtn.textContent = "Disconnect";
+          remBtn.addEventListener("click", undo);
+          bActions.appendChild(remBtn);
+        } else if (idx !== -1 && idx < chain.length - 1) {
+          var cutBtn = document.createElement("button");
+          cutBtn.type = "button";
+          cutBtn.className = "btn btn-sm";
+          cutBtn.textContent = "Cut route here";
+          cutBtn.addEventListener("click", function () {
+            chain = chain.slice(0, idx + 1);
+            setStatus("Route cut back to " + sb.id + ".", "");
+            updateInspector();
+            renderState();
+          });
+          bActions.appendChild(cutBtn);
+        }
+      }
+
+      function undo() {
+        if (chain.length <= 1) return;
+        var popped = chain.pop();
+        selectedId = tipId();
+        setStatus("Disconnected " + popped + ".", "");
+        updateInspector();
+        renderState();
+      }
+
+      function reset() {
+        chain = [city.originId];
+        selectedId = city.originId;
+        setStatus("Route reset. Click a building touching " + city.originId + ".", "");
+        updateInspector();
+        renderState();
+      }
+
+      function handleClick(id) {
+        var b = byId[id];
+        if (!b) return;
+        selectedId = id;
+
+        if (blocked[id]) {
+          setStatus(b.id + " (" + b.name + ") is unavailable because of weather.", "closed");
+          updateInspector();
+          renderState();
+          return;
+        }
+
+        var idx = chain.indexOf(id);
+        if (idx === chain.length - 1 && chain.length > 1) {
+          chain.pop();
+          setStatus("Disconnected " + b.id + ".", "");
+          updateInspector();
+          renderState();
+          return;
+        }
+
+        if (idx !== -1) {
+          setStatus("Viewing " + b.id + ". You can cut the route back here if needed.", "");
+          updateInspector();
+          renderState();
+          return;
+        }
+
+        if (tipId() === scenario.targetId) {
+          setStatus("Viewing " + b.id + ".", "");
+          updateInspector();
+          renderState();
+          return;
+        }
+
+        if (canConnect(id)) {
+          chain.push(id);
+          var pwr = usedPower();
+          if (id === scenario.targetId) {
+            if (pwr <= maxPower) {
+              setStatus("Connected to " + id + " using " + pwr + " of " + maxPower + " power. That worked.", "ok");
+            } else {
+              setStatus("Reached " + id + ", but " + pwr + " exceeds the limit of " + maxPower + ". Avoid the 3 and 4 power blocks.", "warn");
+            }
+          } else if (pwr > maxPower) {
+            setStatus("Connected " + b.id + ", though power (" + pwr + " / " + maxPower + ") is now over the limit.", "warn");
+          } else {
+            setStatus("Connected " + b.id + " (" + b.power + " power). Select a touching block to continue.", "");
+          }
+          updateInspector();
+          renderState();
+          return;
+        }
+
+        setStatus(b.id + " does not touch " + tipId() + ". Highlighted for inspection.", "");
+        updateInspector();
+        renderState();
+      }
+
+      undoBtn.addEventListener("click", undo);
+      resetBtn.addEventListener("click", reset);
+
+      document.addEventListener("keydown", function (ev) {
+        if (ev.key === "Backspace" && chain.length > 1) {
+          ev.preventDefault();
+          undo();
+        }
+      });
+
+      // Corporate deadpan toast
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add("open");
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove("open"); }, 4200);
+      }
+
+      document.querySelectorAll(".corp-link").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          showToast(btn.getAttribute("data-msg") || "Noted.");
+        });
+      });
+
+      // Bootstrap
+      fetch("city.json")
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          city = data;
+          byId = {};
+          data.buildings.forEach(function (b) { byId[b.id] = b; });
+          adj = buildAdjacency(data);
+
+          var valid = [];
+          data.scenarios.forEach(function (sc) {
+            var blk = {};
+            sc.blockedIds.forEach(function (id) { blk[id] = true; });
+            var res = solveMinPower(data.buildings, adj, data.originId, sc.targetId, blk);
+            if (isFinite(res.minPower) && res.minHops >= 3) {
+              valid.push({ sc: sc, blk: blk, minPower: res.minPower });
+            }
+          });
+
+          var picked = valid[Math.floor(Math.random() * valid.length)];
+          scenario = picked.sc;
+          blocked = picked.blk;
+          maxPower = picked.minPower + (typeof scenario.budgetSlack === "number" ? scenario.budgetSlack : 1);
+
+          chain = [data.originId];
+          selectedId = data.originId;
+          mapNote.textContent = scenario.note;
+
+          drawSlabPlinth();
+          drawPackedPrisms();
+          updateInspector();
+          renderState();
+        })
+        .catch(function () {
+          mapNote.textContent = "Could not load Sector 4 buildings.";
+        });
+    })();
+  </script>
 </body>
 </html>

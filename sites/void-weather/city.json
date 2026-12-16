@@ -1,0 +1,87 @@
+{
+  "cols": 8,
+  "rows": 10,
+  "originId": "B-01",
+  "buildings": [
+    { "id": "B-01", "name": "Headquarters", "cells": [[0,0],[1,0],[0,1]], "h": 3.0, "power": 0, "note": "Our main office. Connections start here because that is where the wire is." },
+    { "id": "B-02", "name": "North Annex", "cells": [[2,0],[2,1]], "h": 2.3, "power": 3, "note": "Uses 3 power. Mostly conference rooms with chairs." },
+    { "id": "B-03", "name": "Block 03", "cells": [[3,0],[4,0]], "h": 1.6, "power": 2, "note": "A standard rectangular structure on the north edge." },
+    { "id": "B-04", "name": "Operations East", "cells": [[5,0],[5,1]], "h": 2.6, "power": 3, "note": "People enter at 9 and leave at 5. Unclear what they produce." },
+    { "id": "B-05", "name": "Corner Unit", "cells": [[6,0],[7,0]], "h": 1.2, "power": 1, "note": "We put a potted fern in the hallway, so it uses 1 power." },
+    { "id": "B-06", "name": "West Lowrise", "cells": [[1,1],[1,2]], "h": 1.5, "power": 2, "note": "Shorter than Headquarters. Has a flat roof." },
+    { "id": "B-07", "name": "Central Plaza", "cells": [[3,1],[4,1],[3,2]], "h": 3.4, "power": 4, "note": "Large L-shaped complex. Consumes 4 power for legacy reasons." },
+    { "id": "B-08", "name": "Ridge Building", "cells": [[6,1],[7,1]], "h": 1.9, "power": 2, "note": "Faces east. Occasionally receives sunlight." },
+    { "id": "B-09", "name": "West Perimeter", "cells": [[0,2],[0,3]], "h": 1.3, "power": 1, "note": "Quiet edge building. Uses 1 power." },
+    { "id": "B-10", "name": "Midway Office", "cells": [[2,2],[2,3]], "h": 2.1, "power": 2, "note": "Located between two other buildings." },
+    { "id": "B-11", "name": "Filing House", "cells": [[4,2],[4,3]], "h": 2.7, "power": 3, "note": "Contains cabinets. Consumes 3 power." },
+    { "id": "B-12", "name": "Long Block", "cells": [[5,2],[6,2],[7,2]], "h": 3.2, "power": 4, "note": "Very long. Uses 4 power to keep the hallways lit." },
+    { "id": "B-13", "name": "Green Wing", "cells": [[1,3],[1,4]], "h": 1.1, "power": 1, "note": "Certified efficient by our own internal committee. Uses 1 power." },
+    { "id": "B-14", "name": "Core Tower", "cells": [[3,3],[3,4]], "h": 3.5, "power": 4, "note": "Tall central block. Heavy 4-power draw." },
+    { "id": "B-15", "name": "East Atrium", "cells": [[5,3],[5,4]], "h": 2.5, "power": 3, "note": "Three floors of desks and one barometer." },
+    { "id": "B-16", "name": "Side Annex", "cells": [[6,3],[7,3]], "h": 1.7, "power": 2, "note": "Attached to the east side of the district." },
+    { "id": "B-17", "name": "West Corridor", "cells": [[0,4],[0,5]], "h": 1.4, "power": 1, "note": "Low-consumption western passage. Uses 1 power." },
+    { "id": "B-18", "name": "Inner Block", "cells": [[2,4],[2,5]], "h": 2.0, "power": 2, "note": "Nothing notable has occurred here since Tuesday." },
+    { "id": "B-19", "name": "The Exchange", "cells": [[4,4],[3,5],[4,5]], "h": 3.3, "power": 4, "note": "Substantial L-shaped asset. Draws 4 power continuously." },
+    { "id": "B-20", "name": "Panel House", "cells": [[6,4],[6,5]], "h": 1.8, "power": 2, "note": "Contains switches. Most are in the middle position." },
+    { "id": "B-21", "name": "East Margin", "cells": [[7,4],[7,5]], "h": 1.1, "power": 1, "note": "Narrow outer facility. Uses 1 power." },
+    { "id": "B-22", "name": "West Midrise", "cells": [[1,5],[1,6]], "h": 2.4, "power": 3, "note": "Moderate height, slightly higher power draw (3)." },
+    { "id": "B-23", "name": "Grid Hub", "cells": [[5,5],[5,6]], "h": 3.1, "power": 4, "note": "Named Grid Hub in 2021. Consumes 4 power." },
+    { "id": "B-24", "name": "South West Gate", "cells": [[0,6],[0,7]], "h": 1.9, "power": 2, "note": "Faces the fog bank. Standard 2-power building." },
+    { "id": "B-25", "name": "Middle South", "cells": [[2,6],[2,7]], "h": 2.6, "power": 3, "note": "Three-power mid-district structure." },
+    { "id": "B-26", "name": "South Complex", "cells": [[3,6],[4,6],[3,7]], "h": 3.2, "power": 4, "note": "Large L-shaped facility. Consumes 4 power." },
+    { "id": "B-27", "name": "East Station", "cells": [[6,6],[6,7]], "h": 2.5, "power": 3, "note": "Monitors wind direction, which is usually sideways." },
+    { "id": "B-28", "name": "Outer East", "cells": [[7,6],[7,7]], "h": 1.7, "power": 2, "note": "Eastern boundary building. Uses 2 power." },
+    { "id": "B-29", "name": "Lower Strip", "cells": [[1,7],[1,8],[1,9]], "h": 1.2, "power": 1, "note": "Three units long, yet only uses 1 power." },
+    { "id": "B-30", "name": "South Utility", "cells": [[4,7],[4,8]], "h": 2.4, "power": 3, "note": "Holds older weather equipment. Draws 3 power." },
+    { "id": "B-31", "name": "Meter Annex", "cells": [[5,7],[5,8]], "h": 1.8, "power": 2, "note": "Contains one dial. It points left." },
+    { "id": "B-32", "name": "Southwest Block", "cells": [[0,8],[0,9]], "h": 1.4, "power": 1, "note": "Sits in the lower-left corner. Uses 1 power." },
+    { "id": "B-33", "name": "Depot Square", "cells": [[2,8],[3,8],[2,9],[3,9]], "h": 3.0, "power": 4, "note": "Wide 2×2 warehouse. Consumes 4 power." },
+    { "id": "B-34", "name": "Small Box", "cells": [[6,8]], "h": 1.0, "power": 1, "note": "A single unit. Uses 1 power. Does its job." },
+    { "id": "B-35", "name": "Far Corner", "cells": [[7,8],[6,9],[7,9]], "h": 2.9, "power": 2, "note": "At the far edge of Sector 4. Visibility stops after this." },
+    { "id": "B-36", "name": "South Border", "cells": [[4,9],[5,9]], "h": 1.6, "power": 2, "note": "Along the southern perimeter. Uses 2 power." }
+  ],
+  "scenarios": [
+    {
+      "id": "S1",
+      "targetId": "B-35",
+      "blockedIds": ["B-14", "B-19", "B-23", "B-31"],
+      "budgetSlack": 1,
+      "note": "Weather across the center today. Route from B-01 to B-35 within power."
+    },
+    {
+      "id": "S2",
+      "targetId": "B-35",
+      "blockedIds": ["B-09", "B-13", "B-18", "B-27"],
+      "budgetSlack": 1,
+      "note": "West corridor closed for weather. Connect B-01 to B-35."
+    },
+    {
+      "id": "S3",
+      "targetId": "B-28",
+      "blockedIds": ["B-07", "B-12", "B-15", "B-23"],
+      "budgetSlack": 1,
+      "note": "Rain over the eastern midrise. Connect B-01 to B-28."
+    },
+    {
+      "id": "S4",
+      "targetId": "B-36",
+      "blockedIds": ["B-13", "B-17", "B-19", "B-26"],
+      "budgetSlack": 1,
+      "note": "Fog over several central blocks. Route from B-01 to B-36."
+    },
+    {
+      "id": "S5",
+      "targetId": "B-35",
+      "blockedIds": ["B-02", "B-10", "B-22", "B-30"],
+      "budgetSlack": 1,
+      "note": "Scattered atmospheric events. Connect B-01 to B-35 around them."
+    },
+    {
+      "id": "S6",
+      "targetId": "B-21",
+      "blockedIds": ["B-03", "B-07", "B-12", "B-15"],
+      "budgetSlack": 1,
+      "note": "North-east ridge unavailable. Route from B-01 to B-21 within power."
+    }
+  ]
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governance Records — ecocentric</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="util-bar">
+    <div class="wrap util-inner">
+      <span>Global | EN · Sector 4 Governance</span>
+      <div class="util-links">
+        <a href="index.html">Sector 4 Grid</a>
+        <a href="logs.html">Governance Records</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a href="index.html" class="brand" aria-label="ecocentric home">
+        <span class="brand-word">ecocentric</span>
+        <span class="brand-bar" aria-hidden="true"></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="index.html">Sector 4 Grid</a>
+        <a href="logs.html" class="active">Records</a>
+      </nav>
+
+      <div class="nav-right">
+        <a href="index.html" class="btn btn-primary btn-sm">← Return to 8 × 10 Grid</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" style="padding:36px 0 32px;">
+    <div class="wrap">
+      <div class="hero-rule"></div>
+      <div class="hero-kicker">ecocentric · governance records</div>
+      <h1 style="font-size:clamp(26px, 3vw, 36px);margin-bottom:10px;">Older weather we kept.</h1>
+      <p class="hero-lead" style="margin-bottom:0;">
+        A record of conditions observed outside in Sector 4, together with Folder 2 from Sensor 2.
+      </p>
+    </div>
+  </section>
+
+  <main class="wrap logs-grid">
+    <div>
+      <div class="table-card">
+        <div class="table-head">
+          <h2>Atmospheric Record Ledger</h2>
+          <span class="tag">984 hPa</span>
+        </div>
+        <table class="log-table">
+          <thead>
+            <tr>
+              <th>UTC</th>
+              <th>Asset</th>
+              <th>Observation</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>01:12</td>
+              <td>B-01</td>
+              <td>Air was outside.</td>
+              <td><span class="tag ok">Normal</span></td>
+            </tr>
+            <tr>
+              <td>01:38</td>
+              <td>B-05</td>
+              <td>Hallway fern watered. Consumption remained 1.</td>
+              <td><span class="tag ok">Green</span></td>
+            </tr>
+            <tr>
+              <td>02:04</td>
+              <td>B-14</td>
+              <td>Visibility dropped to 0.2 km. Hard to see.</td>
+              <td><span class="tag closed">Weather</span></td>
+            </tr>
+            <tr>
+              <td>02:19</td>
+              <td>B-19</td>
+              <td>Consumed 4 power for no stated reason.</td>
+              <td><span class="tag">Noted</span></td>
+            </tr>
+            <tr>
+              <td>02:45</td>
+              <td>B-35</td>
+              <td>Something came through on Sensor 2. Placed in Folder 2.</td>
+              <td><span class="tag warn">Stored</span></td>
+            </tr>
+            <tr>
+              <td>03:02</td>
+              <td>B-01</td>
+              <td>Barometer read 984 hPa. Still 984.</td>
+              <td><span class="tag">Same</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pillar" style="border-top-color:var(--brand-teal);">
+        <div class="pillar-num">OPERATIONAL NOTE</div>
+        <h3>Routing on the 8 × 10 grid</h3>
+        <p style="margin-bottom:8px;">
+          Buildings connect only to touching buildings. Their color shows power consumption, from
+          green (1) to purple (4).
+        </p>
+        <p>
+          Blocks marked with <strong>×</strong> currently have weather on them and cannot be used.
+          Routing around 3- and 4-power blocks is advised.
+        </p>
+      </div>
+    </div>
+
+    <aside>
+      <div class="folder-card">
+        <div class="side-label" style="margin-bottom:6px;">Sensor 2 Archive</div>
+        <h3>Folder 2 (02:45 UTC)</h3>
+        <p>
+          There might be something in here from earlier. You can open it if you want to.
+        </p>
+
+        <button type="button" class="btn btn-primary" id="openBtn" style="width:100%;">Open Folder 2</button>
+
+        <div class="folder-out" id="folderOut"></div>
+      </div>
+
+      <div class="pillar" style="margin-top:18px;">
+        <div class="pillar-num">GRID ACCESS</div>
+        <h3>The map is still there</h3>
+        <p style="margin-bottom:14px;">
+          If you would like to look at the 36 packed buildings again, you may return.
+        </p>
+        <a href="index.html" class="btn" style="width:100%;">← Return to Sector 4 Grid</a>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© 2026 ecocentric AG. We are a company.</span>
+        <span><a href="index.html">Sector 4 Grid</a> · Governance Records</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var ARCHIVE_PAYLOAD = "{{GAME_PAYLOAD}}".trim();
+      var openBtn = document.getElementById("openBtn");
+      var folderOut = document.getElementById("folderOut");
+
+      openBtn.addEventListener("click", function () {
+        if (folderOut.classList.contains("open")) {
+          folderOut.classList.remove("open");
+          openBtn.textContent = "Open Folder 2";
+          return;
+        }
+
+        folderOut.textContent = "";
+        if (ARCHIVE_PAYLOAD) {
+          var row = document.createElement("div");
+          row.className = "payload-row";
+
+          var code = document.createElement("code");
+          code.className = "payload-code";
+          code.textContent = ARCHIVE_PAYLOAD;
+
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "copy-btn";
+          btn.textContent = "Copy";
+          btn.addEventListener("click", function () {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(ARCHIVE_PAYLOAD).then(function () {
+                btn.textContent = "Copied";
+                setTimeout(function () { btn.textContent = "Copy"; }, 1200);
+              });
+            }
+          });
+
+          row.appendChild(code);
+          row.appendChild(btn);
+          folderOut.appendChild(row);
+        } else {
+          var p = document.createElement("p");
+          p.className = "empty-note";
+          p.appendChild(document.createTextNode("There is nothing in this folder. You could check the "));
+          var a = document.createElement("a");
+          a.href = "index.html";
+          a.textContent = "Sector 4 grid";
+          p.appendChild(a);
+          p.appendChild(document.createTextNode(" instead."));
+          folderOut.appendChild(p);
+        }
+
+        folderOut.classList.add("open");
+        openBtn.textContent = "Close Folder 2";
+      });
+    })();
+  </script>
+</body>
+</html>
